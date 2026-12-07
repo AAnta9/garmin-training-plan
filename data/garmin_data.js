@@ -1,58 +1,58 @@
 window.GARMIN_DATA = {
   "metadata": {
-    "last_sync": "2026-12-06 17:37:54",
+    "last_sync": "2026-12-07 22:42:14",
     "scheduled_cron": "Todos los días a las 09:00 AM (Europe/Madrid)",
     "api_source": "Garmin Connect Official Personal API v1.0 (personal.connectapi.garmin.com)",
-    "analysis_window_start": "2026-06-09",
-    "analysis_window_end": "2026-12-06",
+    "analysis_window_start": "2026-06-10",
+    "analysis_window_end": "2026-12-07",
     "total_days_analyzed": 181
   },
   "athlete_profile": {
     "age": 33,
-    "fitness_age": 32.9,
+    "fitness_age": 33.0,
     "achievable_fitness_age": 27.0,
     "weight_kg": 100.4,
     "weight_prev_kg": 101.9,
     "bmi": 32.0,
     "rhr_6m_avg": 45.8,
-    "max_hr": 183,
-    "lthr_running": 165,
+    "max_hr": 184,
+    "lthr_running": 167,
     "hrv_baseline_low": 50,
     "hrv_baseline_high": 60,
     "hr_zones_running": [
       {
         "zone": "Z1",
         "name": "Recuperación / Calentamiento",
-        "min": 114,
-        "max": 136,
+        "min": 115,
+        "max": 139,
         "pace_guide": "6:35 - 7:10 /km"
       },
       {
         "zone": "Z2",
         "name": "Base Aeróbica (80% del volumen)",
-        "min": 137,
-        "max": 154,
+        "min": 140,
+        "max": 158,
         "pace_guide": "5:55 - 6:30 /km"
       },
       {
         "zone": "Z3",
         "name": "Tempo / Ritmo Sostenido",
-        "min": 155,
-        "max": 162,
+        "min": 159,
+        "max": 164,
         "pace_guide": "5:25 - 5:50 /km"
       },
       {
         "zone": "Z4",
         "name": "Umbral de Lactato (LTHR 163)",
-        "min": 163,
-        "max": 169,
+        "min": 165,
+        "max": 173,
         "pace_guide": "5:00 - 5:25 /km"
       },
       {
         "zone": "Z5",
         "name": "VO2 Máx / Capacidad Anaeróbica",
-        "min": 170,
-        "max": 183,
+        "min": 174,
+        "max": 184,
         "pace_guide": "< 4:55 /km"
       }
     ],
@@ -128,42 +128,42 @@ window.GARMIN_DATA = {
     ]
   },
   "morning_check_in": {
-    "date": "2026-12-06",
+    "date": "2026-12-07",
     "semaphore": "AMBER",
-    "readiness_score": 72,
-    "headline": "Domingo · Descanso Total — Carga Adaptada (Readiness 72/100 · VFC 7d 50 ms)",
-    "coach_advice": "Sueño anoche: 6.82h (score 75/100), Body Battery 68/100, VFC anoche 48 ms (media 7d 50 ms en BALANCED) y FC en reposo 50 ppm (+4.2 ppm sobre tu media de 45.8). Día fijo de descanso total y supercompensación. Hidratación, pasos suaves y dormir 7.5–8h.",
+    "readiness_score": 57,
+    "headline": "Lunes · Gimnasio 1 (Lower Unilateral · Evaluación Izq/Der) — Carga Adaptada (Readiness 57/100 · VFC 7d 49 ms)",
+    "coach_advice": "Sueño anoche: 7.53h (score 54/100), Body Battery 61/100, VFC anoche 43 ms (media 7d 49 ms en BALANCED) y FC en reposo 51 ppm (+5.2 ppm sobre tu media de 45.8). Toca Tren Inferior Unilateral (Sentadilla Búlgara, Prensa 1 Pierna / Step-Up, Extensión Cuádriceps 1 Pierna, Curl Femoral 1 Pierna, Hip Thrust Unilateral y Sóleo 1 Pierna). Empieza por la pierna menos dominante y anota diferencias Izq vs Der. Tienes 53.5h sin impacto hasta el miércoles.",
     "metrics_today": {
-      "hrv_last_night_ms": 48,
-      "hrv_weekly_avg_ms": 50,
+      "hrv_last_night_ms": 43,
+      "hrv_weekly_avg_ms": 49,
       "hrv_status": "BALANCED",
       "hrv_baseline": "50 - 60 ms",
-      "rhr_bpm": 50,
-      "rhr_delta_vs_avg": 4.2,
-      "sleep_hours": 6.82,
-      "sleep_score": 75,
-      "deep_sleep_hours": 1.07,
-      "rem_sleep_hours": 1.03,
-      "body_battery_wake": 68,
-      "stress_yesterday": 31,
-      "acute_load": 77,
-      "chronic_load": 138,
-      "acwr": 0.56,
-      "ctl": 23.0,
-      "atl": 11.5,
-      "tsb": 10.1
+      "rhr_bpm": 51,
+      "rhr_delta_vs_avg": 5.2,
+      "sleep_hours": 7.53,
+      "sleep_score": 54,
+      "deep_sleep_hours": 1.0,
+      "rem_sleep_hours": 0.88,
+      "body_battery_wake": 61,
+      "stress_yesterday": 35,
+      "acute_load": 177,
+      "chronic_load": 160,
+      "acwr": 1.11,
+      "ctl": 24.6,
+      "atl": 22.5,
+      "tsb": 11.5
     }
   },
   "six_month_summary": {
     "total_activities": 115,
-    "total_hours": 79.9,
+    "total_hours": 79.1,
     "running": {
-      "sessions": 29,
-      "total_km": 127.9,
-      "total_hours": 12.9,
+      "sessions": 30,
+      "total_km": 131.9,
+      "total_hours": 13.3,
       "avg_hr": 142,
-      "avg_cadence": 163,
-      "avg_distance_km": 4.41
+      "avg_cadence": 164,
+      "avg_distance_km": 4.4
     },
     "strength": {
       "sessions": 46,
@@ -171,32 +171,32 @@ window.GARMIN_DATA = {
       "avg_duration_min": 44
     },
     "hiit": {
-      "sessions": 30,
-      "total_hours": 28.7
+      "sessions": 29,
+      "total_hours": 27.4
     },
     "health_averages": {
       "hrv_mean_ms": 51.8,
-      "hrv_balanced_days_pct": 75,
+      "hrv_balanced_days_pct": 76,
       "rhr_mean_bpm": 45.8,
-      "sleep_mean_hours": 6.48,
-      "sleep_mean_score": 73.2,
-      "stress_mean": 28.4,
-      "body_battery_max_mean": 72.9,
-      "steps_mean": 10659
+      "sleep_mean_hours": 6.49,
+      "sleep_mean_score": 73.1,
+      "stress_mean": 28.5,
+      "body_battery_max_mean": 73.0,
+      "steps_mean": 10669
     }
   },
   "monthly_progression": [
     {
       "month": "2026-06",
-      "total_sessions": 13,
-      "total_hours": 11.7,
-      "total_load": 664,
+      "total_sessions": 12,
+      "total_hours": 10.4,
+      "total_load": 636,
       "run_sessions": 1,
       "run_km": 4.8,
       "strength_sessions": 0,
       "strength_hours": 0.0,
-      "hiit_sessions": 11,
-      "hiit_hours": 11.1,
+      "hiit_sessions": 10,
+      "hiit_hours": 9.8,
       "run_avg_pace": "6:35"
     },
     {
@@ -266,45 +266,19 @@ window.GARMIN_DATA = {
     },
     {
       "month": "2026-12",
-      "total_sessions": 3,
-      "total_hours": 1.0,
-      "total_load": 92,
-      "run_sessions": 1,
-      "run_km": 3.5,
+      "total_sessions": 4,
+      "total_hours": 1.4,
+      "total_load": 181,
+      "run_sessions": 2,
+      "run_km": 7.5,
       "strength_sessions": 1,
       "strength_hours": 0.7,
       "hiit_sessions": 1,
       "hiit_hours": 0.0,
-      "run_avg_pace": "5:48"
+      "run_avg_pace": "5:58"
     }
   ],
   "daily_series": [
-    {
-      "date": "2026-06-09",
-      "rhr": 48,
-      "stress": 28,
-      "bb_max": 51,
-      "bb_min": 5,
-      "steps": 10862,
-      "active_kcal": 504,
-      "sleep_score": 73,
-      "sleep_hours": 5.7,
-      "deep_hours": 1.6,
-      "rem_hours": 0.72,
-      "hrv_night": 53,
-      "hrv_weekly": 47,
-      "hrv_status": "UNBALANCED",
-      "hrv_base_low": 49,
-      "hrv_base_high": 69,
-      "readiness": 69,
-      "load": 27.8,
-      "acute_load": 205,
-      "chronic_load": 204,
-      "acwr": 1.0,
-      "ctl": 35.3,
-      "atl": 28.6,
-      "tsb": 6.7
-    },
     {
       "date": "2026-06-10",
       "rhr": 47,
@@ -823,7 +797,7 @@ window.GARMIN_DATA = {
       "acwr": 0.51,
       "ctl": 32.3,
       "atl": 17.5,
-      "tsb": 12.7
+      "tsb": 12.6
     },
     {
       "date": "2026-06-30",
@@ -4962,11 +4936,11 @@ window.GARMIN_DATA = {
     {
       "date": "2026-12-06",
       "rhr": 50,
-      "stress": 26,
+      "stress": 35,
       "bb_max": 68,
-      "bb_min": 19,
-      "steps": 3040,
-      "active_kcal": 42,
+      "bb_min": 16,
+      "steps": 8004,
+      "active_kcal": 104,
       "sleep_score": 75,
       "sleep_hours": 6.82,
       "deep_hours": 1.07,
@@ -4976,7 +4950,7 @@ window.GARMIN_DATA = {
       "hrv_status": "BALANCED",
       "hrv_base_low": 48,
       "hrv_base_high": 60,
-      "readiness": 72,
+      "readiness": 69,
       "load": 0.0,
       "acute_load": 77,
       "chronic_load": 138,
@@ -4984,9 +4958,64 @@ window.GARMIN_DATA = {
       "ctl": 23.0,
       "atl": 11.5,
       "tsb": 10.1
+    },
+    {
+      "date": "2026-12-07",
+      "rhr": 51,
+      "stress": 37,
+      "bb_max": 61,
+      "bb_min": 14,
+      "steps": 7662,
+      "active_kcal": 394,
+      "sleep_score": 54,
+      "sleep_hours": 7.53,
+      "deep_hours": 1.0,
+      "rem_hours": 0.88,
+      "hrv_night": 43,
+      "hrv_weekly": 49,
+      "hrv_status": "BALANCED",
+      "hrv_base_low": 48,
+      "hrv_base_high": 60,
+      "readiness": 57,
+      "load": 88.6,
+      "acute_load": 177,
+      "chronic_load": 160,
+      "acwr": 1.11,
+      "ctl": 24.6,
+      "atl": 22.5,
+      "tsb": 11.5
     }
   ],
   "recent_activities": [
+    {
+      "id": 25317776140,
+      "date": "2026-12-07",
+      "start_time": "2026-12-07 10:05:52",
+      "name": "Ciudad Rodrigo Carrera",
+      "type": "running",
+      "duration_min": 24.5,
+      "distance_km": 4.01,
+      "pace_min_km": "6:06",
+      "pace_sec": 366,
+      "avg_hr": 148,
+      "max_hr": 170,
+      "cadence": 171,
+      "load": 89,
+      "aerobic_te": 3.7,
+      "anaerobic_te": 0,
+      "te_label": "TEMPO",
+      "calories": 378,
+      "total_sets": null,
+      "total_reps": null,
+      "hr_zones_min": [
+        0.6,
+        16.3,
+        3.7,
+        2.4,
+        0.3
+      ],
+      "exercises": []
+    },
     {
       "id": 25278998585,
       "date": "2026-12-03",
@@ -8234,35 +8263,6 @@ window.GARMIN_DATA = {
           "volume_kg": 0.0
         }
       ]
-    },
-    {
-      "id": 24157030309,
-      "date": "2026-08-29",
-      "start_time": "2026-08-29 10:28:39",
-      "name": "Ciudad Rodrigo Carrera",
-      "type": "running",
-      "duration_min": 28.2,
-      "distance_km": 4.81,
-      "pace_min_km": "5:52",
-      "pace_sec": 352,
-      "avg_hr": 145,
-      "max_hr": 169,
-      "cadence": 163,
-      "load": 134,
-      "aerobic_te": 4.1,
-      "anaerobic_te": 0.2,
-      "te_label": "TEMPO",
-      "calories": 424,
-      "total_sets": null,
-      "total_reps": null,
-      "hr_zones_min": [
-        0.7,
-        18.3,
-        7.2,
-        1.0,
-        0.3
-      ],
-      "exercises": []
     }
   ]
 };
