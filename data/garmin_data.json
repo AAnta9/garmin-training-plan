@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "last_sync": "2026-12-16 19:27:39",
+    "last_sync": "2026-12-16 19:49:58",
     "scheduled_cron": "Todos los días a las 09:00 AM (Europe/Madrid)",
     "api_source": "Garmin Connect Official Personal API v1.0 (personal.connectapi.garmin.com)",
     "analysis_window_start": "2026-06-19",
@@ -130,8 +130,8 @@
   "morning_check_in": {
     "date": "2026-12-16",
     "semaphore": "AMBER",
-    "readiness_score": 60,
-    "headline": "Miércoles · Carrera 1 (Base Z2) — Carga Adaptada (Readiness 60/100 · VFC 7d 45 ms)",
+    "readiness_score": 59,
+    "headline": "Miércoles · Carrera 1 (Base Z2) — Carga Adaptada (Readiness 59/100 · VFC 7d 45 ms)",
     "coach_advice": "Sueño anoche: 6.05h (score 69/100), Body Battery 58/100, VFC anoche 41 ms (media 7d 45 ms en LOW) y FC en reposo 52 ppm (+6.1 ppm sobre tu media de 45.9). Toca Rodaje Aeróbico en Zona 2 estricta (135–151 ppm, cadencia >=168 spm) para oxigenar piernas con rodillas descansadas desde el lunes.",
     "metrics_today": {
       "hrv_last_night_ms": 41,
@@ -182,7 +182,7 @@
       "sleep_mean_score": 73.2,
       "stress_mean": 28.3,
       "body_battery_max_mean": 73.3,
-      "steps_mean": 10838
+      "steps_mean": 10847
     }
   },
   "monthly_progression": [
@@ -4962,11 +4962,11 @@
     {
       "date": "2026-12-16",
       "rhr": 52,
-      "stress": 33,
+      "stress": 39,
       "bb_max": 58,
-      "bb_min": 19,
-      "steps": 4419,
-      "active_kcal": 259,
+      "bb_min": 13,
+      "steps": 6033,
+      "active_kcal": 293,
       "sleep_score": 69,
       "sleep_hours": 6.05,
       "deep_hours": 0.85,
@@ -4976,7 +4976,7 @@
       "hrv_status": "LOW",
       "hrv_base_low": 48,
       "hrv_base_high": 60,
-      "readiness": 60,
+      "readiness": 59,
       "load": 6.6,
       "acute_load": 101,
       "chronic_load": 83,
