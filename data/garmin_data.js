@@ -1,6 +1,6 @@
 window.GARMIN_DATA = {
   "metadata": {
-    "last_sync": "2026-12-16 04:38:24",
+    "last_sync": "2026-12-16 19:27:39",
     "scheduled_cron": "Todos los días a las 09:00 AM (Europe/Madrid)",
     "api_source": "Garmin Connect Official Personal API v1.0 (personal.connectapi.garmin.com)",
     "analysis_window_start": "2026-06-19",
@@ -130,33 +130,33 @@ window.GARMIN_DATA = {
   "morning_check_in": {
     "date": "2026-12-16",
     "semaphore": "AMBER",
-    "readiness_score": 41,
-    "headline": "Miércoles · Carrera 1 (Base Z2) — Carga Adaptada (Readiness 41/100 · VFC 7d 50 ms)",
-    "coach_advice": "Sueño anoche: 7.0h (score 78/100), Body Battery 22/100, VFC anoche 52 ms (media 7d 50 ms en UNBALANCED) y FC en reposo 53 ppm (+7.1 ppm sobre tu media de 45.9). Toca Rodaje Aeróbico en Zona 2 estricta (135–151 ppm, cadencia >=168 spm) para oxigenar piernas con rodillas descansadas desde el lunes.",
+    "readiness_score": 60,
+    "headline": "Miércoles · Carrera 1 (Base Z2) — Carga Adaptada (Readiness 60/100 · VFC 7d 45 ms)",
+    "coach_advice": "Sueño anoche: 6.05h (score 69/100), Body Battery 58/100, VFC anoche 41 ms (media 7d 45 ms en LOW) y FC en reposo 52 ppm (+6.1 ppm sobre tu media de 45.9). Toca Rodaje Aeróbico en Zona 2 estricta (135–151 ppm, cadencia >=168 spm) para oxigenar piernas con rodillas descansadas desde el lunes.",
     "metrics_today": {
-      "hrv_last_night_ms": null,
-      "hrv_weekly_avg_ms": null,
-      "hrv_status": "UNBALANCED",
+      "hrv_last_night_ms": 41,
+      "hrv_weekly_avg_ms": 45,
+      "hrv_status": "LOW",
       "hrv_baseline": "50 - 60 ms",
-      "rhr_bpm": 53,
-      "rhr_delta_vs_avg": 7.1,
-      "sleep_hours": null,
-      "sleep_score": null,
-      "deep_sleep_hours": null,
-      "rem_sleep_hours": null,
-      "body_battery_wake": 22,
+      "rhr_bpm": 52,
+      "rhr_delta_vs_avg": 6.1,
+      "sleep_hours": 6.05,
+      "sleep_score": 69,
+      "deep_sleep_hours": 0.85,
+      "rem_sleep_hours": 0.65,
+      "body_battery_wake": 58,
       "stress_yesterday": 25,
-      "acute_load": 92,
-      "chronic_load": 81,
-      "acwr": 1.14,
-      "ctl": 22.4,
-      "atl": 14.0,
+      "acute_load": 101,
+      "chronic_load": 83,
+      "acwr": 1.22,
+      "ctl": 22.5,
+      "atl": 15.0,
       "tsb": 6.6
     }
   },
   "six_month_summary": {
-    "total_activities": 110,
-    "total_hours": 74.7,
+    "total_activities": 111,
+    "total_hours": 75.4,
     "running": {
       "sessions": 30,
       "total_km": 134.4,
@@ -166,8 +166,8 @@ window.GARMIN_DATA = {
       "avg_distance_km": 4.48
     },
     "strength": {
-      "sessions": 48,
-      "total_hours": 35.1,
+      "sessions": 49,
+      "total_hours": 35.8,
       "avg_duration_min": 44
     },
     "hiit": {
@@ -175,14 +175,14 @@ window.GARMIN_DATA = {
       "total_hours": 21.4
     },
     "health_averages": {
-      "hrv_mean_ms": 51.7,
+      "hrv_mean_ms": 51.6,
       "hrv_balanced_days_pct": 75,
       "rhr_mean_bpm": 45.9,
       "sleep_mean_hours": 6.5,
       "sleep_mean_score": 73.2,
       "stress_mean": 28.3,
-      "body_battery_max_mean": 73.1,
-      "steps_mean": 10814
+      "body_battery_max_mean": 73.3,
+      "steps_mean": 10838
     }
   },
   "monthly_progression": [
@@ -266,13 +266,13 @@ window.GARMIN_DATA = {
     },
     {
       "month": "2026-12",
-      "total_sessions": 7,
-      "total_hours": 3.7,
-      "total_load": 305,
+      "total_sessions": 8,
+      "total_hours": 4.3,
+      "total_load": 312,
       "run_sessions": 3,
       "run_km": 14.8,
-      "strength_sessions": 3,
-      "strength_hours": 2.2,
+      "strength_sessions": 4,
+      "strength_hours": 2.8,
       "hiit_sessions": 1,
       "hiit_hours": 0.0,
       "run_avg_pace": "6:15"
@@ -4961,32 +4961,104 @@ window.GARMIN_DATA = {
     },
     {
       "date": "2026-12-16",
-      "rhr": 53,
+      "rhr": 52,
       "stress": 33,
-      "bb_max": 22,
+      "bb_max": 58,
       "bb_min": 19,
-      "steps": 111,
-      "active_kcal": 0,
-      "sleep_score": null,
-      "sleep_hours": null,
-      "deep_hours": null,
-      "rem_hours": null,
-      "hrv_night": null,
-      "hrv_weekly": null,
-      "hrv_status": null,
-      "hrv_base_low": null,
-      "hrv_base_high": null,
-      "readiness": 41,
-      "load": 0.0,
-      "acute_load": 92,
-      "chronic_load": 81,
-      "acwr": 1.14,
-      "ctl": 22.4,
-      "atl": 14.0,
+      "steps": 4419,
+      "active_kcal": 259,
+      "sleep_score": 69,
+      "sleep_hours": 6.05,
+      "deep_hours": 0.85,
+      "rem_hours": 0.65,
+      "hrv_night": 41,
+      "hrv_weekly": 45,
+      "hrv_status": "LOW",
+      "hrv_base_low": 48,
+      "hrv_base_high": 60,
+      "readiness": 60,
+      "load": 6.6,
+      "acute_load": 101,
+      "chronic_load": 83,
+      "acwr": 1.22,
+      "ctl": 22.5,
+      "atl": 15.0,
       "tsb": 6.6
     }
   ],
   "recent_activities": [
+    {
+      "id": 25414372165,
+      "date": "2026-12-16",
+      "start_time": "2026-12-16 14:25:46",
+      "name": "HYBRID · Sem 5 · Martes (Upper",
+      "type": "strength_training",
+      "duration_min": 38.9,
+      "distance_km": 0.0,
+      "pace_min_km": null,
+      "pace_sec": null,
+      "avg_hr": 98,
+      "max_hr": 136,
+      "cadence": null,
+      "load": 7,
+      "aerobic_te": 0.9,
+      "anaerobic_te": 0,
+      "te_label": "AEROBIC_BASE",
+      "calories": 248,
+      "total_sets": 30,
+      "total_reps": 118,
+      "hr_zones_min": [
+        2.9,
+        0.1,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "exercises": [
+        {
+          "name": "Jump Rope",
+          "sets": 1,
+          "reps": 10,
+          "max_weight_kg": 0.0,
+          "volume_kg": 0.0
+        },
+        {
+          "name": "Pull Up",
+          "sets": 7,
+          "reps": 35,
+          "max_weight_kg": 13.8,
+          "volume_kg": 289.0
+        },
+        {
+          "name": "Barbell Bench Press",
+          "sets": 4,
+          "reps": 16,
+          "max_weight_kg": 102.5,
+          "volume_kg": 1640.0
+        },
+        {
+          "name": "Military Press",
+          "sets": 3,
+          "reps": 15,
+          "max_weight_kg": 52.5,
+          "volume_kg": 788.0
+        },
+        {
+          "name": "Dumbbell Row",
+          "sets": 3,
+          "reps": 24,
+          "max_weight_kg": 34.0,
+          "volume_kg": 816.0
+        },
+        {
+          "name": "Unknown",
+          "sets": 12,
+          "reps": 18,
+          "max_weight_kg": 0.0,
+          "volume_kg": 0.0
+        }
+      ]
+    },
     {
       "id": 25403590829,
       "date": "2026-12-15",
@@ -8233,85 +8305,6 @@ window.GARMIN_DATA = {
         0.5
       ],
       "exercises": []
-    },
-    {
-      "id": 24231486596,
-      "date": "2026-09-04",
-      "start_time": "2026-09-04 08:08:46",
-      "name": "Fuerza",
-      "type": "strength_training",
-      "duration_min": 41.8,
-      "distance_km": 0.0,
-      "pace_min_km": null,
-      "pace_sec": null,
-      "avg_hr": 72,
-      "max_hr": 102,
-      "cadence": null,
-      "load": 2,
-      "aerobic_te": 0.1,
-      "anaerobic_te": 0,
-      "te_label": "AEROBIC_BASE",
-      "calories": 105,
-      "total_sets": 21,
-      "total_reps": 188,
-      "hr_zones_min": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0
-      ],
-      "exercises": [
-        {
-          "name": "Lateral Raise",
-          "sets": 3,
-          "reps": 36,
-          "max_weight_kg": 12.0,
-          "volume_kg": 336.0
-        },
-        {
-          "name": "Military Press",
-          "sets": 4,
-          "reps": 24,
-          "max_weight_kg": 45.0,
-          "volume_kg": 1080.0
-        },
-        {
-          "name": "Barbell Split Jerk",
-          "sets": 3,
-          "reps": 30,
-          "max_weight_kg": 50.0,
-          "volume_kg": 1500.0
-        },
-        {
-          "name": "Triceps Pressdown",
-          "sets": 3,
-          "reps": 36,
-          "max_weight_kg": 14.0,
-          "volume_kg": 504.0
-        },
-        {
-          "name": "Incline Dumbbell Bench Press",
-          "sets": 3,
-          "reps": 30,
-          "max_weight_kg": 25.0,
-          "volume_kg": 750.0
-        },
-        {
-          "name": "Lat Pulldown",
-          "sets": 1,
-          "reps": 0,
-          "max_weight_kg": 0.0,
-          "volume_kg": 0.0
-        },
-        {
-          "name": "Barbell Row",
-          "sets": 4,
-          "reps": 32,
-          "max_weight_kg": 80.0,
-          "volume_kg": 2560.0
-        }
-      ]
     }
   ]
 };
