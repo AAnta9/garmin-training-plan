@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "last_sync": "2026-12-15 05:55:18",
+    "last_sync": "2026-12-16 04:14:56",
     "scheduled_cron": "Todos los días a las 09:00 AM (Europe/Madrid)",
     "api_source": "Garmin Connect Official Personal API v1.0 (personal.connectapi.garmin.com)",
-    "analysis_window_start": "2026-06-18",
-    "analysis_window_end": "2026-12-15",
+    "analysis_window_start": "2026-06-19",
+    "analysis_window_end": "2026-12-16",
     "total_days_analyzed": 181
   },
   "athlete_profile": {
@@ -128,11 +128,11 @@
     ]
   },
   "morning_check_in": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "semaphore": "AMBER",
-    "readiness_score": 43,
-    "headline": "Martes · Gimnasio 2 (Upper A · Torso) — Carga Adaptada (Readiness 43/100 · VFC 7d 50 ms)",
-    "coach_advice": "Sueño anoche: 7.0h (score 78/100), Body Battery 16/100, VFC anoche 52 ms (media 7d 50 ms en UNBALANCED) y FC en reposo 53 ppm (+7.1 ppm sobre tu media de 45.9). Prioriza Tren Superior A (Press Banca, Dominadas, Militar y Remo) según tu % de 1RM con 0 impacto articular en las rodillas.",
+    "readiness_score": 41,
+    "headline": "Miércoles · Carrera 1 (Base Z2) — Carga Adaptada (Readiness 41/100 · VFC 7d 50 ms)",
+    "coach_advice": "Sueño anoche: 7.0h (score 78/100), Body Battery 22/100, VFC anoche 52 ms (media 7d 50 ms en UNBALANCED) y FC en reposo 53 ppm (+7.1 ppm sobre tu media de 45.9). Toca Rodaje Aeróbico en Zona 2 estricta (135–151 ppm, cadencia >=168 spm) para oxigenar piernas con rodillas descansadas desde el lunes.",
     "metrics_today": {
       "hrv_last_night_ms": null,
       "hrv_weekly_avg_ms": null,
@@ -144,19 +144,19 @@
       "sleep_score": null,
       "deep_sleep_hours": null,
       "rem_sleep_hours": null,
-      "body_battery_wake": 16,
-      "stress_yesterday": 33,
-      "acute_load": 106,
-      "chronic_load": 98,
-      "acwr": 1.08,
-      "ctl": 22.8,
-      "atl": 15.6,
-      "tsb": 5.1
+      "body_battery_wake": 22,
+      "stress_yesterday": 25,
+      "acute_load": 92,
+      "chronic_load": 81,
+      "acwr": 1.14,
+      "ctl": 22.4,
+      "atl": 14.0,
+      "tsb": 6.6
     }
   },
   "six_month_summary": {
     "total_activities": 110,
-    "total_hours": 74.9,
+    "total_hours": 74.7,
     "running": {
       "sessions": 30,
       "total_km": 134.4,
@@ -166,37 +166,37 @@
       "avg_distance_km": 4.48
     },
     "strength": {
-      "sessions": 47,
-      "total_hours": 34.3,
+      "sessions": 48,
+      "total_hours": 35.1,
       "avg_duration_min": 44
     },
     "hiit": {
-      "sessions": 24,
-      "total_hours": 22.4
+      "sessions": 23,
+      "total_hours": 21.4
     },
     "health_averages": {
       "hrv_mean_ms": 51.7,
       "hrv_balanced_days_pct": 75,
       "rhr_mean_bpm": 45.9,
       "sleep_mean_hours": 6.5,
-      "sleep_mean_score": 73.1,
+      "sleep_mean_score": 73.2,
       "stress_mean": 28.3,
-      "body_battery_max_mean": 73.0,
-      "steps_mean": 10802
+      "body_battery_max_mean": 73.1,
+      "steps_mean": 10814
     }
   },
   "monthly_progression": [
     {
       "month": "2026-06",
-      "total_sessions": 5,
-      "total_hours": 4.8,
-      "total_load": 268,
+      "total_sessions": 4,
+      "total_hours": 3.8,
+      "total_load": 213,
       "run_sessions": 0,
       "run_km": 0.0,
       "strength_sessions": 0,
       "strength_hours": 0.0,
-      "hiit_sessions": 5,
-      "hiit_hours": 4.8,
+      "hiit_sessions": 4,
+      "hiit_hours": 3.8,
       "run_avg_pace": null
     },
     {
@@ -266,45 +266,19 @@
     },
     {
       "month": "2026-12",
-      "total_sessions": 6,
-      "total_hours": 2.9,
-      "total_load": 300,
+      "total_sessions": 7,
+      "total_hours": 3.7,
+      "total_load": 305,
       "run_sessions": 3,
       "run_km": 14.8,
-      "strength_sessions": 2,
-      "strength_hours": 1.4,
+      "strength_sessions": 3,
+      "strength_hours": 2.2,
       "hiit_sessions": 1,
       "hiit_hours": 0.0,
       "run_avg_pace": "6:15"
     }
   ],
   "daily_series": [
-    {
-      "date": "2026-06-18",
-      "rhr": 48,
-      "stress": 31,
-      "bb_max": 61,
-      "bb_min": 5,
-      "steps": 8968,
-      "active_kcal": 396,
-      "sleep_score": 66,
-      "sleep_hours": 5.15,
-      "deep_hours": 1.4,
-      "rem_hours": 0.53,
-      "hrv_night": 48,
-      "hrv_weekly": 48,
-      "hrv_status": "UNBALANCED",
-      "hrv_base_low": 49,
-      "hrv_base_high": 68,
-      "readiness": 65,
-      "load": 54.5,
-      "acute_load": 320,
-      "chronic_load": 237,
-      "acwr": 1.35,
-      "ctl": 37.3,
-      "atl": 42.8,
-      "tsb": -3.9
-    },
     {
       "date": "2026-06-19",
       "rhr": 48,
@@ -327,9 +301,9 @@
       "acute_load": 263,
       "chronic_load": 228,
       "acwr": 1.16,
-      "ctl": 36.4,
+      "ctl": 36.3,
       "atl": 36.7,
-      "tsb": -5.5
+      "tsb": -5.6
     },
     {
       "date": "2026-06-20",
@@ -353,9 +327,9 @@
       "acute_load": 216,
       "chronic_load": 227,
       "acwr": 0.95,
-      "ctl": 35.6,
+      "ctl": 35.5,
       "atl": 31.4,
-      "tsb": -0.2
+      "tsb": -0.3
     },
     {
       "date": "2026-06-21",
@@ -379,9 +353,9 @@
       "acute_load": 178,
       "chronic_load": 219,
       "acwr": 0.81,
-      "ctl": 34.7,
+      "ctl": 34.6,
       "atl": 26.9,
-      "tsb": 4.1
+      "tsb": 4.0
     },
     {
       "date": "2026-06-22",
@@ -405,9 +379,9 @@
       "acute_load": 244,
       "chronic_load": 238,
       "acwr": 1.03,
-      "ctl": 35.7,
+      "ctl": 35.6,
       "atl": 34.0,
-      "tsb": 7.8
+      "tsb": 7.7
     },
     {
       "date": "2026-06-23",
@@ -431,9 +405,9 @@
       "acute_load": 227,
       "chronic_load": 232,
       "acwr": 0.98,
-      "ctl": 35.4,
+      "ctl": 35.3,
       "atl": 32.1,
-      "tsb": 1.7
+      "tsb": 1.6
     },
     {
       "date": "2026-06-24",
@@ -459,7 +433,7 @@
       "acwr": 1.2,
       "ctl": 36.2,
       "atl": 37.9,
-      "tsb": 3.3
+      "tsb": 3.2
     },
     {
       "date": "2026-06-25",
@@ -483,9 +457,9 @@
       "acute_load": 230,
       "chronic_load": 228,
       "acwr": 1.01,
-      "ctl": 35.4,
+      "ctl": 35.3,
       "atl": 32.5,
-      "tsb": -1.7
+      "tsb": -1.8
     },
     {
       "date": "2026-06-26",
@@ -511,7 +485,7 @@
       "acwr": 0.85,
       "ctl": 34.5,
       "atl": 27.9,
-      "tsb": 2.9
+      "tsb": 2.8
     },
     {
       "date": "2026-06-27",
@@ -535,9 +509,9 @@
       "acute_load": 156,
       "chronic_load": 223,
       "acwr": 0.7,
-      "ctl": 33.7,
+      "ctl": 33.6,
       "atl": 23.9,
-      "tsb": 6.7
+      "tsb": 6.6
     },
     {
       "date": "2026-06-28",
@@ -561,7 +535,7 @@
       "acute_load": 128,
       "chronic_load": 223,
       "acwr": 0.57,
-      "ctl": 32.9,
+      "ctl": 32.8,
       "atl": 20.5,
       "tsb": 9.8
     },
@@ -613,9 +587,9 @@
       "acute_load": 142,
       "chronic_load": 196,
       "acwr": 0.73,
-      "ctl": 32.4,
+      "ctl": 32.3,
       "atl": 21.2,
-      "tsb": 14.6
+      "tsb": 14.5
     },
     {
       "date": "2026-07-01",
@@ -641,7 +615,7 @@
       "acwr": 0.79,
       "ctl": 32.4,
       "atl": 23.0,
-      "tsb": 11.2
+      "tsb": 11.1
     },
     {
       "date": "2026-07-02",
@@ -667,7 +641,7 @@
       "acwr": 0.74,
       "ctl": 31.9,
       "atl": 21.4,
-      "tsb": 9.4
+      "tsb": 9.3
     },
     {
       "date": "2026-07-03",
@@ -693,7 +667,7 @@
       "acwr": 0.76,
       "ctl": 31.7,
       "atl": 21.7,
-      "tsb": 10.6
+      "tsb": 10.5
     },
     {
       "date": "2026-07-04",
@@ -719,7 +693,7 @@
       "acwr": 1.1,
       "ctl": 33.2,
       "atl": 32.0,
-      "tsb": 10.0
+      "tsb": 9.9
     },
     {
       "date": "2026-07-05",
@@ -745,7 +719,7 @@
       "acwr": 0.9,
       "ctl": 32.4,
       "atl": 27.5,
-      "tsb": 1.2
+      "tsb": 1.1
     },
     {
       "date": "2026-07-06",
@@ -771,7 +745,7 @@
       "acwr": 0.92,
       "ctl": 32.2,
       "atl": 26.9,
-      "tsb": 5.0
+      "tsb": 4.9
     },
     {
       "date": "2026-07-07",
@@ -795,9 +769,9 @@
       "acute_load": 161,
       "chronic_load": 206,
       "acwr": 0.78,
-      "ctl": 31.5,
+      "ctl": 31.4,
       "atl": 23.1,
-      "tsb": 5.3
+      "tsb": 5.2
     },
     {
       "date": "2026-07-08",
@@ -823,7 +797,7 @@
       "acwr": 0.88,
       "ctl": 31.5,
       "atl": 24.7,
-      "tsb": 8.4
+      "tsb": 8.3
     },
     {
       "date": "2026-07-09",
@@ -873,9 +847,9 @@
       "acute_load": 140,
       "chronic_load": 189,
       "acwr": 0.74,
-      "ctl": 30.5,
+      "ctl": 30.4,
       "atl": 20.5,
-      "tsb": 7.3
+      "tsb": 7.2
     },
     {
       "date": "2026-07-11",
@@ -899,9 +873,9 @@
       "acute_load": 115,
       "chronic_load": 165,
       "acwr": 0.7,
-      "ctl": 29.8,
+      "ctl": 29.7,
       "atl": 17.6,
-      "tsb": 10.0
+      "tsb": 9.9
     },
     {
       "date": "2026-07-12",
@@ -927,7 +901,7 @@
       "acwr": 0.73,
       "ctl": 29.6,
       "atl": 18.6,
-      "tsb": 12.2
+      "tsb": 12.1
     },
     {
       "date": "2026-07-13",
@@ -953,7 +927,7 @@
       "acwr": 0.63,
       "ctl": 28.9,
       "atl": 15.9,
-      "tsb": 11.1
+      "tsb": 11.0
     },
     {
       "date": "2026-07-14",
@@ -977,7 +951,7 @@
       "acute_load": 145,
       "chronic_load": 151,
       "acwr": 0.96,
-      "ctl": 29.4,
+      "ctl": 29.3,
       "atl": 20.3,
       "tsb": 13.0
     },
@@ -1005,7 +979,7 @@
       "acwr": 1.16,
       "ctl": 29.8,
       "atl": 24.4,
-      "tsb": 9.1
+      "tsb": 9.0
     },
     {
       "date": "2026-07-16",
@@ -1029,7 +1003,7 @@
       "acute_load": 227,
       "chronic_load": 159,
       "acwr": 1.43,
-      "ctl": 30.6,
+      "ctl": 30.5,
       "atl": 29.6,
       "tsb": 5.4
     },
@@ -1057,7 +1031,7 @@
       "acwr": 1.18,
       "ctl": 29.8,
       "atl": 25.3,
-      "tsb": 1.0
+      "tsb": 0.9
     },
     {
       "date": "2026-07-18",
@@ -1083,7 +1057,7 @@
       "acwr": 1.32,
       "ctl": 30.5,
       "atl": 30.2,
-      "tsb": 4.5
+      "tsb": 4.4
     },
     {
       "date": "2026-07-19",
@@ -1133,7 +1107,7 @@
       "acute_load": 155,
       "chronic_load": 154,
       "acwr": 1.01,
-      "ctl": 29.1,
+      "ctl": 29.0,
       "atl": 22.2,
       "tsb": 3.9
     },
@@ -1159,7 +1133,7 @@
       "acute_load": 202,
       "chronic_load": 164,
       "acwr": 1.24,
-      "ctl": 29.8,
+      "ctl": 29.7,
       "atl": 27.3,
       "tsb": 6.9
     },
@@ -1211,9 +1185,9 @@
       "acute_load": 266,
       "chronic_load": 173,
       "acwr": 1.54,
-      "ctl": 31.0,
+      "ctl": 30.9,
       "atl": 34.7,
-      "tsb": -0.2
+      "tsb": -0.3
     },
     {
       "date": "2026-07-24",
@@ -1239,7 +1213,7 @@
       "acwr": 1.46,
       "ctl": 31.1,
       "atl": 35.1,
-      "tsb": -3.7
+      "tsb": -3.8
     },
     {
       "date": "2026-07-25",
@@ -1263,7 +1237,7 @@
       "acute_load": 306,
       "chronic_load": 199,
       "acwr": 1.54,
-      "ctl": 32.0,
+      "ctl": 31.9,
       "atl": 39.7,
       "tsb": -4.0
     },
@@ -1317,7 +1291,7 @@
       "acwr": 1.48,
       "ctl": 32.7,
       "atl": 42.8,
-      "tsb": -2.8
+      "tsb": -2.9
     },
     {
       "date": "2026-07-28",
@@ -1341,9 +1315,9 @@
       "acute_load": 314,
       "chronic_load": 221,
       "acwr": 1.42,
-      "ctl": 32.8,
+      "ctl": 32.7,
       "atl": 41.5,
-      "tsb": -10.0
+      "tsb": -10.1
     },
     {
       "date": "2026-07-29",
@@ -1421,7 +1395,7 @@
       "acwr": 1.15,
       "ctl": 32.3,
       "atl": 35.7,
-      "tsb": -8.5
+      "tsb": -8.6
     },
     {
       "date": "2026-08-01",
@@ -1445,7 +1419,7 @@
       "acute_load": 211,
       "chronic_load": 200,
       "acwr": 1.06,
-      "ctl": 31.6,
+      "ctl": 31.5,
       "atl": 30.6,
       "tsb": -3.4
     },
@@ -1473,7 +1447,7 @@
       "acwr": 0.87,
       "ctl": 30.8,
       "atl": 26.2,
-      "tsb": 1.0
+      "tsb": 0.9
     },
     {
       "date": "2026-08-03",
@@ -1497,9 +1471,9 @@
       "acute_load": 142,
       "chronic_load": 194,
       "acwr": 0.73,
-      "ctl": 30.1,
+      "ctl": 30.0,
       "atl": 22.5,
-      "tsb": 4.6
+      "tsb": 4.5
     },
     {
       "date": "2026-08-04",
@@ -1551,7 +1525,7 @@
       "acwr": 1.24,
       "ctl": 32.1,
       "atl": 36.8,
-      "tsb": 5.3
+      "tsb": 5.2
     },
     {
       "date": "2026-08-06",
@@ -1575,7 +1549,7 @@
       "acute_load": 270,
       "chronic_load": 225,
       "acwr": 1.2,
-      "ctl": 32.2,
+      "ctl": 32.1,
       "atl": 36.3,
       "tsb": -4.6
     },
@@ -1627,7 +1601,7 @@
       "acute_load": 188,
       "chronic_load": 227,
       "acwr": 0.83,
-      "ctl": 30.8,
+      "ctl": 30.7,
       "atl": 27.3,
       "tsb": 0.3
     },
@@ -1681,7 +1655,7 @@
       "acwr": 1.1,
       "ctl": 32.0,
       "atl": 36.2,
-      "tsb": 6.7
+      "tsb": 6.6
     },
     {
       "date": "2026-08-11",
@@ -1705,7 +1679,7 @@
       "acute_load": 246,
       "chronic_load": 241,
       "acwr": 1.02,
-      "ctl": 31.7,
+      "ctl": 31.6,
       "atl": 33.5,
       "tsb": -4.2
     },
@@ -1757,7 +1731,7 @@
       "acute_load": 176,
       "chronic_load": 216,
       "acwr": 0.82,
-      "ctl": 30.4,
+      "ctl": 30.3,
       "atl": 25.8,
       "tsb": 1.8
     },
@@ -1887,7 +1861,7 @@
       "acute_load": 308,
       "chronic_load": 241,
       "acwr": 1.28,
-      "ctl": 32.0,
+      "ctl": 31.9,
       "atl": 39.5,
       "tsb": 5.6
     },
@@ -2043,7 +2017,7 @@
       "acute_load": 227,
       "chronic_load": 196,
       "acwr": 1.16,
-      "ctl": 30.7,
+      "ctl": 30.6,
       "atl": 31.1,
       "tsb": -4.4
     },
@@ -2175,7 +2149,7 @@
       "acwr": 1.47,
       "ctl": 32.8,
       "atl": 43.5,
-      "tsb": 2.0
+      "tsb": 1.9
     },
     {
       "date": "2026-08-30",
@@ -2279,7 +2253,7 @@
       "acwr": 0.84,
       "ctl": 30.0,
       "atl": 24.7,
-      "tsb": 2.0
+      "tsb": 1.9
     },
     {
       "date": "2026-09-03",
@@ -2331,7 +2305,7 @@
       "acwr": 0.62,
       "ctl": 28.7,
       "atl": 18.8,
-      "tsb": 7.8
+      "tsb": 7.7
     },
     {
       "date": "2026-09-05",
@@ -2383,7 +2357,7 @@
       "acwr": 1.11,
       "ctl": 31.2,
       "atl": 33.8,
-      "tsb": -7.4
+      "tsb": -7.5
     },
     {
       "date": "2026-09-07",
@@ -2485,7 +2459,7 @@
       "acute_load": 130,
       "chronic_load": 196,
       "acwr": 0.66,
-      "ctl": 28.7,
+      "ctl": 28.6,
       "atl": 20.0,
       "tsb": 7.1
     },
@@ -2591,7 +2565,7 @@
       "acwr": 0.9,
       "ctl": 29.4,
       "atl": 26.6,
-      "tsb": 0.1
+      "tsb": 0.0
     },
     {
       "date": "2026-09-15",
@@ -2615,7 +2589,7 @@
       "acute_load": 176,
       "chronic_load": 183,
       "acwr": 0.96,
-      "ctl": 29.1,
+      "ctl": 29.0,
       "atl": 25.0,
       "tsb": 2.8
     },
@@ -2693,7 +2667,7 @@
       "acute_load": 263,
       "chronic_load": 213,
       "acwr": 1.24,
-      "ctl": 30.2,
+      "ctl": 30.1,
       "atl": 34.2,
       "tsb": 7.2
     },
@@ -2747,7 +2721,7 @@
       "acwr": 0.96,
       "ctl": 28.7,
       "atl": 25.1,
-      "tsb": 0.2
+      "tsb": 0.1
     },
     {
       "date": "2026-09-21",
@@ -2771,7 +2745,7 @@
       "acute_load": 146,
       "chronic_load": 183,
       "acwr": 0.8,
-      "ctl": 28.1,
+      "ctl": 28.0,
       "atl": 21.5,
       "tsb": 3.6
     },
@@ -2979,7 +2953,7 @@
       "acute_load": 129,
       "chronic_load": 162,
       "acwr": 0.8,
-      "ctl": 26.8,
+      "ctl": 26.7,
       "atl": 19.2,
       "tsb": 5.5
     },
@@ -3083,7 +3057,7 @@
       "acute_load": 108,
       "chronic_load": 136,
       "acwr": 0.8,
-      "ctl": 25.8,
+      "ctl": 25.7,
       "atl": 16.5,
       "tsb": 7.7
     },
@@ -4305,7 +4279,7 @@
       "acute_load": 287,
       "chronic_load": 252,
       "acwr": 1.14,
-      "ctl": 31.2,
+      "ctl": 31.1,
       "atl": 39.7,
       "tsb": -13.7
     },
@@ -4961,12 +4935,38 @@
     },
     {
       "date": "2026-12-15",
-      "rhr": 53,
-      "stress": 24,
-      "bb_max": 16,
+      "rhr": 48,
+      "stress": 25,
+      "bb_max": 72,
       "bb_min": 15,
-      "steps": 559,
-      "active_kcal": 4,
+      "steps": 11602,
+      "active_kcal": 321,
+      "sleep_score": 82,
+      "sleep_hours": 6.22,
+      "deep_hours": 1.33,
+      "rem_hours": 1.0,
+      "hrv_night": 48,
+      "hrv_weekly": 46,
+      "hrv_status": "UNBALANCED",
+      "hrv_base_low": 48,
+      "hrv_base_high": 60,
+      "readiness": 75,
+      "load": 5.0,
+      "acute_load": 112,
+      "chronic_load": 99,
+      "acwr": 1.13,
+      "ctl": 22.9,
+      "atl": 16.3,
+      "tsb": 5.1
+    },
+    {
+      "date": "2026-12-16",
+      "rhr": 53,
+      "stress": 33,
+      "bb_max": 22,
+      "bb_min": 19,
+      "steps": 111,
+      "active_kcal": 0,
       "sleep_score": null,
       "sleep_hours": null,
       "deep_hours": null,
@@ -4976,17 +4976,117 @@
       "hrv_status": null,
       "hrv_base_low": null,
       "hrv_base_high": null,
-      "readiness": 43,
+      "readiness": 41,
       "load": 0.0,
-      "acute_load": 106,
-      "chronic_load": 98,
-      "acwr": 1.08,
-      "ctl": 22.8,
-      "atl": 15.6,
-      "tsb": 5.1
+      "acute_load": 92,
+      "chronic_load": 81,
+      "acwr": 1.14,
+      "ctl": 22.4,
+      "atl": 14.0,
+      "tsb": 6.6
     }
   ],
   "recent_activities": [
+    {
+      "id": 25403590829,
+      "date": "2026-12-15",
+      "start_time": "2026-12-15 14:15:57",
+      "name": "HYBRID · Sem 5 · Lunes (Lower",
+      "type": "strength_training",
+      "duration_min": 47.7,
+      "distance_km": 0.0,
+      "pace_min_km": null,
+      "pace_sec": null,
+      "avg_hr": 88,
+      "max_hr": 126,
+      "cadence": null,
+      "load": 5,
+      "aerobic_te": 0.6,
+      "anaerobic_te": 0,
+      "te_label": "AEROBIC_BASE",
+      "calories": 233,
+      "total_sets": 43,
+      "total_reps": 263,
+      "hr_zones_min": [
+        1.2,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "exercises": [
+        {
+          "name": "Romanian Deadlift",
+          "sets": 3,
+          "reps": 18,
+          "max_weight_kg": 115.0,
+          "volume_kg": 2070.0
+        },
+        {
+          "name": "Front Foot Elevated Dumbbell Split Squat",
+          "sets": 3,
+          "reps": 24,
+          "max_weight_kg": 27.0,
+          "volume_kg": 648.0
+        },
+        {
+          "name": "Partial Single Leg Squat",
+          "sets": 4,
+          "reps": 40,
+          "max_weight_kg": 32.0,
+          "volume_kg": 1280.0
+        },
+        {
+          "name": "Weighted Single Leg Hip Raise With Foot On Bench",
+          "sets": 3,
+          "reps": 30,
+          "max_weight_kg": 0.0,
+          "volume_kg": 0.0
+        },
+        {
+          "name": "Weighted Single Leg Bent Knee Calf Raise",
+          "sets": 4,
+          "reps": 60,
+          "max_weight_kg": 25.0,
+          "volume_kg": 1500.0
+        },
+        {
+          "name": "Unknown",
+          "sets": 19,
+          "reps": 35,
+          "max_weight_kg": 0.0,
+          "volume_kg": 0.0
+        },
+        {
+          "name": "Squat",
+          "sets": 1,
+          "reps": 8,
+          "max_weight_kg": 0.0,
+          "volume_kg": 0.0
+        },
+        {
+          "name": "Weighted Leg Curl",
+          "sets": 4,
+          "reps": 30,
+          "max_weight_kg": 32.0,
+          "volume_kg": 960.0
+        },
+        {
+          "name": "Barbell Deadlift",
+          "sets": 1,
+          "reps": 5,
+          "max_weight_kg": 0.0,
+          "volume_kg": 0.0
+        },
+        {
+          "name": "Bench Dip",
+          "sets": 1,
+          "reps": 13,
+          "max_weight_kg": 0.0,
+          "volume_kg": 0.0
+        }
+      ]
+    },
     {
       "id": 25360180084,
       "date": "2026-12-11",
@@ -8210,99 +8310,6 @@
           "reps": 32,
           "max_weight_kg": 80.0,
           "volume_kg": 2560.0
-        }
-      ]
-    },
-    {
-      "id": 24219262573,
-      "date": "2026-09-03",
-      "start_time": "2026-09-03 08:08:19",
-      "name": "Fuerza",
-      "type": "strength_training",
-      "duration_min": 39.7,
-      "distance_km": 0.0,
-      "pace_min_km": null,
-      "pace_sec": null,
-      "avg_hr": 84,
-      "max_hr": 116,
-      "cadence": null,
-      "load": 3,
-      "aerobic_te": 0.3,
-      "anaerobic_te": 0,
-      "te_label": "AEROBIC_BASE",
-      "calories": 154,
-      "total_sets": 17,
-      "total_reps": 146,
-      "hr_zones_min": [
-        0.1,
-        0.0,
-        0.0,
-        0.0,
-        0.0
-      ],
-      "exercises": [
-        {
-          "name": "Push Up",
-          "sets": 1,
-          "reps": 10,
-          "max_weight_kg": 25.0,
-          "volume_kg": 250.0
-        },
-        {
-          "name": "Sit Up",
-          "sets": 1,
-          "reps": 10,
-          "max_weight_kg": 25.0,
-          "volume_kg": 250.0
-        },
-        {
-          "name": "Pull Up",
-          "sets": 1,
-          "reps": 12,
-          "max_weight_kg": 32.0,
-          "volume_kg": 384.0
-        },
-        {
-          "name": "Lunge",
-          "sets": 2,
-          "reps": 20,
-          "max_weight_kg": 12.5,
-          "volume_kg": 250.0
-        },
-        {
-          "name": "Seated Cable Row",
-          "sets": 1,
-          "reps": 12,
-          "max_weight_kg": 32.0,
-          "volume_kg": 384.0
-        },
-        {
-          "name": "Unknown",
-          "sets": 8,
-          "reps": 60,
-          "max_weight_kg": 115.0,
-          "volume_kg": 2275.0
-        },
-        {
-          "name": "Row",
-          "sets": 1,
-          "reps": 5,
-          "max_weight_kg": 115.0,
-          "volume_kg": 575.0
-        },
-        {
-          "name": "Lat Pulldown",
-          "sets": 1,
-          "reps": 5,
-          "max_weight_kg": 115.0,
-          "volume_kg": 575.0
-        },
-        {
-          "name": "Shoulder Press",
-          "sets": 1,
-          "reps": 12,
-          "max_weight_kg": 32.0,
-          "volume_kg": 384.0
         }
       ]
     }
