@@ -1,10 +1,10 @@
 window.GARMIN_DATA = {
   "metadata": {
-    "last_sync": "2026-12-19 14:59:39",
+    "last_sync": "2026-12-20 14:50:28",
     "scheduled_cron": "Todos los días a las 09:00 AM (Europe/Madrid)",
     "api_source": "Garmin Connect Official Personal API v1.0 (personal.connectapi.garmin.com)",
-    "analysis_window_start": "2026-06-22",
-    "analysis_window_end": "2026-12-19",
+    "analysis_window_start": "2026-06-23",
+    "analysis_window_end": "2026-12-20",
     "total_days_analyzed": 181
   },
   "athlete_profile": {
@@ -128,35 +128,35 @@ window.GARMIN_DATA = {
     ]
   },
   "morning_check_in": {
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "semaphore": "AMBER",
-    "readiness_score": 62,
-    "headline": "Sábado · Carrera 3 (Tirada Larga Z2) — Carga Adaptada (Readiness 62/100 · VFC 7d 43 ms)",
-    "coach_advice": "Sueño anoche: 6.47h (score 71/100), Body Battery 49/100, VFC anoche 43 ms (media 7d 43 ms en LOW) y FC en reposo 54 ppm (+8.0 ppm sobre tu media de 46.0). Tirada Larga aeróbica en Zona 2 controlada (135–151 ppm). Mañana domingo tienes descanso total.",
+    "readiness_score": 79,
+    "headline": "Domingo · Descanso Total — Buena recuperación nocturna (VFC anoche 52 ms · Readiness 79/100)",
+    "coach_advice": "Anoche dormiste 6.63h (score 77/100), tu Body Battery subió a 74/100, tu FC en reposo está en 48 ppm (+2.0 vs tu media de 46.0) y tu VFC nocturna alcanzó 52 ms (media 7d: 44 ms, estado LOW). Día fijo de descanso total y supercompensación. Hidratación, pasos suaves y dormir 7.5–8h.",
     "metrics_today": {
-      "hrv_last_night_ms": 43,
-      "hrv_weekly_avg_ms": 43,
+      "hrv_last_night_ms": 52,
+      "hrv_weekly_avg_ms": 44,
       "hrv_status": "LOW",
       "hrv_baseline": "50 - 60 ms",
-      "rhr_bpm": 54,
-      "rhr_delta_vs_avg": 8.0,
-      "sleep_hours": 6.47,
-      "sleep_score": 71,
-      "deep_sleep_hours": 1.48,
-      "rem_sleep_hours": 0.72,
-      "body_battery_wake": 49,
-      "stress_yesterday": 32,
-      "acute_load": 56,
+      "rhr_bpm": 48,
+      "rhr_delta_vs_avg": 2.0,
+      "sleep_hours": 6.63,
+      "sleep_score": 77,
+      "deep_sleep_hours": 1.35,
+      "rem_sleep_hours": 1.4,
+      "body_battery_wake": 74,
+      "stress_yesterday": 35,
+      "acute_load": 46,
       "chronic_load": 81,
-      "acwr": 0.69,
-      "ctl": 21.0,
-      "atl": 9.4,
-      "tsb": 10.5
+      "acwr": 0.57,
+      "ctl": 20.5,
+      "atl": 8.1,
+      "tsb": 11.5
     }
   },
   "six_month_summary": {
-    "total_activities": 111,
-    "total_hours": 75.4,
+    "total_activities": 110,
+    "total_hours": 74.5,
     "running": {
       "sessions": 30,
       "total_km": 134.4,
@@ -171,32 +171,32 @@ window.GARMIN_DATA = {
       "avg_duration_min": 44
     },
     "hiit": {
-      "sessions": 23,
-      "total_hours": 21.4
+      "sessions": 22,
+      "total_hours": 20.6
     },
     "health_averages": {
       "hrv_mean_ms": 51.5,
       "hrv_balanced_days_pct": 75,
       "rhr_mean_bpm": 46.0,
-      "sleep_mean_hours": 6.48,
-      "sleep_mean_score": 72.8,
+      "sleep_mean_hours": 6.49,
+      "sleep_mean_score": 72.9,
       "stress_mean": 28.4,
-      "body_battery_max_mean": 72.7,
-      "steps_mean": 10804
+      "body_battery_max_mean": 72.8,
+      "steps_mean": 10788
     }
   },
   "monthly_progression": [
     {
       "month": "2026-06",
-      "total_sessions": 4,
-      "total_hours": 3.8,
-      "total_load": 213,
+      "total_sessions": 3,
+      "total_hours": 2.9,
+      "total_load": 137,
       "run_sessions": 0,
       "run_km": 0.0,
       "strength_sessions": 0,
       "strength_hours": 0.0,
-      "hiit_sessions": 4,
-      "hiit_hours": 3.8,
+      "hiit_sessions": 3,
+      "hiit_hours": 2.9,
       "run_avg_pace": null
     },
     {
@@ -280,32 +280,6 @@ window.GARMIN_DATA = {
   ],
   "daily_series": [
     {
-      "date": "2026-06-22",
-      "rhr": 52,
-      "stress": 30,
-      "bb_max": 52,
-      "bb_min": 9,
-      "steps": 11751,
-      "active_kcal": 467,
-      "sleep_score": 57,
-      "sleep_hours": 4.87,
-      "deep_hours": 1.1,
-      "rem_hours": 0.28,
-      "hrv_night": 46,
-      "hrv_weekly": 49,
-      "hrv_status": "UNBALANCED",
-      "hrv_base_low": 50,
-      "hrv_base_high": 67,
-      "readiness": 58,
-      "load": 76.2,
-      "acute_load": 244,
-      "chronic_load": 238,
-      "acwr": 1.03,
-      "ctl": 35.5,
-      "atl": 34.0,
-      "tsb": 7.6
-    },
-    {
       "date": "2026-06-23",
       "rhr": 50,
       "stress": 26,
@@ -327,7 +301,7 @@ window.GARMIN_DATA = {
       "acute_load": 227,
       "chronic_load": 232,
       "acwr": 0.98,
-      "ctl": 35.2,
+      "ctl": 35.1,
       "atl": 32.1,
       "tsb": 1.5
     },
@@ -353,9 +327,9 @@ window.GARMIN_DATA = {
       "acute_load": 280,
       "chronic_load": 233,
       "acwr": 1.2,
-      "ctl": 36.1,
+      "ctl": 36.0,
       "atl": 37.9,
-      "tsb": 3.1
+      "tsb": 3.0
     },
     {
       "date": "2026-06-25",
@@ -405,7 +379,7 @@ window.GARMIN_DATA = {
       "acute_load": 189,
       "chronic_load": 223,
       "acwr": 0.85,
-      "ctl": 34.4,
+      "ctl": 34.3,
       "atl": 27.9,
       "tsb": 2.7
     },
@@ -459,7 +433,7 @@ window.GARMIN_DATA = {
       "acwr": 0.57,
       "ctl": 32.7,
       "atl": 20.5,
-      "tsb": 9.7
+      "tsb": 9.6
     },
     {
       "date": "2026-06-29",
@@ -483,7 +457,7 @@ window.GARMIN_DATA = {
       "acute_load": 105,
       "chronic_load": 208,
       "acwr": 0.51,
-      "ctl": 32.0,
+      "ctl": 31.9,
       "atl": 17.5,
       "tsb": 12.3
     },
@@ -615,7 +589,7 @@ window.GARMIN_DATA = {
       "acwr": 1.1,
       "ctl": 33.1,
       "atl": 32.0,
-      "tsb": 9.9
+      "tsb": 9.8
     },
     {
       "date": "2026-07-05",
@@ -693,7 +667,7 @@ window.GARMIN_DATA = {
       "acwr": 0.78,
       "ctl": 31.3,
       "atl": 23.1,
-      "tsb": 5.2
+      "tsb": 5.1
     },
     {
       "date": "2026-07-08",
@@ -769,7 +743,7 @@ window.GARMIN_DATA = {
       "acute_load": 140,
       "chronic_load": 189,
       "acwr": 0.74,
-      "ctl": 30.4,
+      "ctl": 30.3,
       "atl": 20.5,
       "tsb": 7.2
     },
@@ -797,7 +771,7 @@ window.GARMIN_DATA = {
       "acwr": 0.7,
       "ctl": 29.6,
       "atl": 17.6,
-      "tsb": 9.9
+      "tsb": 9.8
     },
     {
       "date": "2026-07-12",
@@ -823,7 +797,7 @@ window.GARMIN_DATA = {
       "acwr": 0.73,
       "ctl": 29.5,
       "atl": 18.6,
-      "tsb": 12.1
+      "tsb": 12.0
     },
     {
       "date": "2026-07-13",
@@ -1081,7 +1055,7 @@ window.GARMIN_DATA = {
       "acute_load": 229,
       "chronic_load": 158,
       "acwr": 1.45,
-      "ctl": 30.2,
+      "ctl": 30.1,
       "atl": 30.5,
       "tsb": 2.3
     },
@@ -1135,7 +1109,7 @@ window.GARMIN_DATA = {
       "acwr": 1.46,
       "ctl": 31.0,
       "atl": 35.1,
-      "tsb": -3.8
+      "tsb": -3.9
     },
     {
       "date": "2026-07-25",
@@ -1187,7 +1161,7 @@ window.GARMIN_DATA = {
       "acwr": 1.26,
       "ctl": 31.1,
       "atl": 34.1,
-      "tsb": -7.8
+      "tsb": -7.9
     },
     {
       "date": "2026-07-27",
@@ -1211,7 +1185,7 @@ window.GARMIN_DATA = {
       "acute_load": 329,
       "chronic_load": 223,
       "acwr": 1.48,
-      "ctl": 32.7,
+      "ctl": 32.6,
       "atl": 42.8,
       "tsb": -2.9
     },
@@ -1419,7 +1393,7 @@ window.GARMIN_DATA = {
       "acute_load": 169,
       "chronic_load": 204,
       "acwr": 0.83,
-      "ctl": 30.3,
+      "ctl": 30.2,
       "atl": 25.1,
       "tsb": 7.5
     },
@@ -1575,7 +1549,7 @@ window.GARMIN_DATA = {
       "acute_load": 272,
       "chronic_load": 249,
       "acwr": 1.1,
-      "ctl": 32.0,
+      "ctl": 31.9,
       "atl": 36.2,
       "tsb": 6.6
     },
@@ -1757,9 +1731,9 @@ window.GARMIN_DATA = {
       "acute_load": 167,
       "chronic_load": 222,
       "acwr": 0.75,
-      "ctl": 29.5,
+      "ctl": 29.4,
       "atl": 23.9,
-      "tsb": 2.3
+      "tsb": 2.2
     },
     {
       "date": "2026-08-18",
@@ -1965,7 +1939,7 @@ window.GARMIN_DATA = {
       "acute_load": 191,
       "chronic_load": 188,
       "acwr": 1.01,
-      "ctl": 30.0,
+      "ctl": 29.9,
       "atl": 27.1,
       "tsb": -0.5
     },
@@ -2329,7 +2303,7 @@ window.GARMIN_DATA = {
       "acute_load": 178,
       "chronic_load": 196,
       "acwr": 0.91,
-      "ctl": 29.9,
+      "ctl": 29.8,
       "atl": 25.8,
       "tsb": 1.0
     },
@@ -4489,7 +4463,7 @@ window.GARMIN_DATA = {
       "acwr": 0.26,
       "ctl": 24.2,
       "atl": 8.6,
-      "tsb": 15.3
+      "tsb": 15.2
     },
     {
       "date": "2026-12-01",
@@ -4962,11 +4936,11 @@ window.GARMIN_DATA = {
     {
       "date": "2026-12-19",
       "rhr": 54,
-      "stress": 28,
+      "stress": 35,
       "bb_max": 49,
       "bb_min": 5,
-      "steps": 3537,
-      "active_kcal": 40,
+      "steps": 6485,
+      "active_kcal": 87,
       "sleep_score": 71,
       "sleep_hours": 6.47,
       "deep_hours": 1.48,
@@ -4976,7 +4950,7 @@ window.GARMIN_DATA = {
       "hrv_status": "LOW",
       "hrv_base_low": 47,
       "hrv_base_high": 60,
-      "readiness": 62,
+      "readiness": 60,
       "load": 0.0,
       "acute_load": 56,
       "chronic_load": 81,
@@ -4984,6 +4958,32 @@ window.GARMIN_DATA = {
       "ctl": 21.0,
       "atl": 9.4,
       "tsb": 10.5
+    },
+    {
+      "date": "2026-12-20",
+      "rhr": 48,
+      "stress": 22,
+      "bb_max": 74,
+      "bb_min": 9,
+      "steps": 5797,
+      "active_kcal": 116,
+      "sleep_score": 77,
+      "sleep_hours": 6.63,
+      "deep_hours": 1.35,
+      "rem_hours": 1.4,
+      "hrv_night": 52,
+      "hrv_weekly": 44,
+      "hrv_status": "LOW",
+      "hrv_base_low": 47,
+      "hrv_base_high": 59,
+      "readiness": 79,
+      "load": 0.0,
+      "acute_load": 46,
+      "chronic_load": 81,
+      "acwr": 0.57,
+      "ctl": 20.5,
+      "atl": 8.1,
+      "tsb": 11.5
     }
   ],
   "recent_activities": [
