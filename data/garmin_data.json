@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "last_sync": "2026-12-20 15:20:13",
+    "last_sync": "2026-12-21 18:17:14",
     "scheduled_cron": "Todos los días a las 09:00 AM (Europe/Madrid)",
     "api_source": "Garmin Connect Official Personal API v1.0 (personal.connectapi.garmin.com)",
-    "analysis_window_start": "2026-06-23",
-    "analysis_window_end": "2026-12-20",
+    "analysis_window_start": "2026-06-24",
+    "analysis_window_end": "2026-12-21",
     "total_days_analyzed": 181
   },
   "athlete_profile": {
@@ -128,35 +128,35 @@
     ]
   },
   "morning_check_in": {
-    "date": "2026-12-20",
+    "date": "2026-12-21",
     "semaphore": "AMBER",
-    "readiness_score": 79,
-    "headline": "Domingo · Descanso Total — Buena recuperación nocturna (VFC anoche 52 ms · Readiness 79/100)",
-    "coach_advice": "Anoche dormiste 6.63h (score 77/100), tu Body Battery subió a 74/100, tu FC en reposo está en 48 ppm (+2.0 vs tu media de 46.0) y tu VFC nocturna alcanzó 52 ms (media 7d: 44 ms, estado LOW). Día fijo de descanso total y supercompensación. Hidratación, pasos suaves y dormir 7.5–8h.",
+    "readiness_score": 58,
+    "headline": "Lunes · Gimnasio 1 (Lower Unilateral · Evaluación Izq/Der) — Carga Adaptada (Readiness 58/100 · VFC 7d 44 ms)",
+    "coach_advice": "Sueño anoche: 5.4h (score 55/100), Body Battery 55/100, VFC anoche 43 ms (media 7d 44 ms en LOW) y FC en reposo 54 ppm (+8.0 ppm sobre tu media de 46.0). Toca Tren Inferior Unilateral (Sentadilla Búlgara, Prensa 1 Pierna / Step-Up, Extensión Cuádriceps 1 Pierna, Curl Femoral 1 Pierna, Hip Thrust Unilateral y Sóleo 1 Pierna). Empieza por la pierna menos dominante y anota diferencias Izq vs Der. Tienes 53.5h sin impacto hasta el miércoles.",
     "metrics_today": {
-      "hrv_last_night_ms": 52,
+      "hrv_last_night_ms": 43,
       "hrv_weekly_avg_ms": 44,
       "hrv_status": "LOW",
       "hrv_baseline": "50 - 60 ms",
-      "rhr_bpm": 48,
-      "rhr_delta_vs_avg": 2.0,
-      "sleep_hours": 6.63,
-      "sleep_score": 77,
-      "deep_sleep_hours": 1.35,
-      "rem_sleep_hours": 1.4,
-      "body_battery_wake": 74,
-      "stress_yesterday": 35,
-      "acute_load": 46,
+      "rhr_bpm": 54,
+      "rhr_delta_vs_avg": 8.0,
+      "sleep_hours": 5.4,
+      "sleep_score": 55,
+      "deep_sleep_hours": 1.05,
+      "rem_sleep_hours": 0.8,
+      "body_battery_wake": 55,
+      "stress_yesterday": 25,
+      "acute_load": 38,
       "chronic_load": 81,
-      "acwr": 0.57,
-      "ctl": 20.5,
-      "atl": 8.1,
-      "tsb": 11.5
+      "acwr": 0.47,
+      "ctl": 20.0,
+      "atl": 6.9,
+      "tsb": 12.4
     }
   },
   "six_month_summary": {
-    "total_activities": 110,
-    "total_hours": 74.5,
+    "total_activities": 109,
+    "total_hours": 73.5,
     "running": {
       "sessions": 30,
       "total_km": 134.4,
@@ -171,8 +171,8 @@
       "avg_duration_min": 44
     },
     "hiit": {
-      "sessions": 22,
-      "total_hours": 20.6
+      "sessions": 21,
+      "total_hours": 19.6
     },
     "health_averages": {
       "hrv_mean_ms": 51.5,
@@ -180,23 +180,23 @@
       "rhr_mean_bpm": 46.0,
       "sleep_mean_hours": 6.49,
       "sleep_mean_score": 72.9,
-      "stress_mean": 28.4,
+      "stress_mean": 28.5,
       "body_battery_max_mean": 72.8,
-      "steps_mean": 10788
+      "steps_mean": 10773
     }
   },
   "monthly_progression": [
     {
       "month": "2026-06",
-      "total_sessions": 3,
-      "total_hours": 2.9,
-      "total_load": 137,
+      "total_sessions": 2,
+      "total_hours": 1.9,
+      "total_load": 116,
       "run_sessions": 0,
       "run_km": 0.0,
       "strength_sessions": 0,
       "strength_hours": 0.0,
-      "hiit_sessions": 3,
-      "hiit_hours": 2.9,
+      "hiit_sessions": 2,
+      "hiit_hours": 1.9,
       "run_avg_pace": null
     },
     {
@@ -279,32 +279,6 @@
     }
   ],
   "daily_series": [
-    {
-      "date": "2026-06-23",
-      "rhr": 50,
-      "stress": 26,
-      "bb_max": 53,
-      "bb_min": 9,
-      "steps": 13157,
-      "active_kcal": 438,
-      "sleep_score": 60,
-      "sleep_hours": 5.41,
-      "deep_hours": 1.35,
-      "rem_hours": 0.3,
-      "hrv_night": 51,
-      "hrv_weekly": 50,
-      "hrv_status": "BALANCED",
-      "hrv_base_low": 49,
-      "hrv_base_high": 67,
-      "readiness": 65,
-      "load": 20.8,
-      "acute_load": 227,
-      "chronic_load": 232,
-      "acwr": 0.98,
-      "ctl": 35.1,
-      "atl": 32.1,
-      "tsb": 1.5
-    },
     {
       "date": "2026-06-24",
       "rhr": 49,
@@ -459,7 +433,7 @@
       "acwr": 0.51,
       "ctl": 31.9,
       "atl": 17.5,
-      "tsb": 12.3
+      "tsb": 12.2
     },
     {
       "date": "2026-06-30",
@@ -509,7 +483,7 @@
       "acute_load": 160,
       "chronic_load": 204,
       "acwr": 0.79,
-      "ctl": 32.3,
+      "ctl": 32.2,
       "atl": 23.0,
       "tsb": 11.0
     },
@@ -587,7 +561,7 @@
       "acute_load": 245,
       "chronic_load": 223,
       "acwr": 1.1,
-      "ctl": 33.1,
+      "ctl": 33.0,
       "atl": 32.0,
       "tsb": 9.8
     },
@@ -1081,7 +1055,7 @@
       "acute_load": 266,
       "chronic_load": 173,
       "acwr": 1.54,
-      "ctl": 30.9,
+      "ctl": 30.8,
       "atl": 34.7,
       "tsb": -0.3
     },
@@ -1239,7 +1213,7 @@
       "acwr": 1.26,
       "ctl": 32.1,
       "atl": 37.0,
-      "tsb": -8.8
+      "tsb": -8.9
     },
     {
       "date": "2026-07-30",
@@ -1681,7 +1655,7 @@
       "acwr": 0.61,
       "ctl": 29.0,
       "atl": 19.4,
-      "tsb": 7.1
+      "tsb": 7.0
     },
     {
       "date": "2026-08-16",
@@ -2095,7 +2069,7 @@
       "acute_load": 234,
       "chronic_load": 230,
       "acwr": 1.02,
-      "ctl": 31.4,
+      "ctl": 31.3,
       "atl": 32.8,
       "tsb": -5.3
     },
@@ -4962,11 +4936,11 @@
     {
       "date": "2026-12-20",
       "rhr": 48,
-      "stress": 22,
+      "stress": 25,
       "bb_max": 74,
       "bb_min": 9,
-      "steps": 5797,
-      "active_kcal": 116,
+      "steps": 12869,
+      "active_kcal": 186,
       "sleep_score": 77,
       "sleep_hours": 6.63,
       "deep_hours": 1.35,
@@ -4976,7 +4950,7 @@
       "hrv_status": "LOW",
       "hrv_base_low": 47,
       "hrv_base_high": 59,
-      "readiness": 79,
+      "readiness": 78,
       "load": 0.0,
       "acute_load": 46,
       "chronic_load": 81,
@@ -4984,6 +4958,32 @@
       "ctl": 20.5,
       "atl": 8.1,
       "tsb": 11.5
+    },
+    {
+      "date": "2026-12-21",
+      "rhr": 54,
+      "stress": 31,
+      "bb_max": 55,
+      "bb_min": 19,
+      "steps": 3383,
+      "active_kcal": 46,
+      "sleep_score": 55,
+      "sleep_hours": 5.4,
+      "deep_hours": 1.05,
+      "rem_hours": 0.8,
+      "hrv_night": 43,
+      "hrv_weekly": 44,
+      "hrv_status": "LOW",
+      "hrv_base_low": 47,
+      "hrv_base_high": 59,
+      "readiness": 58,
+      "load": 0.0,
+      "acute_load": 38,
+      "chronic_load": 81,
+      "acwr": 0.47,
+      "ctl": 20.0,
+      "atl": 6.9,
+      "tsb": 12.4
     }
   ],
   "recent_activities": [
