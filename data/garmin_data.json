@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "last_sync": "2026-12-27 14:55:54",
+    "last_sync": "2026-12-27 15:52:24",
     "scheduled_cron": "Todos los días a las 09:00 AM (Europe/Madrid)",
     "api_source": "Garmin Connect Official Personal API v1.0 (personal.connectapi.garmin.com)",
     "analysis_window_start": "2026-06-30",
@@ -130,8 +130,8 @@
   "morning_check_in": {
     "date": "2026-12-27",
     "semaphore": "AMBER",
-    "readiness_score": 63,
-    "headline": "Domingo · Descanso Total — Carga Adaptada (Readiness 63/100 · VFC 7d 46 ms)",
+    "readiness_score": 62,
+    "headline": "Domingo · Descanso Total — Carga Adaptada (Readiness 62/100 · VFC 7d 46 ms)",
     "coach_advice": "Sueño anoche: 7.23h (score 60/100), Body Battery 66/100, VFC anoche 42 ms (media 7d 46 ms en UNBALANCED) y FC en reposo 49 ppm (+3.0 ppm sobre tu media de 46.0). Día fijo de descanso total y supercompensación. Hidratación, pasos suaves y dormir 7.5–8h.",
     "metrics_today": {
       "hrv_last_night_ms": 42,
@@ -182,7 +182,7 @@
       "sleep_mean_score": 73.0,
       "stress_mean": 28.4,
       "body_battery_max_mean": 73.2,
-      "steps_mean": 10849
+      "steps_mean": 10850
     }
   },
   "monthly_progression": [
@@ -4962,11 +4962,11 @@
     {
       "date": "2026-12-27",
       "rhr": 49,
-      "stress": 27,
+      "stress": 31,
       "bb_max": 66,
       "bb_min": 16,
-      "steps": 16778,
-      "active_kcal": 1054,
+      "steps": 16981,
+      "active_kcal": 1059,
       "sleep_score": 60,
       "sleep_hours": 7.23,
       "deep_hours": 1.18,
@@ -4976,7 +4976,7 @@
       "hrv_status": "UNBALANCED",
       "hrv_base_low": 47,
       "hrv_base_high": 59,
-      "readiness": 63,
+      "readiness": 62,
       "load": 210.5,
       "acute_load": 282,
       "chronic_load": 131,
