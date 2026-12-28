@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "last_sync": "2026-12-28 10:13:49",
+    "last_sync": "2026-12-28 19:14:10",
     "scheduled_cron": "Todos los días a las 09:00 AM (Europe/Madrid)",
     "api_source": "Garmin Connect Official Personal API v1.0 (personal.connectapi.garmin.com)",
     "analysis_window_start": "2026-07-01",
@@ -130,8 +130,8 @@
   "morning_check_in": {
     "date": "2026-12-28",
     "semaphore": "AMBER",
-    "readiness_score": 53,
-    "headline": "Lunes · Gimnasio 1 (Lower Unilateral · Evaluación Izq/Der) — Carga Adaptada (Readiness 53/100 · VFC 7d 45 ms)",
+    "readiness_score": 52,
+    "headline": "Lunes · Gimnasio 1 (Lower Unilateral · Evaluación Izq/Der) — Carga Adaptada (Readiness 52/100 · VFC 7d 45 ms)",
     "coach_advice": "Sueño anoche: 6.95h (score 52/100), Body Battery 43/100, VFC anoche 38 ms (media 7d 45 ms en UNBALANCED) y FC en reposo 51 ppm (+5.0 ppm sobre tu media de 46.0). Toca Tren Inferior Unilateral (Sentadilla Búlgara, Prensa 1 Pierna / Step-Up, Extensión Cuádriceps 1 Pierna, Curl Femoral 1 Pierna, Hip Thrust Unilateral y Sóleo 1 Pierna). Empieza por la pierna menos dominante y anota diferencias Izq vs Der. Tienes 53.5h sin impacto hasta el miércoles.",
     "metrics_today": {
       "hrv_last_night_ms": 38,
@@ -182,7 +182,7 @@
       "sleep_mean_score": 72.9,
       "stress_mean": 28.5,
       "body_battery_max_mean": 73.1,
-      "steps_mean": 10853
+      "steps_mean": 10881
     }
   },
   "monthly_progression": [
@@ -4949,11 +4949,11 @@
     {
       "date": "2026-12-28",
       "rhr": 51,
-      "stress": 26,
+      "stress": 30,
       "bb_max": 43,
       "bb_min": 5,
-      "steps": 79,
-      "active_kcal": 0,
+      "steps": 5149,
+      "active_kcal": 76,
       "sleep_score": 52,
       "sleep_hours": 6.95,
       "deep_hours": 0.95,
@@ -4963,7 +4963,7 @@
       "hrv_status": "UNBALANCED",
       "hrv_base_low": 46,
       "hrv_base_high": 59,
-      "readiness": 53,
+      "readiness": 52,
       "load": 0.0,
       "acute_load": 232,
       "chronic_load": 130,
