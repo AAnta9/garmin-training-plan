@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "last_sync": "2026-12-30 12:02:14",
+    "last_sync": "2026-12-30 16:36:17",
     "scheduled_cron": "Todos los días a las 09:00 AM (Europe/Madrid)",
     "api_source": "Garmin Connect Official Personal API v1.0 (personal.connectapi.garmin.com)",
     "analysis_window_start": "2026-07-03",
@@ -180,9 +180,9 @@
       "rhr_mean_bpm": 46.0,
       "sleep_mean_hours": 6.54,
       "sleep_mean_score": 73.1,
-      "stress_mean": 28.4,
+      "stress_mean": 28.5,
       "body_battery_max_mean": 73.3,
-      "steps_mean": 10819
+      "steps_mean": 10843
     }
   },
   "monthly_progression": [
@@ -4949,11 +4949,11 @@
     {
       "date": "2026-12-30",
       "rhr": 46,
-      "stress": 17,
+      "stress": 19,
       "bb_max": 97,
       "bb_min": 32,
-      "steps": 1234,
-      "active_kcal": 44,
+      "steps": 5646,
+      "active_kcal": 122,
       "sleep_score": 82,
       "sleep_hours": 7.93,
       "deep_hours": 1.2,
