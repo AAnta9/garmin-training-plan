@@ -5,6 +5,8 @@
   const DONE_KEY = "garmin_hybrid_weekly_done_v1";
 
   let activeFilter = "all";
+  let activeView = "view-week";
+  let selectedNutriDayTypeId = null;
   let manualDoneMap = loadManualDone();
 
   function loadManualDone() {
@@ -51,6 +53,25 @@
     }
   }
 
+  function switchView(targetId) {
+    activeView = targetId;
+    document.querySelectorAll(".tab-panel").forEach((panel) => {
+      panel.classList.toggle("active", panel.id === targetId);
+    });
+    document.querySelectorAll("[data-view-target]").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-view-target") === targetId);
+    });
+  }
+
+  function initViewSwitch() {
+    document.querySelectorAll("[data-view-target]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-view-target");
+        if (target) switchView(target);
+      });
+    });
+  }
+
   function escapeHtml(str) {
     return String(str ?? "")
       .replace(/&/g, "&amp;")
@@ -60,12 +81,8 @@
   }
 
   function modalityMeta(modality) {
-    if (modality === "strength") {
-      return { label: "FUERZA", cls: "mod-strength" };
-    }
-    if (modality === "running") {
-      return { label: "CARRERA", cls: "mod-running" };
-    }
+    if (modality === "strength") return { label: "FUERZA", cls: "mod-strength" };
+    if (modality === "running") return { label: "CARRERA", cls: "mod-running" };
     return { label: "DESCANSO", cls: "mod-rest" };
   }
 
@@ -356,6 +373,200 @@
     });
   }
 
+  function renderNutritionTab(garminData) {
+    const nutritionData = window.NUTRITION_PLAN_DATA;
+    if (!nutritionData) return;
+    const bio = nutritionData.biometrics || {};
+    const dayTypes = nutritionData.day_types || [];
+    const phases = nutritionData.phases_100_to_90 || [];
+    const rules = nutritionData.supplements_and_rules || [];
+
+    // Auto-select today's matching day type on first render
+    if (!selectedNutriDayTypeId && dayTypes.length) {
+      const todayDay = ((garminData && garminData.current_week_plan && garminData.current_week_plan.days) || []).find(
+        (d) => d.is_today
+      );
+      if (todayDay) {
+        const match = dayTypes.find((dt) => {
+          const id = (dt.id || "").toLowerCase();
+          if (todayDay.modality === "strength") return id.includes("gym") || id.includes("fuerza") || id.includes("strength");
+          if (todayDay.modality === "running") return id.includes("run") || id.includes("carrera");
+          return id.includes("rest") || id.includes("descanso");
+        });
+        selectedNutriDayTypeId = match ? match.id : dayTypes[0].id;
+      } else {
+        selectedNutriDayTypeId = dayTypes[0].id;
+      }
+    }
+
+    const kpiEl = document.getElementById("nutrition-kpis-grid");
+    if (kpiEl) {
+      const kpis = [
+        {
+          label: "Peso Actual → Objetivo",
+          value: `${bio.start_weight_kg} → ${bio.target_weight_kg} kg`,
+          sub: `Meta: -${bio.total_loss_kg} kg de grasa (${bio.weekly_loss_target_kg})`,
+          subClass: "pos"
+        },
+        {
+          label: "Metabolismo Basal (Garmin BMR)",
+          value: `${bio.garmin_bmr_kcal} kcal/día`,
+          sub: `Medido por tu Fenix 8 (33 años · ~${bio.estimated_height_cm} cm)`,
+          subClass: ""
+        },
+        {
+          label: "Gasto Real según Día (TDEE)",
+          value: `2,520 – 3,150 kcal`,
+          sub: `Media 6M Garmin: ${bio.garmin_avg_tdee_kcal} kcal/día`,
+          subClass: ""
+        },
+        {
+          label: "Proteína Diaria Blindada",
+          value: `200 – 205 g/día`,
+          sub: `2.2 g/kg peso objetivo (protege tus 1RM en déficit)`,
+          subClass: "pos"
+        },
+        {
+          label: "Ganancia Estimada en 10K",
+          value: `-3:30 a -4:00 min`,
+          sub: `~2.2 s/km más rápido por cada kg de grasa perdido`,
+          subClass: "pos"
+        },
+        {
+          label: "Hidratación Garmin Connect",
+          value: `3.4 – 3.8 L/día`,
+          sub: `Meta base en tu reloj: 3,378 ml + electrolitos`,
+          subClass: ""
+        }
+      ];
+
+      kpiEl.innerHTML = kpis
+        .map(
+          (k) => `
+        <div class="metric-tile">
+          <div class="metric-label"><span>${escapeHtml(k.label)}</span></div>
+          <div class="metric-value">${escapeHtml(k.value)}</div>
+          <div class="metric-sub ${k.subClass}">${escapeHtml(k.sub)}</div>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    const selectorEl = document.getElementById("nutrition-day-type-selector");
+    const activeDay = dayTypes.find((d) => d.id === selectedNutriDayTypeId) || dayTypes[0];
+
+    if (selectorEl && activeDay) {
+      selectorEl.innerHTML = dayTypes
+        .map((dt) => {
+          const isAct = dt.id === activeDay.id;
+          return `
+          <button type="button" class="block-pill ${isAct ? "active" : ""}" data-nutri-day="${escapeHtml(dt.id)}">
+            <div class="block-pill-tag">${escapeHtml(dt.badge)}</div>
+            <div class="block-pill-name">${escapeHtml(dt.title)}</div>
+            <div class="block-pill-meta" style="font-family:var(--font-mono); margin-top:4px;">
+              <strong>${dt.target_kcal} kcal</strong> (Gasto Garmin ~${dt.garmin_tdee_kcal} kcal · Déficit -${dt.deficit_kcal} kcal)
+            </div>
+          </button>
+        `;
+        })
+        .join("");
+
+      selectorEl.querySelectorAll("[data-nutri-day]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedNutriDayTypeId = btn.getAttribute("data-nutri-day");
+          renderNutritionTab(garminData);
+        });
+      });
+    }
+
+    const detailEl = document.getElementById("nutrition-active-day-detail");
+    if (detailEl && activeDay) {
+      const mealsHtml = (activeDay.meals || [])
+        .map(
+          (m) => `
+        <div class="nutri-meal-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:0.73rem; color:var(--accent-garmin); font-weight:700;">
+                ${escapeHtml(m.time)}
+              </div>
+              <div style="font-size:0.96rem; font-weight:700; color:var(--text-primary); margin-top:2px;">
+                ${escapeHtml(m.name)}
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center; font-family:var(--font-mono); font-size:0.75rem;">
+              <span class="modality-tag mod-strength">${m.kcal} kcal</span>
+              <span class="modality-tag mod-running">${escapeHtml(m.macros)}</span>
+            </div>
+          </div>
+          <ul style="margin:4px 0 0 18px; font-size:0.83rem; color:var(--text-secondary); line-height:1.55;">
+            ${(m.items || []).map((it) => `<li>${escapeHtml(it)}</li>`).join("")}
+          </ul>
+        </div>
+      `
+        )
+        .join("");
+
+      detailEl.innerHTML = `
+        <div style="background:var(--bg-surface); border:1px solid var(--border-strong); border-radius:var(--radius-md); padding:14px 16px; display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--accent-run); font-weight:700;">${escapeHtml(activeDay.badge)}</span>
+              <h4 style="font-size:1.02rem; font-weight:700; margin-top:2px;">${escapeHtml(activeDay.title)}</h4>
+            </div>
+            <div class="macro-badge-row">
+              <span class="macro-pill" style="color:var(--accent-strength);">🔥 Meta: ${activeDay.target_kcal} kcal (Déficit -${activeDay.deficit_kcal} kcal)</span>
+              <span class="macro-pill" style="color:var(--accent-run);">🥩 Proteína: ${activeDay.protein_g} g</span>
+              <span class="macro-pill" style="color:var(--accent-garmin);">🍚 Carbos: ${activeDay.carbs_g} g</span>
+              <span class="macro-pill">🥑 Grasas: ${activeDay.fat_g} g</span>
+              <span class="macro-pill">💧 Agua: ${activeDay.water_l} L</span>
+            </div>
+          </div>
+          <p style="font-size:0.84rem; color:var(--text-secondary); line-height:1.5;">
+            <strong>Estrategia del Día:</strong> ${escapeHtml(activeDay.focus)}
+          </p>
+        </div>
+
+        <div class="panel-grid-2">
+          ${mealsHtml}
+        </div>
+      `;
+    }
+
+    const phasesEl = document.getElementById("nutrition-phases-list");
+    if (phasesEl) {
+      phasesEl.innerHTML = phases
+        .map(
+          (p) => `
+        <div class="zone-row" style="flex-direction:column; align-items:flex-start; gap:4px;">
+          <div style="display:flex; justify-content:space-between; width:100%; align-items:center; flex-wrap:wrap; gap:6px;">
+            <strong style="font-size:0.87rem; color:var(--text-primary);">${escapeHtml(p.phase)}</strong>
+            <span style="font-family:var(--font-mono); font-size:0.82rem; font-weight:700; color:var(--accent-run);">${escapeHtml(p.weight_range)}</span>
+          </div>
+          <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--accent-strength);">Ingesta media: ${escapeHtml(p.kcal_avg)}</div>
+          <div style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45;">${escapeHtml(p.running_impact)}</div>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    const rulesEl = document.getElementById("nutrition-rules-list");
+    if (rulesEl) {
+      rulesEl.innerHTML = rules
+        .map(
+          (r) => `
+        <div class="zone-row" style="flex-direction:column; align-items:flex-start; gap:4px;">
+          <strong style="font-size:0.86rem; color:var(--accent-garmin);">${escapeHtml(r.title)}</strong>
+          <div style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45;">${escapeHtml(r.detail)}</div>
+        </div>
+      `
+        )
+        .join("");
+    }
+  }
+
   function initFilters(data) {
     document.querySelectorAll("[data-day-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -370,17 +581,19 @@
 
   function boot() {
     initTheme();
+    initViewSwitch();
     const data = window.GARMIN_DATA;
-    if (!data || !data.current_week_plan) {
+    if (data && data.current_week_plan) {
+      renderHeaderAndHero(data);
+      renderWeekCards(data);
+      initFilters(data);
+    } else {
       const c = document.getElementById("current-week-cards");
       if (c) {
         c.innerHTML = `<div class="surface-card">No se encontraron datos de la semana actual. Ejecuta <code>scripts/sync_garmin.py</code>.</div>`;
       }
-      return;
     }
-    renderHeaderAndHero(data);
-    renderWeekCards(data);
-    initFilters(data);
+    renderNutritionTab(data);
   }
 
   if (document.readyState === "loading") {

@@ -1308,3 +1308,31 @@ html, body {
     gap: 2px;
   }
 }
+
+.main-view-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-elevated);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 720px) {
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .main-view-switch {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .main-view-switch .nav-tab-btn {
+    flex: 1;
+    text-align: center;
+    font-size: 0.8rem;
+    padding: 7px 10px;
+  }
+}

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Garmin Hybrid Coach — Semana Actual</title>
-  <meta name="description" content="Entrenamientos de la semana actual adaptados automáticamente cada semana según tus sesiones reales de fuerza, carrera, sueño y VFC en Garmin Connect." />
+  <title>Garmin Hybrid Coach — Semana Actual &amp; Nutrición</title>
+  <meta name="description" content="Entrenamientos de la semana actual adaptados automáticamente según tus sesiones reales en Garmin Connect y plan nutricional de pérdida de grasa (100.4 → 90 kg)." />
   <meta name="theme-color" content="#0b0e11" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -29,6 +29,15 @@
           </div>
         </div>
 
+        <nav class="main-view-switch" aria-label="Secciones">
+          <button type="button" class="nav-tab-btn active" data-view-target="view-week" id="nav-btn-week">
+            📅 Semana Actual
+          </button>
+          <button type="button" class="nav-tab-btn" data-view-target="view-nutrition" id="nav-btn-nutrition">
+            🥗 Nutrición (100→90kg)
+          </button>
+        </nav>
+
         <div class="header-actions">
           <button type="button" class="icon-btn" id="btn-theme-toggle" title="Cambiar modo claro/oscuro">
             Modo Claro
@@ -38,35 +47,34 @@
     </header>
 
     <main class="main-container weekly-only-container">
-      <!-- Current Week Adaptive Briefing -->
-      <section class="coach-briefing" aria-label="Resumen de la Semana Actual">
-        <div class="briefing-top">
-          <div style="max-width: 780px;">
-            <span class="briefing-badge amber" id="week-phase-badge">
-              ● Calculando progresión semanal...
-            </span>
-            <h2 class="briefing-headline" id="week-title">
-              Semana Actual
-            </h2>
-            <p class="briefing-copy" id="week-phase-reason" style="margin-top: 6px;"></p>
+      <!-- VISTA 1: SEMANA ACTUAL ADAPTATIVA -->
+      <section class="tab-panel active" id="view-week" aria-label="Semana Actual">
+        <div class="coach-briefing" aria-label="Resumen de la Semana Actual">
+          <div class="briefing-top">
+            <div style="max-width: 780px;">
+              <span class="briefing-badge amber" id="week-phase-badge">
+                ● Calculando progresión semanal...
+              </span>
+              <h2 class="briefing-headline" id="week-title">
+                Semana Actual
+              </h2>
+              <p class="briefing-copy" id="week-phase-reason" style="margin-top: 6px;"></p>
+            </div>
+            <div class="readiness-score-box">
+              <div class="readiness-score-label">Progreso Semana</div>
+              <div class="readiness-score-num" id="week-progress-num">0/6</div>
+              <div class="metric-sub" id="week-progress-sub" style="margin-top:2px;">sesiones hechas</div>
+            </div>
           </div>
-          <div class="readiness-score-box">
-            <div class="readiness-score-label">Progreso Semana</div>
-            <div class="readiness-score-num" id="week-progress-num">0/6</div>
-            <div class="metric-sub" id="week-progress-sub" style="margin-top:2px;">sesiones hechas</div>
-          </div>
+
+          <div class="telemetry-grid" id="week-telemetry-grid"></div>
         </div>
 
-        <div class="telemetry-grid" id="week-telemetry-grid"></div>
-      </section>
-
-      <!-- Current Week Workouts Header & Quick Filter -->
-      <section aria-label="Entrenamientos de la Semana Actual">
         <div class="section-header" style="margin-bottom: 14px;">
           <div>
             <h2 class="section-title" id="workouts-section-title">Entrenamientos de Esta Semana</h2>
             <p class="section-subtitle" id="workouts-section-subtitle">
-              Pesos y kilómetros calculados automáticamente a partir de tus entrenamientos reales en Garmin.
+              Protocolo 4:2 Pierna Derecha · Upper A &amp; B (DB Snatch) · Carreras Z2. Recalculado cada semana desde Garmin.
             </p>
           </div>
           <div class="week-filter-bar" role="group" aria-label="Filtrar días">
@@ -80,6 +88,56 @@
         <div class="week-cards-stack" id="current-week-cards"></div>
       </section>
 
+      <!-- VISTA 2: NUTRICIÓN PARA PÉRDIDA DE GRASA (100.4 KG -> 90.0 KG) -->
+      <section class="tab-panel" id="view-nutrition" aria-label="Plan Nutricional Híbrido 100 a 90 kg">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🥗 Plan Nutricional de Pérdida de Grasa: 100.4 kg → 90.0 kg (-10.4 kg)</h2>
+            <p class="section-subtitle">
+              Calibrado con el gasto energético real de tu <strong>Garmin Fenix 8</strong> (Metabolismo Basal: <strong>2,361 kcal</strong> · Gasto Total: <strong>2,520–3,150 kcal/día</strong>) para perder ~0.65–0.75 kg de grasa/semana sin perder fuerza ni energía corriendo.
+            </p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <span class="modality-tag mod-running" style="font-size:0.78rem; padding:6px 10px;">Proteína: 200–205 g/día (2.2 g/kg obj.)</span>
+            <span class="modality-tag mod-strength" style="font-size:0.78rem; padding:6px 10px;">Ciclado de Carbohidratos</span>
+          </div>
+        </div>
+
+        <div class="telemetry-grid" id="nutrition-kpis-grid"></div>
+
+        <div class="surface-card">
+          <div class="section-header">
+            <div>
+              <h3 style="font-size:1.0rem; font-weight:700;">1. Ciclado Diario de Calorías y Macros según tu Entrenamiento</h3>
+              <p class="section-subtitle">
+                Selecciona el tipo de día para ver tus calorías, macros exactos y el menú completo de 4 comidas:
+              </p>
+            </div>
+          </div>
+
+          <div class="nutri-day-pills" id="nutrition-day-type-selector"></div>
+          <div id="nutrition-active-day-detail" style="display:flex; flex-direction:column; gap:14px; margin-top:4px;"></div>
+        </div>
+
+        <div class="panel-grid-2">
+          <div class="surface-card">
+            <h3 style="font-size:0.98rem; font-weight:700;">2. Hoja de Ruta de Pérdida de Grasa (100.4 kg → 90.0 kg)</h3>
+            <p style="font-size:0.82rem; color:var(--text-secondary);">
+              Cada kilo de grasa menos ahorra <strong>~2.2 segundos/km</strong> en carrera y reduce en ~4 kg el impacto sobre rodillas y tendón de Aquiles en cada zancada:
+            </p>
+            <div style="display:flex; flex-direction:column; gap:10px;" id="nutrition-phases-list"></div>
+          </div>
+
+          <div class="surface-card">
+            <h3 style="font-size:0.98rem; font-weight:700;">3. Suplementación Científica &amp; Reglas de Oro para VFC y Sueño</h3>
+            <p style="font-size:0.82rem; color:var(--text-secondary);">
+              Ajustado a tus métricas de Garmin (sueño, VFC base 52 ms y protección articular):
+            </p>
+            <div style="display:flex; flex-direction:column; gap:10px;" id="nutrition-rules-list"></div>
+          </div>
+        </div>
+      </section>
+
       <footer class="weekly-footer">
         <p>
           Actualización automática cada día a las <strong>09:00 AM</strong> vía Garmin Connect Personal API.
@@ -89,6 +147,7 @@
     </main>
   </div>
 
+  <script src="./plan_data.js"></script>
   <script src="./data/garmin_data.js"></script>
   <script src="./app.js"></script>
 </body>
