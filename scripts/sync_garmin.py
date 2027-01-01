@@ -36,17 +36,23 @@ KEY_PATHS = [
 ]
 
 
-def get_api_key() -> str | None:
+def get_api_keys() -> list[str]:
+    keys: list[str] = []
     for env_name in ("GARMIN_API_KEY", "GARMIN_PERSONAL_API_KEY", "GARMIN_RAW_API_KEY"):
         val = os.environ.get(env_name, "").strip()
-        if val and not val.startswith("${"):
-            return val
+        if val and not val.startswith("${") and val not in keys:
+            keys.append(val)
     for kp in KEY_PATHS:
         if kp.exists():
             val = kp.read_text().strip()
-            if val:
-                return val
-    return None
+            if val and val not in keys:
+                keys.append(val)
+    return keys
+
+
+def get_api_key() -> str | None:
+    keys = get_api_keys()
+    return keys[0] if keys else None
 
 
 def exchange_token(api_key: str) -> str:
@@ -61,6 +67,16 @@ def exchange_token(api_key: str) -> str:
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
         return resp.read().decode("utf-8").strip().strip('"')
+
+
+def exchange_any_token(keys: list[str]) -> str:
+    last_err: Exception | None = None
+    for k in keys:
+        try:
+            return exchange_token(k)
+        except Exception as e:
+            last_err = e
+    raise last_err if last_err else RuntimeError("No se pudo intercambiar la clave de Garmin API")
 
 
 def api_get(token: str, path: str, params: dict[str, Any] | None = None) -> Any:
@@ -106,8 +122,8 @@ def fetch_chunks(chunk_days: int, start_d: date, end_d: date, fn) -> list[dict]:
 
 
 def sync_from_api(force_full: bool = False) -> None:
-    api_key = get_api_key()
-    if not api_key:
+    api_keys = get_api_keys()
+    if not api_keys:
         print("[INFO] No se encontró GARMIN_API_KEY en entorno; usando caché local en data_raw/ si existe.")
         return
 
@@ -119,18 +135,29 @@ def sync_from_api(force_full: bool = False) -> None:
             return
 
     RAW_DIR.mkdir(parents=True, exist_ok=True)
-    token = exchange_token(api_key)
+    token = exchange_any_token(api_keys)
     today = date.today()
     start_6m = today - timedelta(days=185)
+    start_1y = today - timedelta(days=365)
     since_act = today - timedelta(days=330)
 
     print(f"[SYNC] Descargando datos de Garmin Connect Personal API hasta {today.isoformat()}...")
     profile = api_get(token, "/userprofile-service/userprofile/settings")
     hr_zones = api_get(token, "/biometric-service/heartRateZones/v2")
     fitness_age = api_get(token, f"/fitnessage-service/fitnessage/v2/{today.isoformat()}")
-    weight_data = api_get(token, f"/weight-service/weight/range/{start_6m.isoformat()}/{today.isoformat()}")
+    weight_data = api_get(token, f"/weight-service/weight/range/{start_1y.isoformat()}/{today.isoformat()}")
+    maxmet_data = api_get(token, f"/metrics-service/metrics/maxmet/daily/{start_6m.isoformat()}/{today.isoformat()}")
     (RAW_DIR / "profile.json").write_text(
-        json.dumps({"profile": profile, "hr_zones": hr_zones, "fitness_age": fitness_age, "weight": weight_data}, indent=2)
+        json.dumps(
+            {
+                "profile": profile,
+                "hr_zones": hr_zones,
+                "fitness_age": fitness_age,
+                "weight": weight_data,
+                "maxmet": maxmet_data,
+            },
+            indent=2,
+        )
     )
 
     activities = []
@@ -262,7 +289,11 @@ def build_dashboard_data() -> dict[str, Any]:
         stress = (s.get("stress") or {}).get("avgLevel")
         stress = stress if (stress is not None and stress >= 0) else None
         steps = ((s.get("movement") or {}).get("steps") or {}).get("value")
-        active_kcal = (s.get("calories") or {}).get("burnedActive")
+        cal_obj = s.get("calories") or {}
+        active_kcal = cal_obj.get("burnedActive")
+        resting_kcal = cal_obj.get("burnedResting")
+        total_kcal = cal_obj.get("burnedTotal")
+        consumed_goal_kcal = cal_obj.get("consumedGoal")
 
         sleep_score = ((sl.get("sleepScores") or {}).get("overall") or {}).get("value")
         sleep_hours = round((sl.get("sleepTimeSeconds") or 0) / 3600.0, 2) if sl.get("sleepTimeSeconds") else None
@@ -322,6 +353,9 @@ def build_dashboard_data() -> dict[str, Any]:
                 "bb_min": bb_min,
                 "steps": steps,
                 "active_kcal": active_kcal,
+                "resting_kcal": resting_kcal,
+                "total_kcal": total_kcal,
+                "consumed_goal_kcal": consumed_goal_kcal,
                 "sleep_score": sleep_score,
                 "sleep_hours": sleep_hours,
                 "deep_hours": deep_hours,
@@ -562,6 +596,218 @@ def build_dashboard_data() -> dict[str, Any]:
     hr_zones_raw = profile_bundle.get("hr_zones") or []
     running_zones = next((z for z in hr_zones_raw if z.get("sport") == "RUNNING"), hr_zones_raw[0] if hr_zones_raw else {})
 
+    # Extraer historial real de peso, IMC y estatura desde Garmin Connect
+    weight_bundle = profile_bundle.get("weight") or {}
+    weight_entries: list[dict[str, Any]] = []
+    if isinstance(weight_bundle, dict):
+        for item in weight_bundle.get("dailyWeightSummaries") or []:
+            lw = item.get("latestWeight") or {}
+            w_g = lw.get("weight") or item.get("maxWeight")
+            d_w = lw.get("calendarDate") or item.get("summaryDate")
+            if w_g and d_w:
+                weight_entries.append(
+                    {
+                        "date": d_w,
+                        "weight_kg": round(float(w_g) / 1000.0, 2),
+                        "bmi": round(float(lw["bmi"]), 2) if lw.get("bmi") else None,
+                    }
+                )
+        prev_w_obj = weight_bundle.get("previousDateWeight") or {}
+        if prev_w_obj.get("weight") and prev_w_obj.get("calendarDate"):
+            if not any(e["date"] == prev_w_obj["calendarDate"] for e in weight_entries):
+                weight_entries.append(
+                    {
+                        "date": prev_w_obj["calendarDate"],
+                        "weight_kg": round(float(prev_w_obj["weight"]) / 1000.0, 2),
+                        "bmi": round(float(prev_w_obj["bmi"]), 2) if prev_w_obj.get("bmi") else None,
+                    }
+                )
+    weight_entries.sort(key=lambda x: x["date"])
+
+    latest_weight_entry = weight_entries[-1] if weight_entries else {"date": "2026-11-11", "weight_kg": 100.4, "bmi": 32.05}
+    prev_weight_entry = weight_entries[-2] if len(weight_entries) >= 2 else {"date": "2026-08-31", "weight_kg": 101.9, "bmi": None}
+    current_weight_kg = latest_weight_entry["weight_kg"]
+    prev_weight_kg = prev_weight_entry["weight_kg"]
+    fit_age_bundle = profile_bundle.get("fitness_age") or {}
+    bmi_from_fit = ((fit_age_bundle.get("components") or {}).get("bmi") or {}).get("value")
+    current_bmi = latest_weight_entry.get("bmi") or bmi_from_fit or 32.05
+    height_cm = round(math.sqrt(current_weight_kg / current_bmi) * 100.0) if (current_weight_kg and current_bmi) else 177
+    athlete_age = fit_age_bundle.get("chronologicalAge", 33)
+
+    # Extraer VO2máx real
+    maxmet_raw = profile_bundle.get("maxmet") or []
+    vo2_points = []
+    if isinstance(maxmet_raw, list):
+        for mm in maxmet_raw:
+            gen = (mm or {}).get("generic") if isinstance(mm, dict) else None
+            if gen and gen.get("vo2MaxPreciseValue"):
+                vo2_points.append({"date": gen.get("calendarDate"), "vo2max": float(gen["vo2MaxPreciseValue"])})
+    vo2_points.sort(key=lambda x: x["date"] or "")
+    vo2max_latest = round(vo2_points[-1]["vo2max"], 1) if vo2_points else 43.2
+    vo2max_peak_6m = round(max(p["vo2max"] for p in vo2_points), 1) if vo2_points else 46.2
+    vo2max_date = vo2_points[-1]["date"] if vo2_points else None
+    vo2max_abs_l_min = round((vo2max_latest * current_weight_kg) / 1000.0, 2)
+
+    # Calcular telemetría real de pérdida de grasa (excluyendo día parcial actual)
+    full_days = [d for d in daily_series if d["date"] < latest_date.isoformat() and (d.get("resting_kcal") or 0) >= 2100]
+    resting_list = [d["resting_kcal"] for d in full_days if d.get("resting_kcal")]
+    active_list = [d["active_kcal"] for d in full_days if d.get("active_kcal") is not None]
+    total_list = [d["total_kcal"] for d in full_days if d.get("total_kcal")]
+    steps_full = [d["steps"] for d in full_days if d.get("steps") is not None]
+    steps_7d = [d["steps"] for d in full_days[-7:] if d.get("steps") is not None]
+    steps_sunday = [d["steps"] for d in full_days if d.get("steps") is not None and date.fromisoformat(d["date"]).weekday() == 6]
+
+    garmin_resting_median = round(statistics.median(resting_list)) if resting_list else 2379
+    garmin_active_mean = round(statistics.mean(active_list)) if active_list else 301
+    garmin_total_mean = round(statistics.mean(total_list)) if total_list else 2677
+    garmin_total_median = round(statistics.median(total_list)) if total_list else 2631
+
+    estimated_ffm_kg = 73.0
+    estimated_bf_pct = round(100.0 * (1.0 - estimated_ffm_kg / max(current_weight_kg, 50.0)), 1)
+    bmr_mifflin = round(10.0 * current_weight_kg + 6.25 * height_cm - 5.0 * athlete_age + 5.0)
+    bmr_katch = round(370.0 + 21.6 * estimated_ffm_kg)
+    garmin_resting_ratio = round(garmin_resting_median / max(1, bmr_mifflin), 2)
+
+    # Gasto real por categoría de día (Descanso vs Fuerza vs Carrera)
+    acts_by_day_type: dict[str, set[str]] = defaultdict(set)
+    for a in processed_activities:
+        if a["duration_min"] >= 5.0:
+            acts_by_day_type[a["date"]].add(a["type"])
+
+    cat_buckets: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for d in full_days:
+        ts = acts_by_day_type.get(d["date"], set())
+        if not ts:
+            cat_buckets["rest"].append(d)
+        elif any("run" in t for t in ts):
+            cat_buckets["running"].append(d)
+        elif "strength_training" in ts:
+            cat_buckets["strength"].append(d)
+
+    def _bucket_stats(rows: list[dict[str, Any]], corr_kcal: int = 0) -> dict[str, Any]:
+        tot = [r["total_kcal"] for r in rows if r.get("total_kcal")]
+        act = [r["active_kcal"] for r in rows if r.get("active_kcal") is not None]
+        stp = [r["steps"] for r in rows if r.get("steps") is not None]
+        g_tot = round(statistics.mean(tot)) if tot else 0
+        return {
+            "days": len(rows),
+            "steps_avg": round(statistics.mean(stp)) if stp else 0,
+            "active_kcal_avg": round(statistics.mean(act)) if act else 0,
+            "garmin_total_avg": g_tot,
+            "real_tdee_est": g_tot + corr_kcal if g_tot else 0,
+        }
+
+    # Sesgo de fuerza y coste real de carrera por km
+    str_cals = [a["calories"] for a in strength_6m if a.get("calories")]
+    str_hrs = [a["avg_hr"] for a in strength_6m if a.get("avg_hr")]
+    str_durs = [a["duration_min"] for a in strength_6m if a.get("duration_min")]
+    run_cals_km = [a["calories"] / a["distance_km"] for a in runs_6m if a.get("distance_km", 0) >= 2.0 and a.get("calories")]
+    z_run_tot = [sum((a.get("hr_zones_min") or [0, 0, 0, 0, 0])[i] for a in runs_6m) for i in range(5)]
+    z_run_sum = sum(z_run_tot) or 1.0
+
+    # Impacto real del sueño en biomarcadores (6 meses)
+    def _sleep_tier(rows: list[dict[str, Any]]) -> dict[str, Any]:
+        h_l = [r["hrv_night"] for r in rows if r.get("hrv_night")]
+        r_l = [r["rhr"] for r in rows if r.get("rhr")]
+        b_l = [r["bb_max"] for r in rows if r.get("bb_max")]
+        return {
+            "nights": len(rows),
+            "hrv_avg": round(statistics.mean(h_l), 1) if h_l else None,
+            "rhr_avg": round(statistics.mean(r_l), 1) if r_l else None,
+            "bb_max_avg": round(statistics.mean(b_l), 1) if b_l else None,
+        }
+
+    sleep_ge7 = _sleep_tier([d for d in daily_series if (d.get("sleep_hours") or 0) >= 7.0])
+    sleep_lt7 = _sleep_tier([d for d in daily_series if d.get("sleep_hours") and d["sleep_hours"] < 7.0])
+    sleep_lt6 = _sleep_tier([d for d in daily_series if d.get("sleep_hours") and d["sleep_hours"] < 6.0])
+
+    # Semáforo automático de Pérdida de Grasa (Fase 0 Reseteo vs Déficit Activo)
+    hrv_ok = (hrv_wk_today or 0) >= 50 and hrv_status_today == "BALANCED"
+    rhr_ok = rhr_delta <= 2.5
+    sleep30_pct = sleep_30d.get("ge7h_pct") or 0
+    sleep_ok = sleep30_pct >= 55 and (sleep_7d.get("mean_hours") or 0) >= 6.8
+
+    if (hrv_wk_today or 0) < 47 or rhr_delta >= 4.0 or sleep30_pct < 35:
+        fl_phase_code = "RESET"
+        fl_badge = "amber"
+        fl_headline = "Fase 0 · Semana de Reseteo (Sueño & VFC) antes de Déficit Fuerte"
+        fl_detail = (
+            f"Tus biomarcadores piden 7 días de calibración a mantenimiento (~2.650 kcal · 185 g P) antes de recortar: "
+            f"VFC 7d en {hrv_wk_today} ms ({hrv_status_today}), FC reposo {rhr_today} ppm ({rhr_delta:+.1f} ppm) y solo "
+            f"{sleep30_pct}% de noches ≥ 7h en 30d (media {sleep_30d.get('mean_hours')}h, acostándote a las {sleep_30d.get('mean_bedtime')}). "
+            f"Registra tu peso 7 días seguidos y acuéstate ≤ 00:15 para activar el Bloque 1 con VFC ≥ 50 ms."
+        )
+    elif not (hrv_ok and sleep_ok):
+        fl_phase_code = "ADAPTED"
+        fl_badge = "amber"
+        fl_headline = "Déficit Moderado Adaptado (-400 a -500 kcal/día)"
+        fl_detail = (
+            f"Recuperación intermedia (VFC 7d {hrv_wk_today} ms · RHR {rhr_today} ppm · Sueño 7d {sleep_7d.get('mean_hours')}h). "
+            "Aplica el ciclado calórico manteniendo 185 g de proteína y prioriza acostarte antes de las 00:15."
+        )
+    else:
+        fl_phase_code = "ACTIVE"
+        fl_badge = "green"
+        fl_headline = "Luz Verde · Déficit Activo Óptimo (-550 a -600 kcal/día)"
+        fl_detail = (
+            f"Biomarcadores en verde (VFC 7d {hrv_wk_today} ms · RHR {rhr_today} ppm · Sueño 7d {sleep_7d.get('mean_hours')}h). "
+            "Condiciones ideales para oxidar 0.50–0.60 kg de grasa/semana preservando el 100% de tu fuerza."
+        )
+
+    fat_loss_telemetry = {
+        "current_weight_kg": current_weight_kg,
+        "current_weight_date": latest_weight_entry["date"],
+        "prev_weight_kg": prev_weight_kg,
+        "prev_weight_date": prev_weight_entry["date"],
+        "target_weight_kg": 86.5,
+        "intermediate_weight_kg": 90.0,
+        "height_cm": height_cm,
+        "bmi": round(current_bmi, 2),
+        "estimated_ffm_kg": estimated_ffm_kg,
+        "estimated_bf_pct": estimated_bf_pct,
+        "bmr_mifflin_kcal": bmr_mifflin,
+        "bmr_katch_kcal": bmr_katch,
+        "garmin_resting_median_kcal": garmin_resting_median,
+        "garmin_resting_ratio": garmin_resting_ratio,
+        "garmin_active_mean_kcal": garmin_active_mean,
+        "garmin_total_mean_kcal": garmin_total_mean,
+        "garmin_total_median_kcal": garmin_total_median,
+        "strength_avg_kcal": round(statistics.mean(str_cals)) if str_cals else 200,
+        "strength_avg_hr": round(statistics.mean(str_hrs), 1) if str_hrs else 85.1,
+        "strength_avg_min": round(statistics.mean(str_durs), 1) if str_durs else 42.8,
+        "running_kcal_per_km": round(statistics.mean(run_cals_km), 1) if run_cals_km else 94.5,
+        "running_z2_pct": round(100.0 * z_run_tot[1] / z_run_sum, 1),
+        "running_z3_pct": round(100.0 * z_run_tot[2] / z_run_sum, 1),
+        "steps_mean_6m": round(statistics.mean(steps_full)) if steps_full else 10850,
+        "steps_mean_7d": round(statistics.mean(steps_7d)) if steps_7d else 10850,
+        "steps_ge10k_pct_6m": round(100.0 * sum(1 for x in steps_full if x >= 10000) / max(1, len(steps_full))),
+        "steps_sunday_mean": round(statistics.mean(steps_sunday)) if steps_sunday else 12689,
+        "vo2max_latest": vo2max_latest,
+        "vo2max_peak_6m": vo2max_peak_6m,
+        "vo2max_date": vo2max_date,
+        "vo2max_abs_l_min": vo2max_abs_l_min,
+        "day_type_tdee": {
+            "rest": _bucket_stats(cat_buckets["rest"], corr_kcal=0),
+            "strength": _bucket_stats(cat_buckets["strength"], corr_kcal=110),
+            "running": _bucket_stats(cat_buckets["running"], corr_kcal=0),
+        },
+        "sleep_impact": {
+            "ge7h": sleep_ge7,
+            "lt7h": sleep_lt7,
+            "lt6h": sleep_lt6,
+        },
+        "weight_history": weight_entries,
+        "status": {
+            "phase_code": fl_phase_code,
+            "badge": fl_badge,
+            "headline": fl_headline,
+            "detail": fl_detail,
+            "hrv_ok": hrv_ok,
+            "rhr_ok": rhr_ok,
+            "sleep_ok": sleep_ok,
+        },
+    }
+
     return {
         "metadata": {
             "last_sync": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -572,12 +818,16 @@ def build_dashboard_data() -> dict[str, Any]:
             "total_days_analyzed": len(daily_series),
         },
         "athlete_profile": {
-            "age": (profile_bundle.get("fitness_age") or {}).get("chronologicalAge", 33),
-            "fitness_age": round((profile_bundle.get("fitness_age") or {}).get("fitnessAge", 32.4), 1),
-            "achievable_fitness_age": round((profile_bundle.get("fitness_age") or {}).get("achievableFitnessAge", 27.0), 1),
-            "weight_kg": 100.4,
-            "weight_prev_kg": 101.9,
-            "bmi": 32.0,
+            "age": athlete_age,
+            "height_cm": height_cm,
+            "fitness_age": round(fit_age_bundle.get("fitnessAge", 33.6), 1),
+            "achievable_fitness_age": round(fit_age_bundle.get("achievableFitnessAge", 27.0), 1),
+            "weight_kg": current_weight_kg,
+            "weight_date": latest_weight_entry["date"],
+            "weight_prev_kg": prev_weight_kg,
+            "bmi": round(current_bmi, 2),
+            "vo2max_latest": vo2max_latest,
+            "vo2max_peak_6m": vo2max_peak_6m,
             "rhr_6m_avg": round(statistics.mean(rhrs), 1) if rhrs else 45.6,
             "max_hr": running_zones.get("maxHeartRateUsed", 183),
             "lthr_running": running_zones.get("lactateThresholdHeartRateUsed", 163),
@@ -596,7 +846,7 @@ def build_dashboard_data() -> dict[str, Any]:
                 {"exercise": "Sentadilla Trasera (Back Squat)", "weight_kg": 90.0, "reps": "1x8 (y 4x3 @ 80kg)", "date": "2026-11-10"},
                 {"exercise": "Peso Muerto Rumano (RDL)", "weight_kg": 80.0, "reps": "4x4", "date": "2026-10-20"},
                 {"exercise": "Press Militar (Overhead Press)", "weight_kg": 55.0, "reps": "4x3 (y 3x8 @ 45kg)", "date": "2026-10-15"},
-                {"exercise": "Dominadas & Fondos (Pull-ups / Dips)", "weight_kg": 100.4, "reps": "4x6-7 peso corporal", "date": "2026-11-16"},
+                {"exercise": "Dominadas & Fondos (Pull-ups / Dips)", "weight_kg": current_weight_kg, "reps": "4x6-7 peso corporal", "date": "2026-11-16"},
             ],
             "running_benchmarks": [
                 {"event": "Derbi de las Aficiones 10K (Perfil favorable)", "distance_km": 10.10, "time": "52:53", "pace": "5:14/km", "avg_hr": 147, "max_hr": 166, "cadence": 170, "date": "2026-10-25"},
@@ -604,6 +854,7 @@ def build_dashboard_data() -> dict[str, Any]:
                 {"event": "Trail Running Rivas-Vaciamadrid", "distance_km": 6.01, "time": "34:48", "pace": "5:47/km", "avg_hr": 145, "max_hr": 172, "cadence": 162, "date": "2026-09-05"},
             ],
         },
+        "fat_loss_telemetry": fat_loss_telemetry,
         "morning_check_in": {
             "date": latest_date.isoformat(),
             "semaphore": coach_Semaphore,

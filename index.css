@@ -680,6 +680,7 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
 }
 
 .chart-container {
@@ -1023,7 +1024,7 @@ html, body {
     grid-template-columns: repeat(2, 1fr);
   }
   .panel-grid-2 {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .rm-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -1336,3 +1337,377 @@ html, body {
     padding: 7px 10px;
   }
 }
+
+/* ==========================================================================
+   PERSONALIZED FAT-LOSS & NUTRITION TAB STYLES
+   ========================================================================== */
+.fl-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+}
+
+.fl-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.fl-input-group label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.fl-input {
+  height: 38px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0 10px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.fl-input:focus {
+  outline: none;
+  border-color: var(--accent-garmin);
+}
+
+.fl-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.fl-mini-stat {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+}
+
+.fl-mini-stat-label {
+  font-size: 0.69rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.fl-mini-stat-val {
+  font-family: var(--font-mono);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+.fl-mini-stat-sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.fl-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  max-height: 195px;
+  overflow-y: auto;
+}
+
+.fl-history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+}
+
+.fl-history-del {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.82rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.fl-history-del:hover {
+  color: var(--accent-danger);
+  background: var(--status-red-bg);
+}
+
+.fl-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 11px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.fl-check-item:hover {
+  border-color: var(--border-strong);
+}
+
+.fl-check-item.checked {
+  opacity: 0.78;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.fl-check-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--accent-run);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.fl-check-item.checked .fl-check-box {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: var(--accent-run);
+}
+
+.fl-science-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.fl-science-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.fl-science-card[open] {
+  border-color: var(--border-strong);
+}
+
+.fl-science-summary {
+  list-style: none;
+  padding: 13px 15px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.fl-science-summary::-webkit-details-marker {
+  display: none;
+}
+
+.fl-science-body {
+  padding: 0 15px 14px 15px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 10px;
+}
+
+.fl-science-body ul {
+  margin: 0 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.fl-decoder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.fl-phase-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.fl-phase-tag.amber {
+  background: var(--status-amber-bg);
+  color: var(--status-amber-text);
+}
+
+.fl-phase-tag.green {
+  background: var(--status-green-bg);
+  color: var(--status-green-text);
+}
+
+.fl-phase-tag.sky {
+  background: rgba(14, 165, 233, 0.14);
+  color: var(--accent-garmin);
+}
+
+.fl-phase-tag.red {
+  background: var(--status-red-bg);
+  color: var(--status-red-text);
+}
+
+.fl-decision-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fl-decision-row {
+  display: grid;
+  grid-template-columns: 1.15fr auto 1.25fr;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 0.81rem;
+}
+
+@media (min-width: 720px) {
+  .fl-science-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .fl-form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fl-stats-strip,
+  .fl-decoder-grid {
+    grid-template-columns: 1fr;
+  }
+  .fl-decision-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+/* Modular Menu & Shopping List */
+.fl-formula-banner {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fl-switch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fl-switch-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.fl-cat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fl-slot-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgba(14, 165, 233, 0.16);
+  color: var(--accent-garmin);
+}
+
+.fl-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fl-shop-aisle {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fl-shop-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  transition: opacity var(--transition-fast), border-color var(--transition-fast);
+}
+
+.fl-shop-item.checked {
+  opacity: 0.55;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.fl-shop-item.checked .fl-shop-name {
+  text-decoration: line-through;
+}
+
+.fl-shop-item.checked .fl-check-box {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: var(--accent-run);
+}
+
+@media (max-width: 720px) {
+  .fl-switch-grid,
+  .fl-shop-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+

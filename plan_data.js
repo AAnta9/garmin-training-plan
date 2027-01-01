@@ -3396,322 +3396,752 @@ window.HYBRID_TRAINING_PLAN = {
 window.NUTRITION_PLAN_DATA = {
   "biometrics": {
     "start_weight_kg": 100.4,
-    "target_weight_kg": 90,
-    "total_loss_kg": 10.4,
+    "intermediate_weight_kg": 90.0,
+    "target_weight_kg": 86.5,
+    "total_loss_kg": 13.9,
     "estimated_height_cm": 177,
-    "start_bmi": 32.1,
-    "target_bmi": 28.7,
+    "estimated_ffm_kg": 73.0,
+    "estimated_bf_pct": 27.3,
+    "target_bf_pct": 15.6,
+    "start_bmi": 32.05,
+    "target_bmi": 27.6,
     "age": 33,
-    "garmin_bmr_kcal": 2361,
-    "garmin_avg_active_kcal": 318,
-    "garmin_avg_tdee_kcal": 2689,
+    "bmr_mifflin_kcal": 1950,
+    "bmr_katch_kcal": 1947,
+    "garmin_resting_kcal": 2379,
+    "garmin_resting_ratio": 1.22,
+    "garmin_avg_active_kcal": 301,
+    "garmin_avg_tdee_kcal": 2677,
+    "plan_avg_tdee_kcal": 2900,
+    "protein_target_g": 185,
     "hydration_goal_ml": 3400,
-    "weekly_loss_target_kg": "0.65 – 0.75 kg/sem",
-    "estimated_duration_weeks": "14 – 16 semanas",
-    "pace_gain_10k_estimate": "~3:30 a 4:00 min más rápido en 10K (~2.2 s/km por cada kg de grasa perdido)"
+    "neat_floor_steps": 10000,
+    "neat_weekly_avg_steps": 11000,
+    "weekly_loss_target_kg": "0.50 – 0.60 kg/sem",
+    "estimated_duration_weeks": "24 – 28 semanas (con Diet Breaks)",
+    "pace_gain_10k_estimate": "De 54:05 a ~49:50 (Sub-50') · ~2.2 s/km por kg perdido y -40 kg impacto/zancada"
   },
+  "flat_option": {
+    "target_kcal": 2250,
+    "protein_g": 185,
+    "carbs_g": 225,
+    "fat_g": 68,
+    "deficit_kcal": "550 – 650 kcal/día",
+    "note": "Si prefieres simplicidad total sin cambiar objetivos cada día, usa 2.250 kcal fijas diarias (misma pérdida semanal; el ciclado solo optimiza glucógeno en carrera)."
+  },
+  "phase0_checklist": [
+    {
+      "id": "sleep_reset",
+      "title": "1. Reseteo de Sueño & VFC (Prioridad #1)",
+      "detail": "Apagar pantallas a las 23:30 y acostarte ≤ 00:15 para encadenar ≥ 7.0–7.5 h reales (meta: VFC ≥ 50 ms y FC reposo ≤ 47 ppm). Corte estricto de cafeína a las 15:00 y 0 alcohol esta semana."
+    },
+    {
+      "id": "weight_base",
+      "title": "2. Fijar Peso Base Real (7 días)",
+      "detail": "Pésate cada mañana en ayunas tras ir al baño y regístralo en Garmin Connect (o en el tracker de esta pestaña). La media de 7 días será tu Semana 0 real."
+    },
+    {
+      "id": "waist_base",
+      "title": "3. Medir Perímetro Abdominal",
+      "detail": "Con cinta métrica a la altura del ombligo en ayunas tras exhalar suavemente. Objetivo en definición: bajar 0.5–1.0 cm cada 14 días."
+    },
+    {
+      "id": "calib_maint",
+      "title": "4. Calibración a Mantenimiento (~2.650 kcal · 185 g P)",
+      "detail": "Durante 7 días practica llegar a 185 g de proteína sin déficit agresivo antes de activar el Bloque 1 (2.286 kcal de media semanal)."
+    }
+  ],
   "day_types": [
     {
       "id": "gym",
-      "badge": "LUNES · MARTES · JUEVES (GYM 13:30)",
-      "title": "🏋️ Día de Gimnasio a las 13:30 (5 Comidas en Casa)",
-      "garmin_tdee_kcal": 2880,
+      "badge": "LUNES · MARTES · JUEVES (GYM ~13:30–14:15)",
+      "title": "🏋️ Día de Fuerza (5 Comidas · 2.250 kcal)",
+      "garmin_tdee_kcal": 2820,
+      "garmin_raw_tdee_kcal": 2707,
       "target_kcal": 2250,
-      "deficit_kcal": 630,
-      "protein_g": 205,
-      "carbs_g": 205,
-      "fat_g": 67,
-      "water_l": 3.5,
-      "focus": "Desayuno fuerte para arrancar el día, snack energético ligero a las 12:15 para tirar pesado a las 13:30 (Lunes Pierna: 130 kg Sentadilla / 160 kg PM · Martes/Jueves Torso: 120 kg Banca / 65 kg Militar) y comida principal grande en casa a las 14:45.",
+      "deficit_kcal": 570,
+      "protein_g": 185,
+      "carbs_g": 224,
+      "fat_g": 68,
+      "water_l": 3.4,
+      "steps_floor": 10000,
+      "focus": "Proteína blindada en 185 g (2.5 g/kg FFM) y carbohidratos concentrados alrededor de tu gimnasio al mediodía (13:30–14:15) para mantener los kilos en barra (RIR 1–2). Nota: Garmin subestima la fuerza (~200 kcal a 85 ppm ópticas) frente a ~290–320 kcal reales.",
       "meals": [
         {
-          "time": "08:00 – 08:30 · Comida 1: Desayuno Fuerte en Casa",
-          "name": "Tostadas de Masa Madre con Ibérico/Revuelto + Bol Proteico",
-          "kcal": 550,
-          "macros": "46g P · 56g C · 16g G",
+          "time": "08:30 · Comida 1: Desayuno Fuerte en Casa",
+          "name": "Tostadas Masa Madre con Ibérico o Huevos en Sartén + Fruta",
+          "kcal": 490,
+          "macros": "38g P · 52g C · 14g G",
           "items": [
-            "80 g de pan 100% integral de masa madre tostado con tomate natural rallado y 5 g de AOVE",
-            "80 g de jamón ibérico/serrano magro o lomo embuchado (o huevos revueltos/tortilla en sartén — nunca cocidos)",
-            "200 g de yogur proteico / Skyr 0% con 30 g de copos de avena, 1 kiwi o frutos rojos y café"
+            "75 g de pan 100% integral de masa madre tostado con tomate natural rallado y 5 g de AOVE",
+            "80 g de jamón ibérico/serrano magro (o 2 huevos revueltos/tortilla en sartén + 100 ml claras — nunca cocidos)",
+            "1 pieza de fruta (kiwi o frutos rojos) + Café solo o con leche desnatada"
           ]
         },
         {
-          "time": "12:15 – 12:30 · Comida 2: Pre-Gimnasio (60–75 min antes de las 13:30)",
+          "time": "12:30 – 13:00 · Comida 2: Pre-Gimnasio Digestivo (60–75 min antes)",
           "name": "Carga Rápida Pre-Fuerza + Creatina",
-          "kcal": 310,
-          "macros": "30g P · 43g C · 2g G",
+          "kcal": 260,
+          "macros": "24g P · 37g C · 2g G",
           "items": [
-            "1 cazo (35 g) de Proteína Whey Isolate en agua o 200 g de Queso Fresco Batido / Skyr 0%",
-            "1 plátano maduro mediano (120 g) + 2 tortitas de arroz (fácil digestión para entrenar a las 13:30 sin pesadez)",
-            "5 g de Creatina Monohidrato + 1 café solo (El Lunes en día de Pierna añade aquí 15 g de Colágeno + Vit C para proteger rodilla y Aquiles)"
+            "200 g de Skyr / Queso Fresco Batido 0% (o 1 cazo de Whey Isolate en agua)",
+            "1 plátano mediano (110 g) + 2 tortitas de arroz (energía rápida sin pesadez para las 13:30–14:15)",
+            "5 g de Creatina Monohidrato + 1 café solo (último café antes de las 15:00; el Lunes añade 15 g Colágeno + Vit C para rodilla/Aquiles)"
           ]
         },
         {
-          "time": "14:45 – 15:15 · Comida 3: Comida Principal Post-Gym en Casa",
-          "name": "Pollo / Solomillo de Ternera + Arroz Basmati o Patata Asada",
-          "kcal": 690,
-          "macros": "63g P · 72g C · 16g G",
+          "time": "15:15 – 15:30 · Comida 3: Comida Principal Post-Gym",
+          "name": "Pollo / Solomillo Ternera + Patata Cocida o Arroz Basmati",
+          "kcal": 720,
+          "macros": "58g P · 82g C · 18g G",
           "items": [
-            "230 g de pechuga de pollo/pavo a la plancha o solomillo/lomo de ternera magra (peso en crudo)",
-            "190 g de arroz basmati cocido (75 g en crudo) o 340 g de patata/boniato en Airfryer o al horno",
-            "250 g de verdura salteada o ensalada (brócoli, calabacín, pimientos, espárragos) con 10 g de AOVE"
+            "220 g de pechuga de pollo/pavo o solomillo/lomo de ternera magra (peso en crudo)",
+            "90 g de arroz basmati en crudo (~230 g cocido) o 380–400 g de patata cocida/Airfryer (máximo índice de saciedad)",
+            "250 g de verduras salteadas o ensalada grande (brócoli, calabacín, pimientos, espárragos) con 10 g de AOVE"
           ]
         },
         {
-          "time": "18:00 – 18:30 · Comida 4: Merienda Saciante en Casa",
-          "name": "Skyr / Yogur Griego Ligero con Nueces y Fruta",
-          "kcal": 240,
-          "macros": "24g P · 16g C · 9g G",
+          "time": "18:30 · Comida 4: Merienda Saciante",
+          "name": "Skyr / Yogur Proteico 0% + Fruta Entera",
+          "kcal": 210,
+          "macros": "23g P · 21g C · 4g G",
           "items": [
-            "200 g de Skyr natural o yogur proteico 0% con canela",
-            "15 g de nueces o almendras naturales tostadas sin sal + 1 manzana o mandarina"
+            "200 g de Skyr natural o yogur proteico 0% con canela (o 30 g de Whey en leche desnatada)",
+            "1 manzana o pera entera + 6–8 almendras naturales (evita llegar con hambre a la cena)"
           ]
         },
         {
-          "time": "21:00 – 21:30 · Comida 5: Cena de Recuperación & VFC Nocturna",
-          "name": "Salmón / Lubina / Sepia a la Plancha + Patata Vapor + Ensalada",
-          "kcal": 460,
-          "macros": "42g P · 18g C · 24g G",
+          "time": "20:30 – 21:00 · Comida 5: Cena Temprana para Sueño & VFC",
+          "name": "Salmón / Lubina / Sepia a la Plancha + Patata + Ensalada",
+          "kcal": 570,
+          "macros": "42g P · 32g C · 30g G",
           "items": [
             "200 g de salmón al horno, lubina, dorada, merluza o sepia a la plancha (0% atún)",
-            "100 g de patata cocida/asada + parrillada de verduras o ensalada de tomate y aguacate (50 g) con 8 g AOVE",
-            "300 mg de Magnesio Bisglicinato 30 min antes de dormir para mejorar el sueño profundo y la VFC"
+            "150 g de patata cocida/asada + parrillada de verduras o ensalada con 50 g de aguacate y 10 g AOVE",
+            "Cenar ≥ 2.5 h antes de dormir + 300 mg de Magnesio Bisglicinato 30 min antes de acostarte"
           ]
         }
       ]
     },
     {
       "id": "run_weekday",
-      "badge": "MIÉRCOLES · VIERNES (CARRERA 19:00)",
-      "title": "🏃 Día de Carrera a las 19:00 (Rodaje Z2 / Series · 5 Comidas)",
-      "garmin_tdee_kcal": 3050,
+      "badge": "MIÉRCOLES · VIERNES (CARRERA 19:00 · Z2 / CALIDAD)",
+      "title": "🏃 Día de Carrera Entre Semana (5 Comidas · 2.400 kcal)",
+      "garmin_tdee_kcal": 3000,
+      "garmin_raw_tdee_kcal": 2997,
       "target_kcal": 2400,
-      "deficit_kcal": 650,
-      "protein_g": 200,
-      "carbs_g": 255,
-      "fat_g": 62,
-      "water_l": 3.8,
-      "focus": "Repartir los carbohidratos en el desayuno (08:30), la comida (14:30, sin fibra pesada) y el pre-entreno de las 17:45 para volar a las 19:00, cenando a las 20:45 con carbohidrato limpio para no hundir tu VFC nocturna.",
+      "deficit_kcal": 600,
+      "protein_g": 185,
+      "carbs_g": 269,
+      "fat_g": 65,
+      "water_l": 3.6,
+      "steps_floor": 12500,
+      "focus": "A 100 kg cada km quemado son ~95 kcal reales. Subimos a 269 g de carbohidratos repartidos en desayuno, comida (sin fibra pesada) y pre-entreno 17:45 para correr en Z2 estricta (140–155 ppm) sin derivar a Z3 ni hundir la VFC nocturna.",
       "meals": [
         {
-          "time": "08:00 – 08:30 · Comida 1: Desayuno Energético en Casa",
-          "name": "Tostadas con Jamón Ibérico & Queso Fresco + Porridge de Avena",
-          "kcal": 580,
-          "macros": "45g P · 68g C · 14g G",
+          "time": "08:30 · Comida 1: Desayuno Energético",
+          "name": "Tostadas Masa Madre con Ibérico & Queso Fresco + Fruta",
+          "kcal": 540,
+          "macros": "38g P · 66g C · 14g G",
           "items": [
-            "90 g de pan de masa madre tostado con tomate natural, 80 g de jamón serrano/ibérico magro y 60 g de queso fresco/cottage",
-            "(O si prefieres dulce): 70 g de copos de avena cocidos con leche semidesnatada/bebida vegetal + 1 cazo de Whey + canela",
-            "1 pieza de fruta (plátano o frutos rojos) + Café"
+            "90 g de pan integral de masa madre con tomate natural, 75 g de jamón serrano/ibérico magro y 50 g de queso fresco",
+            "(Alternativa dulce): 65 g de copos de avena cocidos + 1 cazo de Whey + canela + frutos rojos",
+            "1 plátano o kiwi + Café"
           ]
         },
         {
           "time": "11:30 · Comida 2: Media Mañana Ligera",
-          "name": "Yogur Proteico + Fruta",
-          "kcal": 185,
-          "macros": "22g P · 20g C · 1g G",
+          "name": "Yogur Proteico 0% + Fruta",
+          "kcal": 190,
+          "macros": "21g P · 24g C · 1g G",
           "items": [
-            "200 g de yogur proteico 0% o Skyr",
-            "1 pieza de fruta de temporada (kiwi, pera o mandarina)"
+            "200 g de yogur proteico 0% o Skyr natural",
+            "1 pieza de fruta de temporada (pera, manzana o 2 mandarinas)"
           ]
         },
         {
-          "time": "14:15 – 14:45 · Comida 3: Comida en Casa (Digestión Limpia para las 19:00)",
-          "name": "Arroz Basmati / Pasta con Pechuga de Pollo o Solomillo",
-          "kcal": 695,
-          "macros": "58g P · 80g C · 15g G",
+          "time": "14:30 · Comida 3: Digestión Limpia Pre-Carrera",
+          "name": "Arroz Basmati / Pasta + Pollo o Solomillo",
+          "kcal": 730,
+          "macros": "54g P · 92g C · 16g G",
           "items": [
-            "85 g de arroz basmati o pasta en seco (220 g cocido) o 360 g de patata asada",
-            "220 g de pechuga de pollo/pavo o solomillo de ternera a la plancha",
-            "180 g de calabacín, zanahoria o espárragos a la plancha (evita coliflor o legumbres pesadas hoy antes de correr) + 10 g AOVE"
+            "95 g de arroz basmati o pasta en seco (~245 g cocido) o 420 g de patata asada",
+            "210 g de pechuga de pollo/pavo o solomillo de ternera a la plancha",
+            "180 g de calabacín, zanahoria o espárragos (evita legumbres o coliflor antes de correr) + 10 g AOVE"
           ]
         },
         {
-          "time": "17:45 · Comida 4: Pre-Carrera (75 min antes de correr a las 19:00)",
-          "name": "Protocolo Tendón de Aquiles + Energía Rápida",
-          "kcal": 300,
-          "macros": "23g P · 48g C · 1g G",
+          "time": "17:45 · Comida 4: Pre-Carrera (75 min antes de las 19:00)",
+          "name": "Protocolo Tendón de Aquiles + Glucógeno Rápido",
+          "kcal": 310,
+          "macros": "22g P · 51g C · 2g G",
           "items": [
-            "15 g de Colágeno Hidrolizado + 50 mg Vitamina C en agua (protege tendón de Aquiles y fascia plantar)",
-            "1 plátano maduro + 2 tortitas de arroz con 1 cucharadita de miel + ½ cazo de Whey (o 150 g yogur 0%)"
+            "15 g de Colágeno Hidrolizado + 50 mg Vitamina C en agua (protege tendón de Aquiles y rodilla)",
+            "1 plátano maduro + 2 tortitas de arroz con 1 cucharadita de miel + 150 g yogur proteico 0% (o ½ cazo Whey)"
           ]
         },
         {
-          "time": "20:45 – 21:15 · Comida 5: Cena Post-Carrera en Casa (Tras correr a las 19:00)",
-          "name": "Pescado Blanco / Salmón o Pollo + Boniato Asado + Verdura",
-          "kcal": 640,
-          "macros": "52g P · 39g C · 31g G",
+          "time": "20:45 · Comida 5: Cena Post-Carrera & Recuperación",
+          "name": "Salmón / Merluza / Lubina + Boniato Asado + Verdura",
+          "kcal": 630,
+          "macros": "50g P · 36g C · 32g G",
           "items": [
-            "5 g de Creatina Monohidrato + 500 ml de agua con 1 pizca de sal marina al llegar de correr",
-            "220 g de salmón, merluza, lubina o contramuslo de pollo deshuesado al horno/Airfryer (sin atún)",
-            "180 g de boniato o patata asada (repone glucógeno y baja el cortisol post-series) + ensalada con 1/3 aguacate y 10 g AOVE"
+            "5 g de Creatina Monohidrato + 500 ml de agua con electrolitos/sal marina al llegar de correr",
+            "220 g de salmón, merluza, lubina o pollo al horno/Airfryer (0% atún)",
+            "180 g de boniato o patata asada + ensalada con 50 g aguacate y 10 g AOVE (repone glucógeno y frena el cortisol nocturno)"
           ]
         }
       ]
     },
     {
       "id": "run_weekend",
-      "badge": "SÁBADO (CARRERA 09:00 AM + RESTAURANTE)",
-      "title": "🌅 Sábado: Tirada Larga 09:00 AM + Comida en Restaurante (4 Comidas)",
-      "garmin_tdee_kcal": 3180,
+      "badge": "SÁBADO (TIRADA LARGA Z2 09:00 AM + RESTAURANTE)",
+      "title": "🌅 Sábado: Tirada Larga + Restaurante (4 Comidas · 2.450 kcal)",
+      "garmin_tdee_kcal": 3100,
+      "garmin_raw_tdee_kcal": 3050,
       "target_kcal": 2450,
-      "deficit_kcal": 730,
-      "protein_g": 200,
-      "carbs_g": 260,
-      "fat_g": 65,
-      "water_l": 3.9,
-      "focus": "Desayuno rápido y digestivo a las 07:45 para correr a las 09:00 AM con energía, segundo desayuno recuperador a las 10:30 y tu comida semanal en Restaurante al mediodía (aprovechando la supercompensación muscular post-tirada larga).",
+      "deficit_kcal": 650,
+      "protein_g": 185,
+      "carbs_g": 274,
+      "fat_g": 68,
+      "water_l": 3.8,
+      "steps_floor": 14000,
+      "focus": "Tu gran motor del déficit semanal (~650–950 kcal en carrera Z2 estricta 140–155 ppm). Aprovecha la sensibilidad a la insulina post-tirada larga para disfrutar tu comida de restaurante al mediodía sin salirte del déficit.",
       "meals": [
         {
-          "time": "07:45 – 08:00 · Comida 1: Desayuno Pre-Tirada Larga (70 min antes de las 09:00 AM)",
-          "name": "Tostadas con Miel/Mermelada + Plátano + Batido Whey & Colágeno",
-          "kcal": 450,
-          "macros": "40g P · 66g C · 3g G",
+          "time": "07:45 · Comida 1: Desayuno Pre-Tirada Larga (75 min antes)",
+          "name": "Tostadas con Miel + Plátano + Whey & Colágeno",
+          "kcal": 440,
+          "macros": "35g P · 68g C · 3g G",
           "items": [
-            "2 rebanadas (70 g) de pan tostado (blanco o masa madre sin semillas pesadas) con 15 g de miel o mermelada",
-            "1 plátano maduro + 1 batido con 30 g de Whey Isolate + 15 g de Colágeno Hidrolizado + café solo",
-            "Se digiere en 45 min para que a las 09:00 AM tengas el depósito lleno y el estómago totalmente ligero"
+            "70 g de pan tostado (blanco o masa madre suave) con 15 g de miel o mermelada",
+            "1 plátano maduro + 25 g de Whey Isolate + 15 g de Colágeno Hidrolizado + café solo",
+            "Digestión rápida (<45 min) para salir ligero a las 09:00 AM"
           ]
         },
         {
-          "time": "10:30 – 10:45 · Comida 2: Almuerzo Post-Tirada Larga en Casa",
-          "name": "Revuelto / Tortilla en Sartén con Jamón Ibérico + Creatina",
-          "kcal": 430,
-          "macros": "38g P · 36g C · 14g G",
+          "time": "10:30 · Comida 2: Almuerzo Post-Tirada en Casa",
+          "name": "Revuelto / Tortilla en Sartén con Ibérico + Creatina",
+          "kcal": 440,
+          "macros": "36g P · 42g C · 14g G",
           "items": [
-            "2 huevos en sartén (revueltos o en tortilla francesa, nunca cocidos) + 100 ml de claras + 50 g de jamón ibérico",
-            "60 g de pan integral con tomate natural + 1 pieza de fruta",
+            "2 huevos en sartén (revueltos o tortilla — nunca cocidos) + 100 ml claras + 50 g jamón ibérico magro",
+            "65 g de pan integral con tomate natural + 1 fruta",
             "5 g de Creatina Monohidrato + 500 ml de agua con electrolitos"
           ]
         },
         {
-          "time": "14:30 – 15:30 · Comida 3: 🍽️ COMIDA SEMANAL EN RESTAURANTE",
-          "name": "Estrategia Inteligente en Restaurante (Post-Tirada Larga)",
-          "kcal": 980,
-          "macros": "70g P · 98g C · 34g G",
+          "time": "14:30 – 15:30 · Comida 3: 🍽️ Comida Semanal en Restaurante",
+          "name": "Estrategia Inteligente Post-Tirada Larga",
+          "kcal": 990,
+          "macros": "64g P · 104g C · 35g G",
           "items": [
-            "Entrante para compartir: Sepia/calamares a la plancha, pulpo a la brasa, jamón ibérico/cecina, gambas o parrillada de verduras",
-            "Plato principal: Solomillo o entrecot de ternera a la brasa con patata asada, lubina/dorada/rodaballo al horno, o 1 ración de arroz/paella de marisco o carne",
-            "Truco del entrenador: Bebe agua con gas/limón antes de empezar, evita repetir de la cesta de pan y pide fruta o café/infusión de postre"
+            "Entrante para compartir: Sepia/calamares plancha, pulpo a la brasa, jamón ibérico/cecina, gambas o parrillada de verduras",
+            "Plato principal: Solomillo/entrecot a la brasa con patata asada, lubina/dorada/rodaballo al horno o 1 ración de arroz/paella",
+            "Regla de oro: Agua con gas/limón en lugar de alcohol/refrescos, no repetir cesta de pan y pedir fruta o café de postre"
           ]
         },
         {
-          "time": "21:00 – 21:30 · Comida 4: Cena Ligera de Compensación en Casa",
-          "name": "Pescado Blanco / Pavo a la Plancha + Crema de Verduras",
-          "kcal": 590,
-          "macros": "52g P · 60g C · 14g G",
+          "time": "20:45 · Comida 4: Cena Ligera de Compensación",
+          "name": "Pescado Blanco / Pavo + Crema de Verduras + Patata",
+          "kcal": 580,
+          "macros": "50g P · 60g C · 16g G",
           "items": [
-            "240 g de merluza, bacalao, lenguado o pechuga de pavo a la plancha (sin atún)",
-            "Crema casera de calabacín/calabaza (sin nata) + 180 g de patata cocida/vapor con 8 g de AOVE",
-            "1 yogur proteico 0% + 300 mg de Magnesio Bisglicinato antes de dormir"
+            "230 g de merluza, bacalao, lenguado o pechuga de pavo a la plancha (0% atún)",
+            "Crema casera de calabacín/calabaza (sin nata) + 180 g de patata cocida con 8 g AOVE",
+            "1 yogur proteico 0% + 300 mg Magnesio Bisglicinato antes de dormir"
           ]
         }
       ]
     },
     {
       "id": "rest",
-      "badge": "DOMINGO (DESCANSO TOTAL EN CASA)",
-      "title": "🧘 Domingo de Descanso Total (4 Comidas Saciantes en Casa)",
-      "garmin_tdee_kcal": 2520,
-      "target_kcal": 1950,
-      "deficit_kcal": 570,
-      "protein_g": 200,
-      "carbs_g": 130,
+      "badge": "DOMINGO (DESCANSO ACTIVO · CAMINATA ≥ 11.000 PASOS)",
+      "title": "🧘 Domingo de Descanso Activo (4 Comidas · 2.000 kcal)",
+      "garmin_tdee_kcal": 2550,
+      "garmin_raw_tdee_kcal": 2528,
+      "target_kcal": 2000,
+      "deficit_kcal": 550,
+      "protein_g": 185,
+      "carbs_g": 158,
       "fat_g": 70,
       "water_l": 3.2,
-      "focus": "El domingo descansas al 100%: mantenemos un desayuno potente que disfrutes, reducimos los carbohidratos almidonados a 130 g y priorizamos proteínas magras, verduras y grasas saludables para oxidar grasa en reposo.",
+      "steps_floor": 11000,
+      "focus": "Tus domingos ya son tu mejor día de NEAT (media real Garmin: 12.689 pasos). Mantenemos 185 g de proteína y bajamos almidones a 158 g priorizando patata, verduras y fibra (30–35 g) para oxidar grasa sin hambre y dormir ≥ 7.5 h.",
       "meals": [
         {
-          "time": "09:00 – 09:30 · Comida 1: Desayuno Dominical Completo en Casa",
-          "name": "Huevos a la Plancha / Revueltos con Aguacate, Jamón Ibérico y Fruta",
-          "kcal": 530,
-          "macros": "45g P · 30g C · 25g G",
+          "time": "09:00 · Comida 1: Desayuno Dominical Completo",
+          "name": "Huevos a la Plancha/Revueltos + Aguacate + Ibérico + Fruta",
+          "kcal": 520,
+          "macros": "40g P · 36g C · 24g G",
           "items": [
-            "2 huevos a la plancha o revueltos en sartén + 120 ml de claras + 60 g de jamón ibérico magro o salmón ahumado",
-            "60 g de pan integral de masa madre con 1/3 de aguacate laminado y tomate",
+            "2 huevos a la plancha o revueltos en sartén + 100 ml claras + 60 g jamón ibérico magro o salmón ahumado (nunca cocidos)",
+            "60 g de pan integral de masa madre con 1/3 aguacate y tomate",
             "100 g de frutos rojos o 1 kiwi + Café largo"
           ]
         },
         {
-          "time": "14:30 – 15:00 · Comida 2: Comida Dominical en Casa",
+          "time": "14:30 · Comida 2: Comida Dominical en Casa",
           "name": "Asado de Carne Magra / Lubina al Horno + Patata Panadera",
-          "kcal": 690,
-          "macros": "63g P · 50g C · 25g G",
+          "kcal": 680,
+          "macros": "58g P · 56g C · 25g G",
           "items": [
-            "240 g de solomillo/lomo de ternera, pollo de corral asado o lubina/dorada al horno",
-            "200 g de patata al horno con romero + ensalada grande de brotes verdes, tomate y espárragos con 10 g de AOVE",
+            "230 g de solomillo/lomo de ternera, pollo de corral asado o lubina/dorada al horno",
+            "220 g de patata al horno con romero + ensalada grande de brotes, tomate y espárragos con 10 g AOVE",
             "5 g de Creatina Monohidrato"
           ]
         },
         {
-          "time": "18:00 · Comida 3: Merienda en Casa",
-          "name": "Bol de Skyr / Queso Fresco Batido con Nueces y Manzana",
+          "time": "18:00 · Comida 3: Merienda Saciante",
+          "name": "Bol de Skyr 0% con Nueces y Manzana",
           "kcal": 250,
-          "macros": "27g P · 18g C · 8g G",
+          "macros": "26g P · 22g C · 7g G",
           "items": [
             "250 g de Skyr 0% o Queso Fresco Batido 0% con canela",
             "12 g de nueces naturales + 1 manzana troceada"
           ]
         },
         {
-          "time": "20:45 – 21:15 · Comida 4: Cena Temprana Pre-Lunes en Casa",
-          "name": "Sepia / Calamar / Gambas a la Plancha + Salteado de Verduras",
-          "kcal": 480,
-          "macros": "65g P · 32g C · 12g G",
+          "time": "20:30 · Comida 4: Cena Temprana Pre-Lunes",
+          "name": "Sepia / Calamar / Gambas a la Plancha + Salteado + Boniato",
+          "kcal": 550,
+          "macros": "61g P · 44g C · 14g G",
           "items": [
             "250 g de sepia, calamar a la plancha, gambas al ajillo o pechuga de pollo (0% atún)",
-            "300 g de verduras salteadas (champiñones, espárragos trigueros, calabacín) + 120 g de boniato o patata",
-            "10 g de AOVE + 300 mg de Magnesio Bisglicinato para arrancar el Lunes con VFC alta y Body Battery >85"
+            "300 g de verduras salteadas (champiñones, espárragos trigueros, calabacín) + 150 g boniato/patata + 10 g AOVE",
+            "300 mg de Magnesio Bisglicinato + acostarse ≤ 00:15 para arrancar el Lunes con VFC > 50 ms"
           ]
         }
       ]
     }
   ],
-  "phases_100_to_90": [
+  "phases_periodized": [
     {
-      "phase": "Fase 1 · Semanas 1 a 4 (Bloque 1 Base)",
-      "weight_range": "100.4 kg → 97.4 kg (-3.0 kg)",
-      "kcal_avg": "2,240 kcal/día media semanal",
-      "running_impact": "Reducción inmediata de retención hídrica e inflamación sistémica. Tu FC en Zona 2 bajará 3–4 ppm al mismo ritmo (6:05/km) y las rodillas/Aquiles reciben 3 kg menos por impacto."
+      "phase": "Fase 0 · Semana de Reseteo (1 sem)",
+      "weight_range": "Peso Base (~100.4 kg)",
+      "kcal_avg": "~2.650 kcal/día (Mantenimiento · 185g P)",
+      "tag": "RESETEO",
+      "running_impact": "Sin déficit agresivo aún: objetivo devolver VFC ≥ 50 ms, FC reposo ≤ 47 ppm, acostarse ≤ 00:15 y registrar 7 pesajes seguidos en Garmin + perímetro abdominal."
     },
     {
-      "phase": "Fase 2 · Semanas 5 a 8 (Bloque 2 Específico)",
-      "weight_range": "97.4 kg → 94.6 kg (-2.8 kg)",
-      "kcal_avg": "2,200 kcal/día media semanal",
-      "running_impact": "Con ~5.8 kg menos que en el 10K Ponle Freno, tu ritmo Umbral (160 ppm) pasará de 5:18/km a ~5:03/km manteniendo intactos los 120 kg en Banca y 130 kg en Sentadilla."
+      "phase": "Bloque 1 · Semanas 1 a 8 (Arranque)",
+      "weight_range": "100.4 → ~96.0 kg (-4.4 kg)",
+      "kcal_avg": "2.286 kcal/día media (2.400 / 2.450 / 2.250 / 2.000)",
+      "tag": "DÉFICIT",
+      "running_impact": "-4 a -5 cm de cintura manteniendo el 100% de tus 1RM. Tu VO2máx relativo sube a ~46.0 mL/kg/min y el impacto en rodilla baja ~15 kg por zancada."
     },
     {
-      "phase": "Fase 3 · Semanas 9 a 12 (Bloque 3 Pico 10K)",
-      "weight_range": "94.6 kg → 92.0 kg (-2.6 kg)",
-      "kcal_avg": "2,250 kcal/día (Refeed semana 12 previo al 10K)",
-      "running_impact": "En la Semana 12 llegas al Test 10K Sub-50' con ~8.4 kg menos de lastre graso (+12% de VO2max relativo en ml/kg/min). En las últimas 48h de la Semana 12 subimos a mantenimiento (2,750 kcal altas en carbohidratos) para correr con el depósito lleno."
+      "phase": "Diet Break 1 · Semanas 9 a 10 (Pausa Metabólica)",
+      "weight_range": "Estabilizar ~96.0 kg (±0.3 kg)",
+      "kcal_avg": "~2.750 kcal/día (+carbohidratos · 180g P)",
+      "tag": "DIET BREAK",
+      "running_impact": "Basado en estudio MATADOR: normaliza leptina y T3, recarga glucógeno muscular, sube tu VFC a zona verde y frena la adaptación metabólica antes del Bloque 2."
     },
     {
-      "phase": "Fase 4 · Semanas 13 a 15 (Consolidación Final)",
-      "weight_range": "92.0 kg → 90.0 kg (-2.0 kg · META)",
-      "kcal_avg": "2,180 kcal/día → Transición a 2,650 kcal (Mantenimiento)",
-      "running_impact": "Objetivo de 90.0 kg alcanzado (-10.4 kg totales) con cintura reducida ~9–11 cm, ratio fuerza/peso corporal en máximos personales (Dominadas con +20 kg mucho más fáciles y Sentadilla 1.45× peso corporal)."
+      "phase": "Bloque 2 · Semanas 11 a 18 (Consolidación)",
+      "weight_range": "96.0 → ~91.5 kg (-4.5 kg)",
+      "kcal_avg": "2.180 kcal/día (-100 kcal o +1.000 pasos)",
+      "tag": "DÉFICIT",
+      "running_impact": "Al acercarte a 90 kg (~19% grasa est.), tu VO2máx sube a ~48.5 mL/kg/min, tu ritmo 10K proyectado baja a ~5:08/km (51:20) y las dominadas se sienten mucho más ligeras."
+    },
+    {
+      "phase": "Diet Break 2 · Semanas 19 a 20 (Consolidación)",
+      "weight_range": "Estabilizar ~91.5 kg (±0.3 kg)",
+      "kcal_avg": "~2.650 kcal/día (Mantenimiento · 180g P)",
+      "tag": "DIET BREAK",
+      "running_impact": "Asientas ~9 kg menos sin fatiga crónica ni hambre descontrolada y preparas un pico de fuerza y carrera para el último bloque."
+    },
+    {
+      "phase": "Bloque 3 · Semanas 21 a 28 (Definición Final)",
+      "weight_range": "91.5 → ~86.5 kg (-5.0 kg · META)",
+      "kcal_avg": "2.100 kcal/día (nunca < 2.000 kcal media)",
+      "tag": "META FINAL",
+      "running_impact": "Alcanzas ~15.5% grasa estimada conservando ~73 kg FFM. VO2máx relativo ~50.5–51 mL/kg/min, 10K proyectado Sub-50:00 (~4:59/km) y -40 kg menos de carga por zancada en rodilla."
+    }
+  ],
+  "vo2_and_pace_projection": [
+    { "stage": "Hoy (Base)", "weight_kg": 100.4, "loss_kg": "0 kg", "bf_est": "~27.3%", "vo2_rel": "43.2", "pace_10k": "5:31 /km", "time_10k": "54:05", "knee_load": "~281 kg/paso" },
+    { "stage": "Hito Bloque 1", "weight_kg": 95.0, "loss_kg": "-5.4 kg", "bf_est": "~23.4%", "vo2_rel": "45.7", "pace_10k": "~5:19 /km", "time_10k": "~53:10", "knee_load": "~266 kg/paso" },
+    { "stage": "Hito Intermedio", "weight_kg": 90.0, "loss_kg": "-10.4 kg", "bf_est": "~19.1%", "vo2_rel": "48.2", "pace_10k": "~5:08 /km", "time_10k": "~51:20", "knee_load": "~252 kg/paso" },
+    { "stage": "Meta Óptima", "weight_kg": 86.0, "loss_kg": "-14.4 kg", "bf_est": "~15.3%", "vo2_rel": "50.4", "pace_10k": "~4:59 /km", "time_10k": "~49:53 (Sub-50')", "knee_load": "~241 kg/paso (-40 kg)" }
+  ],
+  "science_explainer": [
+    {
+      "badge": "1 · BIOQUÍMICA",
+      "title": "Cómo sale físicamente la grasa (y por qué la báscula engaña)",
+      "summary": "Lipólisis → Transporte → β-oxidación mitocondrial: el 84% de la grasa oxidada se exhala como CO₂ y el 16% sale como H₂O.",
+      "points": [
+        "El déficit energético sostenido activa ATGL/HSL para liberar ácidos grasos del adipocito; sin déficit global de 24h, los ácidos grasos movilizados vuelven a almacenarse.",
+        "La Zona 2 (140–155 ppm) no quema grasa por magia: es útil porque te permite gastar ~95 kcal/km con muy poca fatiga nerviosa y menor hambre compensatoria que Z3/HIIT.",
+        "En un atleta de 100 kg, el glucógeno (1 g retiene 3–4 g de agua), el sodio y la inflamación muscular mueven la báscula ±1.5–2.0 kg en 48 h. Usa siempre la media móvil de 7 días."
+      ]
+    },
+    {
+      "badge": "2 · DECODIFICADOR GARMIN",
+      "title": "TMB pura (1.950) vs. Garmin Resting (2.379) y los 2 sesgos de tu reloj",
+      "summary": "Tus calorías 'en reposo' de Garmin NO son tu TMB pura: incluyen un factor ~1.22× de actividad sedentaria basal.",
+      "points": [
+        "Mifflin-St Jeor (100.4 kg · 177 cm · 33a) = 1.950 kcal; Katch-McArdle (73 kg FFM) = 1.947 kcal. Garmin Resting (2.379 kcal mediana) ya suma ~430 kcal de vida básica diaria.",
+        "Sesgo en fuerza: en tus 51 sesiones (42.8 min), la FC óptica marcó 85.1 ppm y solo 200 kcal/sesión; el gasto real en 100 kg con cargas altas es ~280–320 kcal.",
+        "Precisión en carrera: tus rodajes queman ~94–95 kcal/km (~0.95 kcal/kg/km). No persigas el 'IMC 21 (66 kg)' de Garmin: tu FFM ya ronda los 73 kg."
+      ]
+    },
+    {
+      "badge": "3 · EL FACTOR OCULTO: SUEÑO",
+      "title": "Por qué dormir < 7 h sabotea tu pérdida de grasa (tus 181 noches)",
+      "summary": "En tus datos reales, dormir < 6 h frente a ≥ 7 h desploma tu Body Battery de 81.4 a 63.4 (-18 pts), baja la VFC y eleva la FC reposo.",
+      "points": [
+        "Estudio Nedeltcheva et al. (Ann Intern Med 2010): con idéntico déficit calórico, dormir 5.5 h vs 8.5 h redujo la pérdida de grasa un 55% y aumentó la pérdida muscular un 60%.",
+        "La falta de sueño sube cortisol (retención hídrica + grasa visceral) y grelina (hambre nocturna a partir de las 23:30–01:00 AM).",
+        "Tu meta operativa: ≥ 70% de noches ≥ 7.0 h, acostarte ≤ 00:15 y corte absoluto de cafeína a las 15:00."
+      ]
+    },
+    {
+      "badge": "4 · MÚSCULO & ADAPTACIÓN",
+      "title": "Partición de nutrientes y por qué usamos Diet Breaks cada 8 semanas",
+      "summary": "Para que >90% del peso perdido sea grasa y no músculo: tensión mecánica alta + 185 g proteína + ritmo de 0.5–0.6 kg/sem.",
+      "points": [
+        "Fuerza en déficit: mantén los kilos en barra (RIR 1–2). Si aparece fatiga (Ámbar/Rojo), recorta 1 serie de accesorios, nunca el peso de los básicos.",
+        "Al bajar peso, tu TDEE cae por menor masa y por recorte inconsciente de NEAT: por eso blindamos un suelo de ≥ 10.000 pasos/día (media ≥ 11.000).",
+        "Cada 8 semanas hacemos 2 semanas a mantenimiento (Diet Break) para recuperar leptina, glucógeno y VFC."
+      ]
+    }
+  ],
+  "decision_algorithm_14d": [
+    {
+      "condition": "Bajas 0.45 – 0.70 kg/sem + cintura baja + fuerza estable + VFC ≥ 48 ms",
+      "status": "ZONA ÓPTIMA",
+      "badge": "green",
+      "action": "No toques nada. Mantén calorías, pasos y entrenamiento 2 semanas más."
+    },
+    {
+      "condition": "Bajas < 0.25 kg/sem (y cintura igual) con adherencia > 90% y pasos ≥ 10.500",
+      "status": "AJUSTAR DÉFICIT",
+      "badge": "amber",
+      "action": "Recorta -150 kcal/día (de carbohidratos/grasas, nunca proteína) O sube +1.500 pasos/día."
+    },
+    {
+      "condition": "Bajas < 0.25 kg/sem pero adherencia < 80% o fines de semana libres",
+      "status": "FUGA CALÓRICA",
+      "badge": "amber",
+      "action": "No bajes calorías objetivo. Audita aceites, salsas, picoteos nocturnos y comidas sociales."
+    },
+    {
+      "condition": "Bajas > 0.90 kg/sem (pasadas Sem 1–2) o cae tu fuerza > 5%",
+      "status": "MUY RÁPIDO",
+      "badge": "amber",
+      "action": "Sube +150–200 kcal/día en carbohidratos los días de entrenamiento para proteger músculo."
+    },
+    {
+      "condition": "VFC 7d < 45 ms + RHR ≥ +4 ppm + sueño < 6.5 h varios días",
+      "status": "FRENO CORTISOL",
+      "badge": "red",
+      "action": "Haz 3 días a mantenimiento (+400 kcal CH), acuéstate a las 23:30 y cambia calidad por Z2 suave."
     }
   ],
   "supplements_and_rules": [
     {
-      "title": "1. Timing Clave para tu Gimnasio a las 13:30 (Lunes, Martes y Jueves)",
-      "detail": "Desayunas fuerte a las 08:00–08:30, tomas un pre-entreno rápido y muy digestivo a las 12:15 (plátano + tortitas de arroz + Whey + café) para levantar pesado a las 13:30 sin pesadez estomacal, y haces tu comida principal en casa a las 14:45."
+      "title": "1. Regla del Semáforo Garmin en Definición (Verde / Ámbar / Rojo)",
+      "detail": "Verde (VFC ≥ 50 ms, sueño ≥ 7h): 100% del plan. Ámbar (VFC 45–49 ms): mantén pesos en barra pero quita 1 serie accesoria y pasa carrera de calidad a Z2. Rojo (VFC < 45 ms 3+ días): caminata rápida Z1 + sube 250–300 kcal en carbohidratos."
     },
     {
-      "title": "2. Timing Clave para tu Carrera a las 19:00 (Miércoles y Viernes) y Sábado 09:00 AM",
-      "detail": "Los Miércoles y Viernes comes a las 14:30 arroz/pasta con pollo y verdura suave, tomas el pre-run a las 17:45 (con 15 g de Colágeno + Vitamina C) y cenas con boniato/patata a las 20:45 tras correr. El Sábado desayunas pan tostado con miel, plátano y Whey a las 07:45 para correr ligero a las 09:00 AM."
+      "title": "2. Corte de Cafeína a las 15:00 & Magnesio Bisglicinato (300 mg)",
+      "detail": "La cafeína tiene vida media de 5–7 h: un café a las 17:00 fragmenta tu sueño profundo y explica parte de tus ~48 min despierto nocturnos. Toma 300 mg de Magnesio Bisglicinato 30 min antes de dormir."
     },
     {
-      "title": "3. Tu Comida en Restaurante: El Sábado al Mediodía es tu Mejor Aliado",
-      "detail": "Hacer la comida de restaurante el sábado a las 14:30 (después de la tirada larga de las 09:00 AM) permite que ese extra de calorías y carbohidratos vaya directo a rellenar el glucógeno muscular sin acumular grasa."
+      "title": "3. Creatina (5 g/día) + Colágeno (15 g + Vit C en Pierna/Carrera)",
+      "detail": "5 g de creatina diarios blindan tu fuerza en déficit (ojo: al empezar puede subir +0.8–1.5 kg de agua intramuscular beneficiosa, no es grasa). El colágeno 60 min antes de pierna/carrera protege rodilla derecha y tendón de Aquiles."
     },
     {
-      "title": "4. Cero Huevos Cocidos y Cero Atún (100% Adaptado a tus Gustos)",
-      "detail": "Eliminados por completo del plan. Tus fuentes de proteína principal son: pechuga de pollo/pavo, solomillo/lomo de ternera, jamón ibérico/serrano magro, salmón, lubina, dorada, merluza, bacalao, sepia/calamar, gambas, Skyr/yogur proteico, Whey Isolate y huevos solo en sartén (revueltos, tortilla o plancha)."
+      "title": "4. 100% Adaptado a tus Gustos (0% Huevos Cocidos · 0% Atún · Restaurante Sábado)",
+      "detail": "Proteínas principales: pollo, pavo, solomillo/lomo ternera, jamón ibérico/serrano magro, salmón, lubina, dorada, merluza, bacalao, sepia/calamar, gambas, Skyr 0%, Whey Isolate y huevos solo en sartén (revueltos, tortilla o plancha)."
     },
     {
-      "title": "5. Creatina (5 g/día) + Magnesio Bisglicinato Nocturno (300 mg)",
-      "detail": "5 g de Creatina todos los días para blindar tus 1RM durante la pérdida de 10 kg, y 300 mg de Magnesio Bisglicinato 30 min antes de dormir para subir tu sueño profundo y tu VFC en Garmin."
+      "title": "5. Suelo Inviolable de NEAT: ≥ 10.000 pasos/día (Media ≥ 11.000)",
+      "detail": "En déficit el cerebro recorta movimiento inconsciente. El 46% de tus días bajaste de 10.000 pasos: blinda el suelo de 10.000 pasos diarios y mantén tu gran hábito dominical (~12.700 pasos)."
     }
-  ]
+  ],
+  "modular_menu": {
+    "formula_summary": "1 Desayuno (~490) + 2 Almuerzo/Merienda (~230 × 2) + 1 Comida Base (~720) + 1 Cena Base (~570) = 2.250 kcal · 185 g Proteína · 224 g Carbos · 68 g Grasas",
+    "day_switches": [
+      { "day_type": "Fuerza (Lun · Mar · Jue) / Plan Fijo", "kcal": "2.250 kcal", "rule": "Bloques base tal cual: 1 Desayuno + 2 Tomas (Pre-Gym + Merienda) + 1 Comida + 1 Cena." },
+      { "day_type": "Carrera Entre Semana (Mié · Vie)", "kcal": "2.400 kcal", "rule": "Mismos bloques + 1 Extra Carrera antes de las 19:00 (+1 plátano o 2 tortitas de arroz con 15 g miel ≈ +150 kcal / +37 g CH)." },
+      { "day_type": "Sábado (Tirada 09:00 + Restaurante)", "kcal": "2.450 kcal", "rule": "Pre-tirada ligero (pan + miel + plátano + Whey) + Post-tirada (D2 ligero) + Restaurante mediodía (~980 kcal) + 1 Cena Base (N2 o N3)." },
+      { "day_type": "Domingo (Descanso Activo ≥ 11k pasos)", "kcal": "2.000 kcal", "rule": "1 Desayuno + 1 sola Merienda (sin media mañana) + 1 Comida Base con ½ ración de arroz/patata (+extra verdura) + 1 Cena Base." }
+    ],
+    "categories": [
+      {
+        "id": "breakfasts",
+        "label": "Desayunos (3 opciones)",
+        "short_label": "Desayunos (3)",
+        "slot_target": "~490 kcal · 38 g P · 52 g C · 14 g G",
+        "options": [
+          {
+            "code": "D1",
+            "name": "Tostadas Masa Madre con Jamón Ibérico + Skyr",
+            "kcal": 486,
+            "macros": "38g P · 52g C · 14g G",
+            "prep_min": "4 min",
+            "items": [
+              "75 g de pan 100% integral de masa madre tostado + tomate natural rallado + 5 g AOVE",
+              "75 g de jamón serrano o ibérico magro",
+              "150 g de Skyr natural 0% + 1 kiwi o 100 g frutos rojos + café"
+            ]
+          },
+          {
+            "code": "D2",
+            "name": "Revuelto o Tortilla en Sartén + Tostada + Fruta",
+            "kcal": 487,
+            "macros": "38g P · 50g C · 15g G",
+            "prep_min": "6 min",
+            "items": [
+              "2 huevos camperos + 150 ml claras en sartén (revuelto, tortilla o plancha — nunca cocidos) con 5 g AOVE",
+              "70 g de pan integral de masa madre tostado con tomate natural",
+              "1 pieza de fruta (manzana, pera o kiwi) + café"
+            ]
+          },
+          {
+            "code": "D3",
+            "name": "Bol / Porridge de Avena Proteico con Frutos Rojos",
+            "kcal": 485,
+            "macros": "38g P · 54g C · 13g G",
+            "prep_min": "5 min",
+            "items": [
+              "60 g de copos de avena suaves cocidos en 200 ml leche desnatada o bebida vegetal sin azúcar + canela",
+              "1 cazo (30 g) de Proteína Whey Isolate (mezclar fuera del fuego)",
+              "100 g de frutos rojos + 12 g de nueces o almendras picadas + café"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "snacks",
+        "label": "Almuerzo & Merienda (3 opciones · 2 tomas/día)",
+        "short_label": "Almuerzo / Merienda (3)",
+        "slot_target": "~230 kcal · 23 g P · 28 g C · 3 g G (por toma)",
+        "options": [
+          {
+            "code": "S1",
+            "name": "Pre-Entreno Rápido (Ideal 60 min antes de Gym o Carrera)",
+            "kcal": 230,
+            "macros": "23g P · 30g C · 2g G",
+            "prep_min": "2 min",
+            "items": [
+              "200 g de Skyr natural 0% o Queso Fresco Batido 0% (o 25 g Whey en agua)",
+              "1 plátano mediano (110 g) + 1 tortita de arroz sin sal",
+              "Tip entreno: añade aquí 5 g creatina (y 15 g colágeno + Vit C antes de pierna/carrera)"
+            ]
+          },
+          {
+            "code": "S2",
+            "name": "Bol Saciante de Skyr 0% + Fruta Entera + Almendras",
+            "kcal": 232,
+            "macros": "23g P · 26g C · 4g G",
+            "prep_min": "2 min",
+            "items": [
+              "200 g de Skyr natural 0% o yogur proteico 0% con canela",
+              "1 manzana o pera entera troceada",
+              "8 g de almendras o nueces naturales sin sal (máxima saciedad para la tarde)"
+            ]
+          },
+          {
+            "code": "S3",
+            "name": "Batido Whey + 2 Tortitas de Arroz + Fruta",
+            "kcal": 226,
+            "macros": "24g P · 28g C · 2g G",
+            "prep_min": "1 min",
+            "items": [
+              "1 cazo (30 g) de Proteína Whey Isolate con agua fría",
+              "2 tortitas de arroz integral sin sal",
+              "1 kiwi, 1 manzana pequeña o 2 mandarinas (cero preparación, ideal oficina/tarde)"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lunches",
+        "label": "Comidas Base (4 opciones)",
+        "short_label": "Comidas (4)",
+        "slot_target": "~720 kcal · 58 g P · 82 g C · 18 g G",
+        "options": [
+          {
+            "code": "C1",
+            "name": "Pechuga de Pollo a la Plancha + Arroz Basmati + Verdura",
+            "kcal": 713,
+            "macros": "58g P · 82g C · 17g G",
+            "prep_min": "12 min",
+            "items": [
+              "220 g de pechuga de pollo o pavo a la plancha (peso en crudo) con especias/limón",
+              "90 g de arroz basmati en seco (~230 g cocido o 2 vasitos rápidos)",
+              "250 g de calabacín, pimientos o brócoli salteados/plancha con 12 g de AOVE"
+            ]
+          },
+          {
+            "code": "C2",
+            "name": "Solomillo / Filete de Ternera + Patata Airfryer + Ensalada",
+            "kcal": 723,
+            "macros": "58g P · 80g C · 19g G",
+            "prep_min": "15 min",
+            "items": [
+              "220 g de solomillo, lomo o filetes de ternera magra a la plancha (peso en crudo)",
+              "380–400 g de patata troceada en Airfryer/horno o cocida (top saciedad)",
+              "Ensalada grande de brotes verdes y tomate natural con 10 g de AOVE y vinagre"
+            ]
+          },
+          {
+            "code": "C3",
+            "name": "Pasta con Carne Picada Magra de Pavo y Tomate Natural",
+            "kcal": 721,
+            "macros": "58g P · 84g C · 17g G",
+            "prep_min": "12 min",
+            "items": [
+              "90 g de pasta (macarrones o espaguetis, peso en seco)",
+              "220 g de carne picada magra de pavo (o pollo) salteada con ajo, orégano y 10 g AOVE",
+              "150 g de tomate triturado natural (sin azúcar) + 150 g de champiñones o calabacín (ideal día de carrera)"
+            ]
+          },
+          {
+            "code": "C4",
+            "name": "Salteado de Pavo/Pollo + Boniato Asado + Brócoli/Calabacín",
+            "kcal": 722,
+            "macros": "58g P · 82g C · 18g G",
+            "prep_min": "15 min",
+            "items": [
+              "220 g de tiras de pechuga de pavo o pollo salteadas con curry, pimentón o salsa de soja baja en sal",
+              "350 g de boniato (batata) asado en Airfryer o microondas (8 min)",
+              "250 g de brócoli y calabacín con 12 g de AOVE"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dinners",
+        "label": "Cenas Base (4 opciones · 0% atún · 0% huevo cocido)",
+        "short_label": "Cenas (4)",
+        "slot_target": "~570 kcal · 43 g P · 34 g C · 30 g G",
+        "options": [
+          {
+            "code": "N1",
+            "name": "Salmón al Horno/Airfryer + Patata Cocida + Ensalada",
+            "kcal": 574,
+            "macros": "43g P · 33g C · 30g G",
+            "prep_min": "12 min",
+            "items": [
+              "200 g de lomo de salmón fresco al horno o Airfryer (10 min a 190°C)",
+              "160 g de patata cocida/vapor (o en microondas)",
+              "Ensalada grande de brotes y tomate con 5 g de AOVE (el salmón ya aporta Omega-3 de calidad)"
+            ]
+          },
+          {
+            "code": "N2",
+            "name": "Lubina / Dorada / Merluza + Patata + Aguacate",
+            "kcal": 569,
+            "macros": "43g P · 34g C · 29g G",
+            "prep_min": "12 min",
+            "items": [
+              "220 g de lomos de merluza, lubina, dorada o bacalao a la plancha/horno",
+              "160 g de patata cocida/asada + parrillada de espárragos o calabacín",
+              "½ aguacate (~75 g) + 12 g de AOVE"
+            ]
+          },
+          {
+            "code": "N3",
+            "name": "Sepia / Calamar / Gambas a la Plancha + Boniato + Verduras",
+            "kcal": 568,
+            "macros": "44g P · 35g C · 28g G",
+            "prep_min": "10 min",
+            "items": [
+              "250 g de sepia limpia, calamar o gambas a la plancha con ajo y perejil",
+              "160 g de boniato o patata asada",
+              "250 g de champiñones y espárragos salteados con 15 g AOVE + 50 g aguacate"
+            ]
+          },
+          {
+            "code": "N4",
+            "name": "Tortilla Francesa / Revuelto en Sartén + Ibérico + Pan Masa Madre",
+            "kcal": 574,
+            "macros": "42g P · 34g C · 30g G",
+            "prep_min": "6 min",
+            "items": [
+              "2 huevos + 150 ml claras en tortilla francesa o revuelto en sartén (nunca cocidos) con 10 g AOVE",
+              "60 g de jamón ibérico o serrano magro",
+              "60 g de pan integral de masa madre + ensalada de tomate con 50 g aguacate (cena exprés 6 min)"
+            ]
+          }
+        ]
+      }
+    ],
+    "weekly_schedule": [
+      { "day": "Lunes", "type": "Fuerza · Pierna 4:2", "kcal": "2.250 kcal", "breakfast": "D1 · Ibérico + Skyr", "snack1": "S1 · Pre-Gym (12:45)", "lunch": "C1 · Pollo + Arroz Basmati", "snack2": "S2 · Skyr + Manzana", "dinner": "N1 · Salmón + Patata" },
+      { "day": "Martes", "type": "Fuerza · Upper A", "kcal": "2.250 kcal", "breakfast": "D2 · Revuelto + Tostada", "snack1": "S1 · Pre-Gym (12:45)", "lunch": "C2 · Ternera + Patata Airfryer", "snack2": "S3 · Whey + Tortitas", "dinner": "N2 · Merluza/Lubina + Aguacate" },
+      { "day": "Miércoles", "type": "Carrera Z2 (19:00)", "kcal": "2.400 kcal", "breakfast": "D3 · Porridge Avena Whey", "snack1": "S2 · Media Mañana (11:30)", "lunch": "C3 · Pasta + Pavo Picado", "snack2": "S1 + Extra Carrera (17:45)", "dinner": "N3 · Sepia/Gambas + Boniato" },
+      { "day": "Jueves", "type": "Fuerza · Upper B", "kcal": "2.250 kcal", "breakfast": "D1 · Ibérico + Skyr", "snack1": "S1 · Pre-Gym (12:45)", "lunch": "C4 · Salteado Pavo + Boniato", "snack2": "S2 · Skyr + Pera", "dinner": "N4 · Tortilla + Ibérico + Pan" },
+      { "day": "Viernes", "type": "Carrera Calidad/Z2", "kcal": "2.400 kcal", "breakfast": "D2 · Revuelto + Tostada", "snack1": "S3 · Media Mañana (11:30)", "lunch": "C1 · Pollo + Arroz Basmati", "snack2": "S1 + Extra Carrera (17:45)", "dinner": "N1 · Salmón + Patata" },
+      { "day": "Sábado", "type": "Tirada Larga + Rest.", "kcal": "2.450 kcal", "breakfast": "Pre-Tirada (Pan + Miel + Whey)", "snack1": "Post-Tirada (D2 ligero 10:30)", "lunch": "🍽️ Restaurante Mediodía (~980 kcal)", "snack2": "— (incluido en restaurante)", "dinner": "N2 · Merluza/Lubina + Patata" },
+      { "day": "Domingo", "type": "Descanso Activo (11k)", "kcal": "2.000 kcal", "breakfast": "D2 · Huevos Plancha + Pan", "snack1": "— (sin media mañana)", "lunch": "C2 (½ patata) · Ternera Horno", "snack2": "S2 · Skyr + Nueces + Manzana", "dinner": "N3 · Sepia/Gambas + Boniato" }
+    ],
+    "shopping_list": [
+      {
+        "aisle": "🥩 Carnicería & Embutido",
+        "items": [
+          { "id": "shop_chicken", "name": "Pechuga de pollo o pavo fresca", "qty": "700 g (3 comidas · ~220 g/ración)" },
+          { "id": "shop_turkey_mince", "name": "Carne picada magra de pavo (o pollo)", "qty": "250 g (1 comida pasta)" },
+          { "id": "shop_beef", "name": "Solomillo o filetes de ternera magra", "qty": "450 g (2 comidas · ~220 g/ración)" },
+          { "id": "shop_ham", "name": "Jamón serrano o ibérico magro en lonchas", "qty": "350 – 400 g" }
+        ]
+      },
+      {
+        "aisle": "🐟 Pescadería (0% Atún)",
+        "items": [
+          { "id": "shop_salmon", "name": "Salmón fresco (2 lomos de ~200 g)", "qty": "400 g (2 cenas N1)" },
+          { "id": "shop_whitefish", "name": "Merluza, lubina o dorada en lomos", "qty": "450 g (2 cenas N2)" },
+          { "id": "shop_seafood", "name": "Sepia limpia, calamar o gambas peladas", "qty": "500 g (2 cenas N3)" }
+        ]
+      },
+      {
+        "aisle": "🥛 Lácteos & Huevos",
+        "items": [
+          { "id": "shop_eggs", "name": "Huevos camperos talla L (solo sartén)", "qty": "1 docena (12 uds)" },
+          { "id": "shop_eggwhites", "name": "Claras de huevo líquidas pasteurizadas", "qty": "1 brick (1 L)" },
+          { "id": "shop_skyr", "name": "Skyr natural 0% o Yogur Proteico 0%", "qty": "1,8 – 2,0 kg (~9–10 tomas)" },
+          { "id": "shop_milk", "name": "Leche desnatada o bebida vegetal sin azúcar", "qty": "1 L (café y porridge)" }
+        ]
+      },
+      {
+        "aisle": "🍞 Panadería & Carbohidratos",
+        "items": [
+          { "id": "shop_bread", "name": "Pan 100% integral de masa madre (rebanado)", "qty": "1 hogaza (~600 g)" },
+          { "id": "shop_potato", "name": "Patata para cocer / Airfryer", "qty": "1,5 kg" },
+          { "id": "shop_sweetpotato", "name": "Boniato (batata)", "qty": "800 g" },
+          { "id": "shop_rice", "name": "Arroz basmati (seco o vasitos rápidos)", "qty": "250 g/sem (1 paquete)" },
+          { "id": "shop_pasta", "name": "Pasta (macarrones/espaguetis)", "qty": "100 g/sem (1 paquete)" },
+          { "id": "shop_oats", "name": "Copos de avena suaves + Tortitas de arroz sin sal", "qty": "1 paquete de cada" }
+        ]
+      },
+      {
+        "aisle": "🥦 Fruta & Verdura",
+        "items": [
+          { "id": "shop_bananas", "name": "Plátanos medianos", "qty": "7 – 8 unidades" },
+          { "id": "shop_fruit", "name": "Manzanas, peras o kiwis", "qty": "7 – 8 unidades" },
+          { "id": "shop_berries", "name": "Frutos rojos (frescos o congelados)", "qty": "1 bandeja (250 g)" },
+          { "id": "shop_tomato", "name": "Tomate natural (tostadas y ensaladas)", "qty": "1 kg" },
+          { "id": "shop_avocado", "name": "Aguacates", "qty": "3 unidades" },
+          { "id": "shop_greens", "name": "Bolsas de brotes verdes / ensalada lavada", "qty": "2 – 3 bolsas" },
+          { "id": "shop_veggies", "name": "Verdura variada (calabacín, brócoli, champiñón, espárragos, pimiento)", "qty": "2 kg (fresca o congelada)" }
+        ]
+      },
+      {
+        "aisle": "🫙 Despensa & Suplementos",
+        "items": [
+          { "id": "shop_aove", "name": "Aceite de Oliva Virgen Extra (AOVE)", "qty": "En casa (~200 ml/sem)" },
+          { "id": "shop_tomatocrushed", "name": "Tomate triturado natural sin azúcar", "qty": "1 bote (400 g)" },
+          { "id": "shop_nuts", "name": "Almendras o nueces naturales sin sal + Miel natural", "qty": "1 bolsa (150 g) + 1 tarro" },
+          { "id": "shop_whey", "name": "Proteína Whey Isolate", "qty": "~250 g/sem (~8 cazos)" },
+          { "id": "shop_supps", "name": "Creatina (5g/d) · Colágeno + Vit C · Magnesio Bisglicinato (300mg)", "qty": "Stock mensual" }
+        ]
+      }
+    ]
+  }
 };
+
+

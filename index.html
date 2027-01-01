@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Garmin Hybrid Coach — Semana Actual &amp; Nutrición</title>
-  <meta name="description" content="Entrenamientos de la semana actual adaptados automáticamente según tus sesiones reales en Garmin Connect y plan nutricional de pérdida de grasa (100.4 → 90 kg)." />
+  <title>Garmin Hybrid Coach — Semana Actual &amp; Pérdida de Grasa</title>
+  <meta name="description" content="Entrenamientos de la semana actual adaptados automáticamente según tus sesiones reales en Garmin Connect y plan científico personalizado de pérdida de grasa." />
   <meta name="theme-color" content="#0b0e11" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312171d'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%2310b981'%3EGH%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./index.css" />
 </head>
 <body>
@@ -34,7 +35,7 @@
             📅 Semana Actual
           </button>
           <button type="button" class="nav-tab-btn" data-view-target="view-nutrition" id="nav-btn-nutrition">
-            🥗 Nutrición (100→90kg)
+            🔥 Pérdida de Grasa
           </button>
         </nav>
 
@@ -88,53 +89,129 @@
         <div class="week-cards-stack" id="current-week-cards"></div>
       </section>
 
-      <!-- VISTA 2: NUTRICIÓN PARA PÉRDIDA DE GRASA (100.4 KG -> 90.0 KG) -->
-      <section class="tab-panel" id="view-nutrition" aria-label="Plan Nutricional Híbrido 100 a 90 kg">
-        <div class="section-header">
-          <div>
-            <h2 class="section-title">🥗 Plan Nutricional de Pérdida de Grasa: 100.4 kg → 90.0 kg (-10.4 kg)</h2>
-            <p class="section-subtitle">
-              Calibrado con el gasto energético real de tu <strong>Garmin Fenix 8</strong> (Metabolismo Basal: <strong>2,361 kcal</strong> · Gasto Total: <strong>2,520–3,150 kcal/día</strong>) para perder ~0.65–0.75 kg de grasa/semana sin perder fuerza ni energía corriendo.
-            </p>
+      <!-- VISTA 2: PLAN PERSONALIZADO DE PÉRDIDA DE GRASA & NUTRICIÓN (GARMIN) -->
+      <section class="tab-panel" id="view-nutrition" aria-label="Plan Personalizado de Pérdida de Grasa y Nutrición">
+        <!-- Hero Dinámico de Estado Metabólico & Recuperación -->
+        <div class="coach-briefing" aria-label="Estado de Pérdida de Grasa en Garmin">
+          <div class="briefing-top">
+            <div style="max-width: 720px;">
+              <span class="briefing-badge amber" id="fl-status-badge">● Evaluando biomarcadores de Garmin...</span>
+              <h2 class="briefing-headline" id="fl-status-headline">Plan Personalizado de Pérdida de Grasa (100.4 → 86.5 kg)</h2>
+              <p class="briefing-copy" id="fl-status-detail" style="margin-top: 6px;"></p>
+            </div>
+            <div class="readiness-score-box">
+              <div class="readiness-score-label" id="fl-weight-box-label">Peso Garmin</div>
+              <div class="readiness-score-num" id="fl-weight-box-num">100.4 kg</div>
+              <div class="metric-sub pos" id="fl-weight-box-sub" style="margin-top:2px;">Meta: 86.5 kg (~15.5% BF)</div>
+            </div>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <span class="modality-tag mod-running" style="font-size:0.78rem; padding:6px 10px;">Proteína: 200–205 g/día (2.2 g/kg obj.)</span>
-            <span class="modality-tag mod-strength" style="font-size:0.78rem; padding:6px 10px;">Ciclado de Carbohidratos</span>
+
+          <div class="telemetry-grid" id="nutrition-kpis-grid"></div>
+        </div>
+
+        <!-- 1. Tracker de Peso Móvil / Cintura + Checklist Fase 0 & Impacto del Sueño -->
+        <div class="panel-grid-2">
+          <div class="surface-card">
+            <div class="section-header">
+              <div>
+                <h3 style="font-size:0.98rem; font-weight:700;">1. Seguimiento de Peso (Media Móvil 7d) &amp; Cintura</h3>
+                <p class="section-subtitle">
+                  Registra en ayunas (mín. 4 días/sem). Se combina con tu historial de Garmin Connect para ignorar fluctuaciones de agua (±1.5 kg).
+                </p>
+              </div>
+            </div>
+            <div id="fl-weight-tracker-box"></div>
+          </div>
+
+          <div class="surface-card">
+            <div class="section-header">
+              <div>
+                <h3 style="font-size:0.98rem; font-weight:700;">2. Alerta Sueño (Tus 181 Noches) &amp; Checklist Fase 0</h3>
+                <p class="section-subtitle">
+                  Tus propios datos de Garmin demuestran cómo el sueño controla tu VFC, Body Battery y partición grasa/músculo:
+                </p>
+              </div>
+            </div>
+            <div id="fl-sleep-impact-box"></div>
+            <div id="fl-phase0-checklist" style="display:flex; flex-direction:column; gap:8px;"></div>
           </div>
         </div>
 
-        <div class="telemetry-grid" id="nutrition-kpis-grid"></div>
-
+        <!-- 3. Ciclado Diario de Calorías y Macros según tu Entrenamiento -->
         <div class="surface-card">
           <div class="section-header">
             <div>
-              <h3 style="font-size:1.0rem; font-weight:700;">1. Ciclado Diario de Calorías y Macros según tu Entrenamiento</h3>
+              <h3 style="font-size:1.0rem; font-weight:700;">3. Ciclado Diario de Calorías y Macros según tu Entrenamiento</h3>
               <p class="section-subtitle">
-                Selecciona el tipo de día para ver tus calorías, macros exactos y el menú completo de 4 comidas:
+                Proteína fija en <strong>185 g/día</strong> (2.5 g/kg FFM) · Media semanal <strong>2.286 kcal</strong> (déficit ~550–600 kcal/día) · 0% huevos cocidos · 0% atún.
               </p>
             </div>
+            <div id="fl-flat-option-pill"></div>
           </div>
 
           <div class="nutri-day-pills" id="nutrition-day-type-selector"></div>
           <div id="nutrition-active-day-detail" style="display:flex; flex-direction:column; gap:14px; margin-top:4px;"></div>
         </div>
 
+        <!-- 4. Menú Sin Fricción: Bloques Intercambiables, Menú Semanal & Lista de la Compra -->
+        <div class="surface-card" id="fl-modular-menu-section">
+          <div class="section-header">
+            <div>
+              <h3 style="font-size:1.0rem; font-weight:700;">4. Menú Sin Fricción: Bloques Intercambiables &amp; Lista de la Compra</h3>
+              <p class="section-subtitle">
+                <strong>3 desayunos · 3 almuerzos/meriendas · 4 comidas · 4 cenas</strong> 100% intercambiables para no pensar cada día + lista de la compra interactiva.
+              </p>
+            </div>
+            <div class="week-filter-bar" role="group" aria-label="Vista del menú modular" id="fl-modular-subtabs"></div>
+          </div>
+          <div id="fl-modular-menu-content" style="display:flex; flex-direction:column; gap:14px;"></div>
+        </div>
+
+        <!-- 5. Cómo Funciona la Pérdida de Grasa (Explicado con tu Caso Garmin) -->
+        <div class="surface-card">
+          <div class="section-header">
+            <div>
+              <h3 style="font-size:1.0rem; font-weight:700;">5. Cómo Funciona la Pérdida de Grasa (Tu Caso Práctico Garmin)</h3>
+              <p class="section-subtitle">
+                Los 4 mecanismos fisiológicos clave aterrizados en tus cifras reales (TMB vs. Garmin Resting, sesgos del reloj, sueño y adaptación metabólica):
+              </p>
+            </div>
+          </div>
+          <div id="fl-tdee-decoder-strip"></div>
+          <div class="fl-science-grid" id="fl-science-cards"></div>
+        </div>
+
+        <!-- 6. Hoja de Ruta Periodizada (28 Semanas con Diet Breaks) + Proyección 10K & Reglas -->
         <div class="panel-grid-2">
           <div class="surface-card">
-            <h3 style="font-size:0.98rem; font-weight:700;">2. Hoja de Ruta de Pérdida de Grasa (100.4 kg → 90.0 kg)</h3>
+            <h3 style="font-size:0.98rem; font-weight:700;">6. Hoja de Ruta Periodizada (28 Semanas con Diet Breaks)</h3>
             <p style="font-size:0.82rem; color:var(--text-secondary);">
-              Cada kilo de grasa menos ahorra <strong>~2.2 segundos/km</strong> en carrera y reduce en ~4 kg el impacto sobre rodillas y tendón de Aquiles en cada zancada:
+              3 bloques de 8 semanas en déficit moderado separados por 2 semanas a mantenimiento para frenar la adaptación metabólica y recuperar VFC/leptina:
             </p>
             <div style="display:flex; flex-direction:column; gap:10px;" id="nutrition-phases-list"></div>
           </div>
 
           <div class="surface-card">
-            <h3 style="font-size:0.98rem; font-weight:700;">3. Suplementación Científica &amp; Reglas de Oro para VFC y Sueño</h3>
+            <h3 style="font-size:0.98rem; font-weight:700;">7. Proyección VO2máx, 10K Sub-50' &amp; Reglas de Oro</h3>
             <p style="font-size:0.82rem; color:var(--text-secondary);">
-              Ajustado a tus métricas de Garmin (sueño, VFC base 52 ms y protección articular):
+              Manteniendo tu motor aeróbico actual (~4.34 L/min O₂), cada kilo de grasa menos acelera ~2.2 s/km tu 10K y quita carga a tu rodilla derecha:
             </p>
-            <div style="display:flex; flex-direction:column; gap:10px;" id="nutrition-rules-list"></div>
+            <div id="fl-vo2-projection-table"></div>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:6px;" id="nutrition-rules-list"></div>
           </div>
+        </div>
+
+        <!-- 8. Algoritmo de Decisión cada 14 Días -->
+        <div class="surface-card">
+          <div class="section-header">
+            <div>
+              <h3 style="font-size:0.98rem; font-weight:700;">8. Algoritmo de Ajuste Quincenal (Qué Hacer cada 14 Días)</h3>
+              <p class="section-subtitle">
+                Compara la media móvil de peso de la Semana N vs. Semana N-2, tu perímetro abdominal y tus biomarcadores de Garmin antes de mover calorías:
+              </p>
+            </div>
+          </div>
+          <div id="fl-decision-algorithm"></div>
         </div>
       </section>
 
