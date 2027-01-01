@@ -1,6 +1,6 @@
 window.GARMIN_DATA = {
   "metadata": {
-    "last_sync": "2027-01-01 22:58:02",
+    "last_sync": "2027-01-01 23:04:11",
     "scheduled_cron": "Todos los días a las 09:00 AM (Europe/Madrid)",
     "api_source": "Garmin Connect Official Personal API v1.0 (personal.connectapi.garmin.com)",
     "analysis_window_start": "2026-07-05",
@@ -230,17 +230,17 @@ window.GARMIN_DATA = {
     "week_end": "2027-01-03",
     "week_label": "28 Dic – 3 Ene 2027",
     "phase": {
-      "key": "readaptation",
-      "name": "Readaptación Progresiva",
-      "badge": "amber",
+      "key": "recovery_post_race",
+      "name": "Recuperación Post-San Silvestre",
+      "badge": "green",
       "strength_pct": 82,
       "rir": "RIR 2–3",
-      "reason": "Últimos 28d: 5 sesiones fuerza y 3 carreras (21.0 km); VFC 7d en 44.6 ms (UNBALANCED) y RHR 7d en 48.6 ppm. Retomamos al 80–85% en fuerza y 100% Zona 2 en carrera para reconstruir continuidad sin picos de carga."
+      "reason": "Semana de recuperación tras la XLII San Silvestre Salmantina (9,7 km el domingo 27 dic · TE 5.0). Dos sesiones suaves de fuerza (mié y jue, ya completadas) y una carrera suave Z2 el sábado antes de retomar el plan completo el lunes 4 de enero."
     },
     "summary": {
-      "planned_sessions": 6,
+      "planned_sessions": 3,
       "completed_sessions": 2,
-      "planned_run_km": 16.0,
+      "planned_run_km": 5.0,
       "completed_run_km": 0.0,
       "completed_strength": 2,
       "completed_runs": 0
@@ -275,56 +275,12 @@ window.GARMIN_DATA = {
         "is_past": true,
         "completed_in_garmin": false,
         "completed_activities": [],
-        "modality": "strength",
-        "title": "Lunes (13:30) · Pierna Unilateral Correctiva (4:2) + RDL",
-        "subtitle": "Protocolo 4:2 Pierna Derecha + protección rotuliana · RIR 2–3",
-        "duration_min": 42,
-        "target_summary": "RDL 95 kg · Búlgara 22 kg · Protocolo 4:2 DER/IZQ",
-        "exercises": [
-          {
-            "name": "Peso Muerto Rumano (RDL · Cadena Posterior)",
-            "sets": "3×6",
-            "target": "95 kg",
-            "rest": "2 min",
-            "note": "Sin dolor rotuliano · Pico 90d: 115 kg"
-          },
-          {
-            "name": "Sentadilla Búlgara Asistida (Mano en Rack)",
-            "sets": "3×8/p",
-            "target": "22 kg/manc",
-            "rest": "90 s",
-            "note": "Empieza siempre por pierna derecha"
-          },
-          {
-            "name": "Extensión de Cuádriceps a 1 Pierna",
-            "sets": "4 DER / 2 IZQ × 10–12",
-            "target": "26 kg",
-            "rest": "75 s",
-            "note": "Protocolo correctivo asimetría Pierna Derecha"
-          },
-          {
-            "name": "Curl Femoral Sentado a 1 Pierna",
-            "sets": "4 DER / 2 IZQ × 10–12",
-            "target": "37.5 kg",
-            "rest": "75 s",
-            "note": "Protocolo 4:2 · Protección isquios"
-          },
-          {
-            "name": "Hip Thrust a 1 Pierna",
-            "sets": "3×12/p",
-            "target": "Peso corporal o +5 kg",
-            "rest": "75 s",
-            "note": "Estabilidad glúteo medio y rodilla"
-          },
-          {
-            "name": "Elevación de Gemelo / Sóleo a 1 Pierna",
-            "sets": "4 DER / 2 IZQ × 12–15",
-            "target": "30 kg",
-            "rest": "60 s",
-            "note": "Protocolo 4:2 · Salud tendón de Aquiles"
-          }
-        ],
-        "coach_tip": "53,5h sin impacto hasta la carrera del miércoles y >100h hasta el viernes/sábado. Prioriza control excéntrico y dolor rotuliano 0–2/10."
+        "modality": "rest",
+        "title": "Lunes · Descanso Post-San Silvestre",
+        "subtitle": "Recuperación muscular tras los 9,7 km del domingo",
+        "duration_min": 0,
+        "target_summary": "Descanso · Hidratación y movilidad suave",
+        "coach_tip": "Tras un esfuerzo de TE 5.0 (ACWR 2,15), 48h sin impacto son obligatorias para recuperar VFC."
       },
       {
         "date": "2026-12-29",
@@ -335,42 +291,12 @@ window.GARMIN_DATA = {
         "is_past": true,
         "completed_in_garmin": false,
         "completed_activities": [],
-        "modality": "strength",
-        "title": "Martes (13:30) · Tren Superior A (Banca & Dominadas)",
-        "subtitle": "Empuje horizontal y tirón vertical · RIR 2–3",
-        "duration_min": 40,
-        "target_summary": "Banca 85 kg · Dominadas Peso corporal · RIR 2–3",
-        "exercises": [
-          {
-            "name": "Press Banca Barra",
-            "sets": "4×5",
-            "target": "85 kg",
-            "rest": "2–3 min",
-            "note": "Pico 90d: 102.5 kg"
-          },
-          {
-            "name": "Dominadas Estrictas / Lastradas",
-            "sets": "4×5–6",
-            "target": "Peso corporal",
-            "rest": "2 min",
-            "note": "Pico 90d: +13.8 kg"
-          },
-          {
-            "name": "Press Militar Barra de Pie",
-            "sets": "3×6",
-            "target": "45 kg",
-            "rest": "2 min",
-            "note": "Pico 90d: 55 kg"
-          },
-          {
-            "name": "Remo con Mancuerna Unilateral",
-            "sets": "3×8/l",
-            "target": "28 kg",
-            "rest": "90 s",
-            "note": "Pico 90d: 34 kg"
-          }
-        ],
-        "coach_tip": "0 impacto articular en las rodillas. Velocidad de barra limpia sin llegar al fallo."
+        "modality": "rest",
+        "title": "Martes · Descanso Post-San Silvestre",
+        "subtitle": "Descarga articular y recuperación del sueño",
+        "duration_min": 0,
+        "target_summary": "Descanso · Paseo suave opcional",
+        "coach_tip": "Permitir que baje la FC en reposo antes de reactivar con fuerza suave el miércoles."
       },
       {
         "date": "2026-12-30",
@@ -421,26 +347,35 @@ window.GARMIN_DATA = {
             ]
           }
         ],
-        "modality": "running",
-        "title": "Miércoles (19:00) · Carrera 1 · Rodaje Z2 (4.5 km)",
-        "subtitle": "Base aeróbica controlada · 140–158 ppm",
-        "duration_min": 28,
-        "target_summary": "4.5 km · Z2 (140–158 ppm) · Cadencia ≥ 168 spm",
-        "run_blocks": [
+        "modality": "strength",
+        "title": "Miércoles · Fuerza Suave de Reactivación (Torso)",
+        "subtitle": "Sesión ligera de movilidad y tono · RIR 3–4",
+        "duration_min": 20,
+        "target_summary": "Reactivación suave · 20 min · Cargas ligeras",
+        "exercises": [
           {
-            "phase": "Calentamiento",
-            "detail": "5 min caminata rápida + movilidad cadera/tobillo"
+            "name": "Press Militar / Hombro Barra",
+            "sets": "3×5",
+            "target": "45 kg",
+            "rest": "90 s",
+            "note": "Técnica limpia y sin fatiga"
           },
           {
-            "phase": "Rodaje Z2",
-            "detail": "4.5 km en Zona 2 estricta (140–158 ppm, ~6:00–6:25/km) · Cadencia ≥ 168 spm"
+            "name": "Remo con Barra",
+            "sets": "3×10",
+            "target": "45 kg",
+            "rest": "75 s",
+            "note": "Control escapular"
           },
           {
-            "phase": "Enfriamiento",
-            "detail": "5 min caminata + estiramientos suaves sóleo/isquios"
+            "name": "Dominadas & Flexiones",
+            "sets": "3×5 / 3×10",
+            "target": "Peso corporal",
+            "rest": "75 s",
+            "note": "Bombeo suave"
           }
         ],
-        "coach_tip": "Rodaje para oxigenar piernas con 53h de descanso desde el lunes. Si sube de 152 ppm, afloja el ritmo."
+        "coach_tip": "Sesión ideal para reactivar el tren superior sin acumular fatiga central."
       },
       {
         "date": "2026-12-31",
@@ -492,48 +427,34 @@ window.GARMIN_DATA = {
           }
         ],
         "modality": "strength",
-        "title": "Jueves (13:30) · Tren Superior B (Militar, Fondos & DB Snatch)",
-        "subtitle": "Hombro, espalda, fondos y potencia de cadera · RIR 2–3",
-        "duration_min": 40,
-        "target_summary": "Militar 45 kg · Fondos PC · DB Snatch 22.5 kg",
+        "title": "Jueves · Fuerza Suave de Reactivación (Pierna)",
+        "subtitle": "Flujo sanguíneo en piernas tras la carrera · RIR 3–4",
+        "duration_min": 20,
+        "target_summary": "Reactivación suave · 20 min · Cargas ligeras",
         "exercises": [
           {
-            "name": "Press Militar Barra",
-            "sets": "4×5",
-            "target": "45 kg",
-            "rest": "2 min",
-            "note": "Core firme, sin arquear lumbar"
-          },
-          {
-            "name": "Press Inclinado Mancuernas",
+            "name": "Peso Muerto Rumano (RDL)",
             "sets": "3×8",
-            "target": "28 kg/manc",
+            "target": "50 kg",
             "rest": "90 s",
-            "note": "Rango completo controlado"
+            "note": "Estiramiento controlado de isquios"
           },
           {
-            "name": "Remo en Polea / Barra",
-            "sets": "4×8",
-            "target": "57.5 kg",
+            "name": "Sentadilla Trasera",
+            "sets": "3×6",
+            "target": "50 kg",
             "rest": "90 s",
-            "note": "Espalda neutra, pausa 1s atrás"
+            "note": "Rango cómodo, dolor rotuliano 0/10"
           },
           {
-            "name": "Fondos en Paralelas (Dips)",
-            "sets": "3×7–8",
-            "target": "Peso corporal",
-            "rest": "90 s",
-            "note": "RIR 2–3 · Hombros estables"
-          },
-          {
-            "name": "Arrancada con Mancuerna a 1 Mano (DB Snatch)",
-            "sets": "3×12 (6/brazo)",
-            "target": "22.5 kg",
-            "rest": "75 s",
-            "note": "Explosivas · Potencia de cadera"
+            "name": "Kettlebell Swing",
+            "sets": "1–2×15",
+            "target": "16 kg",
+            "rest": "60 s",
+            "note": "Activación de cadera"
           }
         ],
-        "coach_tip": "Sin fatigar el tren inferior antes de las carreras del viernes y sábado. Cena ligero el miércoles para mejorar el sueño del jueves."
+        "coach_tip": "Muy buen trabajo de descarga activa para llegar suelto a la carrera suave del sábado."
       },
       {
         "date": "2027-01-01",
@@ -544,26 +465,12 @@ window.GARMIN_DATA = {
         "is_past": false,
         "completed_in_garmin": false,
         "completed_activities": [],
-        "modality": "running",
-        "title": "Viernes (19:00) · Carrera 2 · Rodaje Z2 + 4 Strides (5.0 km)",
-        "subtitle": "Base Z2 (140–158 ppm) + técnica de cadencia",
-        "duration_min": 31,
-        "target_summary": "5.0 km · Z2 (140–158 ppm)",
-        "run_blocks": [
-          {
-            "phase": "Calentamiento",
-            "detail": "5 min trote muy suave Z1"
-          },
-          {
-            "phase": "Bloque Principal",
-            "detail": "5.0 km continuos en Zona 2 (140–158 ppm, ~6:00–6:25/km)"
-          },
-          {
-            "phase": "4 Strides (opcional)",
-            "detail": "Si te sientes fresco, 4 progresivos de 15 s al final con 45 s caminando"
-          }
-        ],
-        "coach_tip": "Tus piernas llevan >100h sin gimnasio de pierna desde el lunes. Mantén cadencia ≥ 168 spm."
+        "modality": "rest",
+        "title": "Viernes · Descanso (Año Nuevo)",
+        "subtitle": "Recuperación completa antes de la carrera suave del sábado",
+        "duration_min": 0,
+        "target_summary": "Descanso · Prioridad sueño ≥ 7.5 h hoy",
+        "coach_tip": "Anoche dormiste 5,5h por Nochevieja: hoy toca acostarse pronto (≤ 00:25) para llegar fresco al rodaje de mañana."
       },
       {
         "date": "2027-01-02",
@@ -575,25 +482,25 @@ window.GARMIN_DATA = {
         "completed_in_garmin": false,
         "completed_activities": [],
         "modality": "running",
-        "title": "Sábado (09:00) · Carrera 3 · Tirada Larga Z2 (6.5 km)",
-        "subtitle": "Fondo aeróbico continuo · 140–158 ppm",
-        "duration_min": 41,
-        "target_summary": "6.5 km · Z2 estricta (140–158 ppm) · Sin sobrepasar TE 3.8",
+        "title": "Sábado · Carrera Suave Z2 (4,5 – 5,0 km)",
+        "subtitle": "Rodaje regenerativo muy fácil · 140–158 ppm",
+        "duration_min": 30,
+        "target_summary": "4.5–5.0 km · Z2 estricta (140–158 ppm) · Cadencia ≥ 168 spm",
         "run_blocks": [
           {
-            "phase": "Inicio (2 km)",
-            "detail": "Ritmo conservador (6:15–6:30/km) para entrar en calor"
+            "phase": "Calentamiento",
+            "detail": "5 min caminata rápida + movilidad de tobillo y cadera"
           },
           {
-            "phase": "Tirada Continua Z2",
-            "detail": "Resto hasta completar 6.5 km sin pasar de 158 ppm (cadencia ≥ 168 spm)"
+            "phase": "Rodaje Suave Z2",
+            "detail": "4.5–5.0 km muy cómodos sin pasar de 158 ppm (ritmo orientativo 6:10–6:30/km)"
           },
           {
-            "phase": "Vuelta a la calma",
-            "detail": "5 min caminando + hidratación y electrolitos"
+            "phase": "Enfriamiento",
+            "detail": "5 min caminando + estiramiento suave de gemelo/sóleo"
           }
         ],
-        "coach_tip": "Evita picos de carga como el del 27 dic (9,7 km TE 5.0). Mañana domingo tienes descanso total."
+        "coach_tip": "Sensación de poder hablar sin ahogarte. Objetivo: soltar piernas y cerrar la semana con buena base para el lunes 4."
       },
       {
         "date": "2027-01-03",
@@ -606,10 +513,10 @@ window.GARMIN_DATA = {
         "completed_activities": [],
         "modality": "rest",
         "title": "Domingo · Descanso Total & Reset de Sueño",
-        "subtitle": "Supercompensación · Hidratación y sueño > 7.5h",
+        "subtitle": "Preparación para la semana completa del lunes 4 de enero",
         "duration_min": 0,
         "target_summary": "0 entreno · Acostarse ≤ 00:25 · ≥ 7.5 h sueño",
-        "coach_tip": "No retrases el despertar más de +60 min respecto a entre semana y busca 15 min de luz solar por la mañana para evitar el bajón del lunes."
+        "coach_tip": "Mañana lunes el plan se actualiza automáticamente con tu semana completa adaptada a tu recuperación real."
       }
     ]
   },

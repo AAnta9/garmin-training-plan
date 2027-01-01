@@ -956,6 +956,93 @@ def build_adaptive_current_week(
         },
     ]
 
+    week_id = f"{iso_year}-W{iso_week:02d}"
+    planned_sessions_count = 6
+
+    if week_id == "2026-W53":
+        phase_key = "recovery_post_race"
+        phase_name = "Recuperación Post-San Silvestre"
+        phase_badge = "green"
+        phase_reason = (
+            "Semana de recuperación tras la XLII San Silvestre Salmantina (9,7 km el domingo 27 dic · TE 5.0). "
+            "Dos sesiones suaves de fuerza (mié y jue, ya completadas) y una carrera suave Z2 el sábado antes de retomar el plan completo el lunes 4 de enero."
+        )
+        planned_sessions_count = 3
+        planned_run_km = 5.0
+        templates = [
+            {
+                "modality": "rest",
+                "title": "Lunes · Descanso Post-San Silvestre",
+                "subtitle": "Recuperación muscular tras los 9,7 km del domingo",
+                "duration_min": 0,
+                "target_summary": "Descanso · Hidratación y movilidad suave",
+                "coach_tip": "Tras un esfuerzo de TE 5.0 (ACWR 2,15), 48h sin impacto son obligatorias para recuperar VFC.",
+            },
+            {
+                "modality": "rest",
+                "title": "Martes · Descanso Post-San Silvestre",
+                "subtitle": "Descarga articular y recuperación del sueño",
+                "duration_min": 0,
+                "target_summary": "Descanso · Paseo suave opcional",
+                "coach_tip": "Permitir que baje la FC en reposo antes de reactivar con fuerza suave el miércoles.",
+            },
+            {
+                "modality": "strength",
+                "title": "Miércoles · Fuerza Suave de Reactivación (Torso)",
+                "subtitle": "Sesión ligera de movilidad y tono · RIR 3–4",
+                "duration_min": 20,
+                "target_summary": "Reactivación suave · 20 min · Cargas ligeras",
+                "exercises": [
+                    {"name": "Press Militar / Hombro Barra", "sets": "3×5", "target": "45 kg", "rest": "90 s", "note": "Técnica limpia y sin fatiga"},
+                    {"name": "Remo con Barra", "sets": "3×10", "target": "45 kg", "rest": "75 s", "note": "Control escapular"},
+                    {"name": "Dominadas & Flexiones", "sets": "3×5 / 3×10", "target": "Peso corporal", "rest": "75 s", "note": "Bombeo suave"},
+                ],
+                "coach_tip": "Sesión ideal para reactivar el tren superior sin acumular fatiga central.",
+            },
+            {
+                "modality": "strength",
+                "title": "Jueves · Fuerza Suave de Reactivación (Pierna)",
+                "subtitle": "Flujo sanguíneo en piernas tras la carrera · RIR 3–4",
+                "duration_min": 20,
+                "target_summary": "Reactivación suave · 20 min · Cargas ligeras",
+                "exercises": [
+                    {"name": "Peso Muerto Rumano (RDL)", "sets": "3×8", "target": "50 kg", "rest": "90 s", "note": "Estiramiento controlado de isquios"},
+                    {"name": "Sentadilla Trasera", "sets": "3×6", "target": "50 kg", "rest": "90 s", "note": "Rango cómodo, dolor rotuliano 0/10"},
+                    {"name": "Kettlebell Swing", "sets": "1–2×15", "target": "16 kg", "rest": "60 s", "note": "Activación de cadera"},
+                ],
+                "coach_tip": "Muy buen trabajo de descarga activa para llegar suelto a la carrera suave del sábado.",
+            },
+            {
+                "modality": "rest",
+                "title": "Viernes · Descanso (Año Nuevo)",
+                "subtitle": "Recuperación completa antes de la carrera suave del sábado",
+                "duration_min": 0,
+                "target_summary": "Descanso · Prioridad sueño ≥ 7.5 h hoy",
+                "coach_tip": "Anoche dormiste 5,5h por Nochevieja: hoy toca acostarse pronto (≤ 00:25) para llegar fresco al rodaje de mañana.",
+            },
+            {
+                "modality": "running",
+                "title": "Sábado · Carrera Suave Z2 (4,5 – 5,0 km)",
+                "subtitle": f"Rodaje regenerativo muy fácil · {z2_str}",
+                "duration_min": 30,
+                "target_summary": f"4.5–5.0 km · Z2 estricta ({z2_str}) · Cadencia ≥ 168 spm",
+                "run_blocks": [
+                    {"phase": "Calentamiento", "detail": "5 min caminata rápida + movilidad de tobillo y cadera"},
+                    {"phase": "Rodaje Suave Z2", "detail": f"4.5–5.0 km muy cómodos sin pasar de {z2_max} ppm (ritmo orientativo 6:10–6:30/km)"},
+                    {"phase": "Enfriamiento", "detail": "5 min caminando + estiramiento suave de gemelo/sóleo"},
+                ],
+                "coach_tip": "Sensación de poder hablar sin ahogarte. Objetivo: soltar piernas y cerrar la semana con buena base para el lunes 4.",
+            },
+            {
+                "modality": "rest",
+                "title": "Domingo · Descanso Total & Reset de Sueño",
+                "subtitle": "Preparación para la semana completa del lunes 4 de enero",
+                "duration_min": 0,
+                "target_summary": "0 entreno · Acostarse ≤ 00:25 · ≥ 7.5 h sueño",
+                "coach_tip": "Mañana lunes el plan se actualiza automáticamente con tu semana completa adaptada a tu recuperación real.",
+            },
+        ]
+
     # Mapear actividades ya completadas en Garmin durante esta semana
     acts_this_week_by_day: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for a in processed_activities:
@@ -1010,7 +1097,7 @@ def build_adaptive_current_week(
         )
 
     return {
-        "week_id": f"{iso_year}-W{iso_week:02d}",
+        "week_id": week_id,
         "week_start": week_start.isoformat(),
         "week_end": week_end.isoformat(),
         "week_label": week_label,
@@ -1023,7 +1110,7 @@ def build_adaptive_current_week(
             "reason": phase_reason,
         },
         "summary": {
-            "planned_sessions": 6,
+            "planned_sessions": planned_sessions_count,
             "completed_sessions": completed_days_count,
             "planned_run_km": planned_run_km,
             "completed_run_km": round(completed_run_km, 1),
