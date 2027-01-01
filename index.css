@@ -1034,3 +1034,277 @@ html, body {
 }
 
 
+
+
+/* ==========================================================================
+   WEEKLY-ONLY ADAPTIVE VIEW STYLES
+   ========================================================================== */
+.weekly-only-container {
+  max-width: 960px;
+  padding-bottom: 48px;
+}
+
+.week-filter-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.week-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.weekly-day-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--border-strong);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.weekly-day-card.mod-strength {
+  border-left-color: var(--accent-strength);
+}
+
+.weekly-day-card.mod-running {
+  border-left-color: var(--accent-run);
+}
+
+.weekly-day-card.mod-rest {
+  border-left-color: var(--text-muted);
+}
+
+.weekly-day-card.is-today {
+  border-color: var(--accent-garmin);
+  border-left-width: 5px;
+  box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.25), 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.weekly-day-card.is-done {
+  opacity: 0.9;
+}
+
+.weekly-day-summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.weekly-day-summary::-webkit-details-marker {
+  display: none;
+}
+
+.weekly-day-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.weekly-day-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.weekly-day-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.modality-tag.mod-strength {
+  background: rgba(139, 92, 246, 0.16);
+  color: var(--accent-strength);
+}
+
+.modality-tag.mod-running {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--accent-run);
+}
+
+.modality-tag.mod-rest {
+  background: rgba(148, 163, 184, 0.15);
+  color: var(--text-secondary);
+}
+
+.today-pill {
+  background: var(--accent-garmin);
+  color: #082f49;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+}
+
+.done-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.done-pill.garmin {
+  background: rgba(16, 185, 129, 0.18);
+  color: var(--accent-run);
+}
+
+.done-pill.manual {
+  background: rgba(14, 165, 233, 0.18);
+  color: var(--accent-garmin);
+}
+
+.weekly-day-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.weekly-day-target {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.weekly-day-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.done-toggle-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
+  color: var(--accent-run);
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.done-toggle-btn.checked {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: var(--accent-run);
+}
+
+.weekly-chevron {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  transition: transform 0.2s ease;
+}
+
+.weekly-day-card[open] .weekly-chevron {
+  transform: rotate(180deg);
+}
+
+.weekly-day-body {
+  padding: 0 18px 16px 18px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.garmin-done-box {
+  background: rgba(16, 185, 129, 0.09);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.garmin-done-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--accent-run);
+}
+
+.garmin-done-exercises {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.run-blocks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.run-block-row {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 8px 12px;
+  background: var(--bg-elevated);
+  border-radius: 8px;
+  font-size: 0.84rem;
+}
+
+.run-block-phase {
+  font-weight: 700;
+  color: var(--accent-run);
+  min-width: 125px;
+  flex-shrink: 0;
+}
+
+.run-block-detail {
+  color: var(--text-primary);
+}
+
+.weekly-coach-tip {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  border-radius: 8px;
+  padding: 9px 12px;
+  line-height: 1.45;
+}
+
+.weekly-footer {
+  margin-top: 26px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .weekly-day-summary {
+    padding: 13px 14px;
+  }
+  .weekly-day-body {
+    padding: 12px 14px 14px 14px;
+  }
+  .run-block-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+}

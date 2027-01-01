@@ -675,9 +675,366 @@ def build_dashboard_data() -> dict[str, Any]:
                 "steps_mean": round(statistics.mean(steps_all)) if steps_all else 10825,
             },
         },
+        "current_week_plan": build_adaptive_current_week(
+            latest_date=latest_date,
+            daily_series=daily_series,
+            processed_activities=processed_activities,
+            rhr_avg_6m=rhr_avg_6m,
+            z2_min=running_zones.get("zone2Floor", 135),
+            z2_max=running_zones.get("zone3Floor", 154) - 1,
+        ),
         "monthly_progression": monthly_list,
         "daily_series": daily_series,
         "recent_activities": processed_activities[:60],
+    }
+
+
+def _round_kg(val: float, step: float = 2.5, minimum: float = 0.0) -> float:
+    return max(minimum, round(val / step) * step)
+
+
+def _fmt_kg(val: float, suffix: str = "kg") -> str:
+    if val <= 0:
+        return "Peso corporal"
+    return f"{int(val)} {suffix}" if val == int(val) else f"{val:.1f} {suffix}"
+
+
+def build_adaptive_current_week(
+    latest_date: date,
+    daily_series: list[dict[str, Any]],
+    processed_activities: list[dict[str, Any]],
+    rhr_avg_6m: float,
+    z2_min: int = 135,
+    z2_max: int = 151,
+) -> dict[str, Any]:
+    """Genera el plan de la semana actual adaptado automáticamente a los entrenos y recuperación recientes."""
+    months_es = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
+    days_es = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+
+    week_start = latest_date - timedelta(days=latest_date.weekday())
+    week_end = week_start + timedelta(days=6)
+    iso_year, iso_week, _ = latest_date.isocalendar()
+    if week_start.month == week_end.month:
+        week_label = f"{week_start.day} – {week_end.day} {months_es[week_end.month - 1]} {week_end.year}"
+    else:
+        week_label = f"{week_start.day} {months_es[week_start.month - 1]} – {week_end.day} {months_es[week_end.month - 1]} {week_end.year}"
+
+    # Ventanas recientes de actividad
+    d14 = (latest_date - timedelta(days=14)).isoformat()
+    d28 = (latest_date - timedelta(days=28)).isoformat()
+    d90 = (latest_date - timedelta(days=90)).isoformat()
+
+    acts_14d = [a for a in processed_activities if a["date"] >= d14]
+    acts_28d = [a for a in processed_activities if a["date"] >= d28]
+    acts_90d = [a for a in processed_activities if a["date"] >= d90]
+
+    runs_14d = [a for a in acts_14d if "run" in a["type"]]
+    runs_28d = [a for a in acts_28d if "run" in a["type"]]
+    str_14d = [a for a in acts_14d if a["type"] == "strength_training"]
+    str_28d = [a for a in acts_28d if a["type"] == "strength_training"]
+
+    run_km_28d = round(sum(r["distance_km"] for r in runs_28d), 1)
+    run_km_14d = round(sum(r["distance_km"] for r in runs_14d), 1)
+    last_run = runs_28d[0] if runs_28d else (next((a for a in processed_activities if "run" in a["type"]), None))
+
+    # Extraer picos reales de fuerza en los últimos 90 días (con cotas para ignorar autodetectados/asistidos)
+    def peak_lift(keywords: tuple[str, ...], fallback: float, max_cap: float = 200.0) -> float:
+        best = 0.0
+        for a in acts_90d:
+            if a["type"] != "strength_training":
+                continue
+            for ex in a.get("exercises") or []:
+                ename = (ex.get("name") or "").lower()
+                if any(kw in ename for kw in keywords):
+                    w = float(ex.get("max_weight_kg") or 0.0)
+                    if 0 < w <= max_cap and w > best:
+                        best = w
+        return best if best > 0 else fallback
+
+    peaks = {
+        "bench": peak_lift(("barbell bench", "bench press"), 97.5, max_cap=125.0),
+        "ohp": peak_lift(("military press", "barbell shoulder press"), 52.5, max_cap=65.0),
+        "pullup": peak_lift(("pull up",), 12.5, max_cap=25.0),
+        "row_db": peak_lift(("dumbbell row",), 34.0, max_cap=45.0),
+        "rdl": peak_lift(("romanian deadlift",), 115.0, max_cap=150.0),
+        "split_squat": peak_lift(("split squat", "lunge"), 27.0, max_cap=40.0),
+        "single_leg_squat": peak_lift(("single leg squat",), 32.0, max_cap=50.0),
+        "leg_curl": peak_lift(("leg curl",), 32.0, max_cap=45.0),
+        "calf": peak_lift(("calf raise",), 25.0, max_cap=45.0),
+    }
+
+    # Biomarcadores de recuperación últimos 7 días
+    last_7 = daily_series[-7:] if daily_series else []
+    hrvs_7 = [d["hrv_night"] for d in last_7 if d.get("hrv_night") is not None]
+    rhrs_7 = [d["rhr"] for d in last_7 if d.get("rhr") is not None]
+    avg_hrv_7 = round(statistics.mean(hrvs_7), 1) if hrvs_7 else 50.0
+    avg_rhr_7 = round(statistics.mean(rhrs_7), 1) if rhrs_7 else rhr_avg_6m
+    today_row = daily_series[-1] if daily_series else {}
+    hrv_status_today = today_row.get("hrv_status") or "UNBALANCED"
+    acwr_today = today_row.get("acwr") or 1.0
+    rhr_elevated = (avg_rhr_7 - rhr_avg_6m) >= 2.0
+    hrv_unbalanced_days = sum(1 for d in last_7 if d.get("hrv_status") in ("LOW", "UNBALANCED", "POOR"))
+
+    # Selección automática de fase semanal
+    if acwr_today > 1.45 or (hrv_status_today == "LOW" and (len(runs_14d) + len(str_14d)) >= 7):
+        phase_key = "deload"
+        phase_name = "Descarga Activa"
+        phase_badge = "amber"
+        str_factor = 0.75
+        rir_label = "RIR 3"
+        run_d1, run_d2, run_d3 = 4.0, 4.5, 5.5
+        run_fri_quality = False
+        phase_reason = (
+            f"Fatiga aguda elevada (ACWR {acwr_today} · VFC 7d {avg_hrv_7} ms · RHR 7d {avg_rhr_7} ppm). "
+            "Reducimos cargas al 75% y volumen de carrera un 25% para supercompensar."
+        )
+    elif len(runs_14d) <= 2 or len(str_14d) <= 2 or rhr_elevated or (avg_hrv_7 < 48.0 and hrv_unbalanced_days >= 5):
+        phase_key = "readaptation"
+        phase_name = "Readaptación Progresiva"
+        phase_badge = "amber"
+        str_factor = 0.825
+        rir_label = "RIR 2–3"
+        run_d1, run_d2, run_d3 = 4.5, 5.0, 6.5
+        run_fri_quality = False
+        phase_reason = (
+            f"Últimos 28d: {len(str_28d)} sesiones fuerza y {len(runs_28d)} carreras ({run_km_28d} km); "
+            f"VFC 7d en {avg_hrv_7} ms ({hrv_status_today}) y RHR 7d en {avg_rhr_7} ppm. "
+            "Retomamos al 80–85% en fuerza y 100% Zona 2 en carrera para reconstruir continuidad sin picos de carga."
+        )
+    elif len(runs_14d) >= 5 and len(str_14d) >= 5 and hrv_status_today == "BALANCED" and acwr_today <= 1.35:
+        phase_key = "progression"
+        phase_name = "Progresión & Calidad"
+        phase_badge = "green"
+        str_factor = 0.94
+        rir_label = "RIR 1"
+        base_wk = max(18.0, min(26.0, round((run_km_14d / 2.0) * 1.10, 1)))
+        run_d1 = round(base_wk * 0.27, 1)
+        run_d2 = round(base_wk * 0.31, 1)
+        run_d3 = round(base_wk * 0.42, 1)
+        run_fri_quality = True
+        phase_reason = (
+            f"Excelente continuidad ({len(str_14d)} fuerza y {len(runs_14d)} carreras en 14d) con VFC equilibrada ({avg_hrv_7} ms). "
+            "Subimos fuerza al 92–95% y metemos un bloque controlado de Umbral Z3/Z4 el viernes."
+        )
+    else:
+        phase_key = "base"
+        phase_name = "Base & Consolidación"
+        phase_badge = "green"
+        str_factor = 0.89
+        rir_label = "RIR 1–2"
+        base_wk = max(16.0, min(22.0, round(max(16.0, (run_km_14d / 2.0) * 1.10), 1)))
+        run_d1 = round(base_wk * 0.28, 1)
+        run_d2 = round(base_wk * 0.31, 1)
+        run_d3 = round(base_wk * 0.41, 1)
+        run_fri_quality = False
+        phase_reason = (
+            f"Buena base reciente ({len(str_28d)} fuerza y {len(runs_28d)} carreras en 28d · VFC 7d {avg_hrv_7} ms). "
+            "Consolidamos al 88–90% en fuerza y progresamos el volumen aeróbico en Zona 2 (+10%)."
+        )
+
+    # Pesos objetivo calculados desde picos reales de Garmin
+    w_bench = _round_kg(peaks["bench"] * str_factor, 2.5, 50.0)
+    w_ohp = _round_kg(peaks["ohp"] * str_factor, 2.5, 30.0)
+    w_pullup = _round_kg(peaks["pullup"] * (str_factor - 0.15), 2.5, 0.0) if str_factor >= 0.85 else 0.0
+    w_row_db = _round_kg(peaks["row_db"] * str_factor, 2.0, 20.0)
+    w_rdl = _round_kg(peaks["rdl"] * str_factor, 2.5, 60.0)
+    w_split = _round_kg(peaks["split_squat"] * str_factor, 2.0, 14.0)
+    w_sls = _round_kg(peaks["single_leg_squat"] * str_factor, 2.0, 16.0)
+    w_curl = _round_kg(peaks["leg_curl"] * str_factor, 2.5, 20.0)
+    w_calf = _round_kg(peaks["calf"] * min(1.0, str_factor + 0.05), 2.5, 20.0)
+    w_incline = _round_kg((peaks["bench"] * 0.34) * str_factor, 2.0, 20.0)
+    w_row_bar = _round_kg(peaks["ohp"] * 1.25 * str_factor, 2.5, 45.0)
+
+    z2_str = f"{z2_min}–{z2_max} ppm"
+    planned_run_km = round(run_d1 + run_d2 + run_d3, 1)
+
+    templates = [
+        {
+            "modality": "strength",
+            "title": "Fuerza · Lower Unilateral + RDL",
+            "subtitle": f"Tren inferior estable y protección articular · {rir_label}",
+            "duration_min": 40,
+            "target_summary": f"RDL {_fmt_kg(w_rdl)} · Búlgara {_fmt_kg(w_split)} · {rir_label}",
+            "exercises": [
+                {"name": "Peso Muerto Rumano (RDL)", "sets": "3×6", "target": _fmt_kg(w_rdl), "rest": "2 min", "note": f"Pico 90d: {_fmt_kg(peaks['rdl'])}"},
+                {"name": "Sentadilla Búlgara / Split Squat", "sets": "3×8/p", "target": _fmt_kg(w_split, "kg/manc"), "rest": "90 s", "note": "Empieza por pierna menos dominante"},
+                {"name": "Sentadilla 1 Pierna / Prensa 1p", "sets": "3×10/p", "target": _fmt_kg(w_sls), "rest": "90 s", "note": "Control excéntrico 2–3s"},
+                {"name": "Curl Femoral (1 Pierna o Máquina)", "sets": "3×10", "target": _fmt_kg(w_curl), "rest": "75 s", "note": "Isquios protegidos para carrera"},
+                {"name": "Sóleo / Gemelo 1 Pierna", "sets": "3×12/p", "target": _fmt_kg(w_calf), "rest": "60 s", "note": "Salud tendón de Aquiles"},
+            ],
+            "coach_tip": "Entrena al mediodía (11:30–16:00). Deja 2–3 reps en recámara; así llegas fresco a la carrera del miércoles.",
+        },
+        {
+            "modality": "strength",
+            "title": "Fuerza · Upper A (Banca & Dominadas)",
+            "subtitle": f"Empuje horizontal y tirón vertical · {rir_label}",
+            "duration_min": 40,
+            "target_summary": f"Banca {_fmt_kg(w_bench)} · Dominadas {_fmt_kg(w_pullup)} · {rir_label}",
+            "exercises": [
+                {"name": "Press Banca Barra", "sets": "4×5", "target": _fmt_kg(w_bench), "rest": "2–3 min", "note": f"Pico 90d: {_fmt_kg(peaks['bench'])}"},
+                {"name": "Dominadas", "sets": "4×5–6", "target": _fmt_kg(w_pullup, "kg lastre") if w_pullup > 0 else "Peso corporal", "rest": "2 min", "note": f"Pico 90d: +{_fmt_kg(peaks['pullup'])}"},
+                {"name": "Press Militar Barra", "sets": "3×6", "target": _fmt_kg(w_ohp), "rest": "2 min", "note": f"Pico 90d: {_fmt_kg(peaks['ohp'])}"},
+                {"name": "Remo con Mancuerna a 1 Mano", "sets": "3×8/l", "target": _fmt_kg(w_row_db), "rest": "90 s", "note": f"Pico 90d: {_fmt_kg(peaks['row_db'])}"},
+            ],
+            "coach_tip": "Prioriza velocidad de barra limpia sin llegar al fallo. 0 impacto en rodillas.",
+        },
+        {
+            "modality": "running",
+            "title": f"Carrera 1 · Base Aeróbica Z2 ({run_d1} km)",
+            "subtitle": f"Rodaje fácil controlado · {z2_str}",
+            "duration_min": round(run_d1 * 6.3),
+            "target_summary": f"{run_d1} km · Z2 ({z2_str}) · Cadencia ≥ 168 spm",
+            "run_blocks": [
+                {"phase": "Calentamiento", "detail": "5 min caminata rápida + trote muy suave Z1 (< 135 ppm)"},
+                {"phase": "Bloque Principal", "detail": f"{run_d1} km en Zona 2 estricta ({z2_str}, ritmo orientativo 6:00–6:25/km)"},
+                {"phase": "Enfriamiento", "detail": "3–5 min caminata + movilidad tobillo/cadera"},
+            ],
+            "coach_tip": "Si el pulso sube de 152 ppm, afloja el ritmo sin miedo. Lo importante hoy es sumar minutos aeróbicos con cadencia viva (≥ 168 spm).",
+        },
+        {
+            "modality": "strength",
+            "title": "Fuerza · Upper B (Hombro & Espalda)",
+            "subtitle": f"Empuje inclinado, tirón horizontal y core · {rir_label}",
+            "duration_min": 38,
+            "target_summary": f"Militar {_fmt_kg(w_ohp)} · Inclinado {_fmt_kg(w_incline, 'kg/manc')} · {rir_label}",
+            "exercises": [
+                {"name": "Press Militar Barra", "sets": "3×6", "target": _fmt_kg(w_ohp), "rest": "2 min", "note": "Core firme, sin arquear lumbar"},
+                {"name": "Press Inclinado Mancuernas", "sets": "3×8", "target": _fmt_kg(w_incline, "kg/manc"), "rest": "90 s", "note": "Rango completo controlado"},
+                {"name": "Remo con Barra / Pendlay", "sets": "3×8", "target": _fmt_kg(w_row_bar), "rest": "90 s", "note": "Espalda neutra"},
+                {"name": "Fondos en Paralelas o Flexiones", "sets": "3×8–10", "target": "Peso corporal", "rest": "90 s", "note": "Hombros estables"},
+                {"name": "Kettlebell Swing / Plancha", "sets": "3×15 / 45s", "target": "16–20 kg", "rest": "60 s", "note": "Potencia de cadera y core"},
+            ],
+            "coach_tip": "Los jueves suelen ser tu segundo peor día de sueño: cena ligero el miércoles y evita entrenar después de las 17:00.",
+        },
+        {
+            "modality": "running",
+            "title": f"Carrera 2 · {'Umbral Controlado' if run_fri_quality else 'Rodaje Z2 + Técnica'} ({run_d2} km)",
+            "subtitle": f"{'2×10 min Z3/Z4 (155–164 ppm)' if run_fri_quality else f'Base Z2 ({z2_str}) + 4 rectas suaves'}",
+            "duration_min": round(run_d2 * (5.9 if run_fri_quality else 6.2)),
+            "target_summary": f"{run_d2} km · {'Z3/Z4 controlado' if run_fri_quality else f'Z2 ({z2_str})'}",
+            "run_blocks": (
+                [
+                    {"phase": "Calentamiento", "detail": "1.5 km suave Z1/Z2 + movilidad dinámica"},
+                    {"phase": "Calidad", "detail": "2×10 min a ritmo Tempo/Umbral (155–164 ppm, ~5:20–5:35/km) con 3 min trote Z1 entre bloques"},
+                    {"phase": "Enfriamiento", "detail": "1 km muy suave Z1"},
+                ]
+                if run_fri_quality
+                else [
+                    {"phase": "Calentamiento", "detail": "5 min trote muy suave Z1"},
+                    {"phase": "Bloque Principal", "detail": f"{run_d2} km continuos en Zona 2 ({z2_str}, ritmo 6:00–6:25/km)"},
+                    {"phase": "Técnica (opcional)", "detail": "Si te sientes fresco, 4 progresivos de 15 s al final con 45 s caminando"},
+                ]
+            ),
+            "coach_tip": "Tus piernas llevan 4 días sin trabajo pesado de pierna. Mantén respiración nasal/cómoda si estás en fase de readaptación.",
+        },
+        {
+            "modality": "running",
+            "title": f"Carrera 3 · Tirada Larga Z2 ({run_d3} km)",
+            "subtitle": f"Fondo aeróbico progresivo · {z2_str}",
+            "duration_min": round(run_d3 * 6.3),
+            "target_summary": f"{run_d3} km · Z2 estricta ({z2_str}) · Sin sobrepasar TE 3.8",
+            "run_blocks": [
+                {"phase": "Inicio (2 km)", "detail": "Ritmo muy conservador (6:20–6:35/km) para entrar en calor"},
+                {"phase": "Cuerpo principal", "detail": f"Resto hasta completar {run_d3} km sin pasar de {z2_max} ppm (cadencia ≥ 168 spm)"},
+                {"phase": "Vuelta a la calma", "detail": "5 min caminando + hidratación"},
+            ],
+            "coach_tip": "Evita picos de carga como el del 27 dic (9,7 km TE 5.0). Esta distancia construye base sin hundir tu VFC.",
+        },
+        {
+            "modality": "rest",
+            "title": "Descanso Total & Reset de Sueño",
+            "subtitle": "Supercompensación · Paseo suave opcional",
+            "duration_min": 0,
+            "target_summary": "0 entreno · Acostarse ≤ 00:25 · ≥ 7.5 h sueño",
+            "coach_tip": "No retrases el despertar más de +60 min respecto a entre semana y busca 15 min de luz solar por la mañana para evitar el bajón del lunes.",
+        },
+    ]
+
+    # Mapear actividades ya completadas en Garmin durante esta semana
+    acts_this_week_by_day: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for a in processed_activities:
+        if week_start.isoformat() <= a["date"] <= week_end.isoformat():
+            if a["duration_min"] >= 5.0:  # ignorar registros accidentales de 10s
+                acts_this_week_by_day[a["date"]].append(a)
+
+    days_list = []
+    completed_days_count = 0
+    completed_run_km = 0.0
+    completed_str_cnt = 0
+    completed_run_cnt = 0
+
+    for idx in range(7):
+        d = week_start + timedelta(days=idx)
+        d_iso = d.isoformat()
+        tpl = templates[idx]
+        done_acts = acts_this_week_by_day.get(d_iso, [])
+        if done_acts:
+            completed_days_count += 1
+            for da in done_acts:
+                if "run" in da["type"]:
+                    completed_run_km += da["distance_km"]
+                    completed_run_cnt += 1
+                elif da["type"] == "strength_training":
+                    completed_str_cnt += 1
+
+        days_list.append(
+            {
+                "date": d_iso,
+                "day_index": idx,
+                "day_name": days_es[idx],
+                "short_date": f"{d.day} {months_es[d.month - 1]}",
+                "is_today": d == latest_date,
+                "is_past": d < latest_date,
+                "completed_in_garmin": len(done_acts) > 0,
+                "completed_activities": [
+                    {
+                        "name": da["name"],
+                        "type": da["type"],
+                        "duration_min": da["duration_min"],
+                        "distance_km": da["distance_km"],
+                        "pace_min_km": da["pace_min_km"],
+                        "avg_hr": da["avg_hr"],
+                        "load": da["load"],
+                        "exercises": da.get("exercises", [])[:6],
+                    }
+                    for da in done_acts
+                ],
+                **tpl,
+            }
+        )
+
+    return {
+        "week_id": f"{iso_year}-W{iso_week:02d}",
+        "week_start": week_start.isoformat(),
+        "week_end": week_end.isoformat(),
+        "week_label": week_label,
+        "phase": {
+            "key": phase_key,
+            "name": phase_name,
+            "badge": phase_badge,
+            "strength_pct": round(str_factor * 100),
+            "rir": rir_label,
+            "reason": phase_reason,
+        },
+        "summary": {
+            "planned_sessions": 6,
+            "completed_sessions": completed_days_count,
+            "planned_run_km": planned_run_km,
+            "completed_run_km": round(completed_run_km, 1),
+            "completed_strength": completed_str_cnt,
+            "completed_runs": completed_run_cnt,
+        },
+        "recent_28d": {
+            "runs": len(runs_28d),
+            "run_km": run_km_28d,
+            "strength": len(str_28d),
+            "last_run_date": last_run["date"] if last_run else None,
+            "last_run_km": last_run["distance_km"] if last_run else None,
+            "avg_hrv_7d": avg_hrv_7,
+            "avg_rhr_7d": avg_rhr_7,
+            "peaks_kg": peaks,
+        },
+        "days": days_list,
     }
 
 

@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "last_sync": "2027-01-01 17:32:27",
+    "last_sync": "2027-01-01 22:51:10",
     "scheduled_cron": "Todos los días a las 09:00 AM (Europe/Madrid)",
     "api_source": "Garmin Connect Official Personal API v1.0 (personal.connectapi.garmin.com)",
     "analysis_window_start": "2026-07-05",
@@ -221,8 +221,390 @@
       },
       "stress_mean": 28.4,
       "body_battery_max_mean": 73.6,
-      "steps_mean": 10805
+      "steps_mean": 10821
     }
+  },
+  "current_week_plan": {
+    "week_id": "2026-W53",
+    "week_start": "2026-12-28",
+    "week_end": "2027-01-03",
+    "week_label": "28 Dic – 3 Ene 2027",
+    "phase": {
+      "key": "readaptation",
+      "name": "Readaptación Progresiva",
+      "badge": "amber",
+      "strength_pct": 82,
+      "rir": "RIR 2–3",
+      "reason": "Últimos 28d: 5 sesiones fuerza y 3 carreras (21.0 km); VFC 7d en 44.6 ms (UNBALANCED) y RHR 7d en 48.6 ppm. Retomamos al 80–85% en fuerza y 100% Zona 2 en carrera para reconstruir continuidad sin picos de carga."
+    },
+    "summary": {
+      "planned_sessions": 6,
+      "completed_sessions": 2,
+      "planned_run_km": 16.0,
+      "completed_run_km": 0.0,
+      "completed_strength": 2,
+      "completed_runs": 0
+    },
+    "recent_28d": {
+      "runs": 3,
+      "run_km": 21.0,
+      "strength": 5,
+      "last_run_date": "2026-12-27",
+      "last_run_km": 9.67,
+      "avg_hrv_7d": 44.6,
+      "avg_rhr_7d": 48.6,
+      "peaks_kg": {
+        "bench": 102.5,
+        "ohp": 55.0,
+        "pullup": 13.8,
+        "row_db": 34.0,
+        "rdl": 115.0,
+        "split_squat": 27.0,
+        "single_leg_squat": 32.0,
+        "leg_curl": 45.0,
+        "calf": 35.0
+      }
+    },
+    "days": [
+      {
+        "date": "2026-12-28",
+        "day_index": 0,
+        "day_name": "Lunes",
+        "short_date": "28 Dic",
+        "is_today": false,
+        "is_past": true,
+        "completed_in_garmin": false,
+        "completed_activities": [],
+        "modality": "strength",
+        "title": "Fuerza · Lower Unilateral + RDL",
+        "subtitle": "Tren inferior estable y protección articular · RIR 2–3",
+        "duration_min": 40,
+        "target_summary": "RDL 95 kg · Búlgara 22 kg · RIR 2–3",
+        "exercises": [
+          {
+            "name": "Peso Muerto Rumano (RDL)",
+            "sets": "3×6",
+            "target": "95 kg",
+            "rest": "2 min",
+            "note": "Pico 90d: 115 kg"
+          },
+          {
+            "name": "Sentadilla Búlgara / Split Squat",
+            "sets": "3×8/p",
+            "target": "22 kg/manc",
+            "rest": "90 s",
+            "note": "Empieza por pierna menos dominante"
+          },
+          {
+            "name": "Sentadilla 1 Pierna / Prensa 1p",
+            "sets": "3×10/p",
+            "target": "26 kg",
+            "rest": "90 s",
+            "note": "Control excéntrico 2–3s"
+          },
+          {
+            "name": "Curl Femoral (1 Pierna o Máquina)",
+            "sets": "3×10",
+            "target": "37.5 kg",
+            "rest": "75 s",
+            "note": "Isquios protegidos para carrera"
+          },
+          {
+            "name": "Sóleo / Gemelo 1 Pierna",
+            "sets": "3×12/p",
+            "target": "30 kg",
+            "rest": "60 s",
+            "note": "Salud tendón de Aquiles"
+          }
+        ],
+        "coach_tip": "Entrena al mediodía (11:30–16:00). Deja 2–3 reps en recámara; así llegas fresco a la carrera del miércoles."
+      },
+      {
+        "date": "2026-12-29",
+        "day_index": 1,
+        "day_name": "Martes",
+        "short_date": "29 Dic",
+        "is_today": false,
+        "is_past": true,
+        "completed_in_garmin": false,
+        "completed_activities": [],
+        "modality": "strength",
+        "title": "Fuerza · Upper A (Banca & Dominadas)",
+        "subtitle": "Empuje horizontal y tirón vertical · RIR 2–3",
+        "duration_min": 40,
+        "target_summary": "Banca 85 kg · Dominadas Peso corporal · RIR 2–3",
+        "exercises": [
+          {
+            "name": "Press Banca Barra",
+            "sets": "4×5",
+            "target": "85 kg",
+            "rest": "2–3 min",
+            "note": "Pico 90d: 102.5 kg"
+          },
+          {
+            "name": "Dominadas",
+            "sets": "4×5–6",
+            "target": "Peso corporal",
+            "rest": "2 min",
+            "note": "Pico 90d: +13.8 kg"
+          },
+          {
+            "name": "Press Militar Barra",
+            "sets": "3×6",
+            "target": "45 kg",
+            "rest": "2 min",
+            "note": "Pico 90d: 55 kg"
+          },
+          {
+            "name": "Remo con Mancuerna a 1 Mano",
+            "sets": "3×8/l",
+            "target": "28 kg",
+            "rest": "90 s",
+            "note": "Pico 90d: 34 kg"
+          }
+        ],
+        "coach_tip": "Prioriza velocidad de barra limpia sin llegar al fallo. 0 impacto en rodillas."
+      },
+      {
+        "date": "2026-12-30",
+        "day_index": 2,
+        "day_name": "Miércoles",
+        "short_date": "30 Dic",
+        "is_today": false,
+        "is_past": true,
+        "completed_in_garmin": true,
+        "completed_activities": [
+          {
+            "name": "Fuerza",
+            "type": "strength_training",
+            "duration_min": 20.4,
+            "distance_km": 0.0,
+            "pace_min_km": null,
+            "avg_hr": 76,
+            "load": 2,
+            "exercises": [
+              {
+                "name": "Push Up",
+                "sets": 3,
+                "reps": 30,
+                "max_weight_kg": 0.0,
+                "volume_kg": 0.0
+              },
+              {
+                "name": "Pull Up",
+                "sets": 3,
+                "reps": 15,
+                "max_weight_kg": 0.0,
+                "volume_kg": 0.0
+              },
+              {
+                "name": "Barbell Shoulder Press",
+                "sets": 3,
+                "reps": 15,
+                "max_weight_kg": 45.0,
+                "volume_kg": 675.0
+              },
+              {
+                "name": "Barbell Row",
+                "sets": 3,
+                "reps": 30,
+                "max_weight_kg": 45.0,
+                "volume_kg": 1350.0
+              }
+            ]
+          }
+        ],
+        "modality": "running",
+        "title": "Carrera 1 · Base Aeróbica Z2 (4.5 km)",
+        "subtitle": "Rodaje fácil controlado · 140–158 ppm",
+        "duration_min": 28,
+        "target_summary": "4.5 km · Z2 (140–158 ppm) · Cadencia ≥ 168 spm",
+        "run_blocks": [
+          {
+            "phase": "Calentamiento",
+            "detail": "5 min caminata rápida + trote muy suave Z1 (< 135 ppm)"
+          },
+          {
+            "phase": "Bloque Principal",
+            "detail": "4.5 km en Zona 2 estricta (140–158 ppm, ritmo orientativo 6:00–6:25/km)"
+          },
+          {
+            "phase": "Enfriamiento",
+            "detail": "3–5 min caminata + movilidad tobillo/cadera"
+          }
+        ],
+        "coach_tip": "Si el pulso sube de 152 ppm, afloja el ritmo sin miedo. Lo importante hoy es sumar minutos aeróbicos con cadencia viva (≥ 168 spm)."
+      },
+      {
+        "date": "2026-12-31",
+        "day_index": 3,
+        "day_name": "Jueves",
+        "short_date": "31 Dic",
+        "is_today": false,
+        "is_past": true,
+        "completed_in_garmin": true,
+        "completed_activities": [
+          {
+            "name": "Fuerza",
+            "type": "strength_training",
+            "duration_min": 16.9,
+            "distance_km": 0.0,
+            "pace_min_km": null,
+            "avg_hr": 79,
+            "load": 2,
+            "exercises": [
+              {
+                "name": "Romanian Deadlift",
+                "sets": 3,
+                "reps": 24,
+                "max_weight_kg": 50.0,
+                "volume_kg": 1200.0
+              },
+              {
+                "name": "Kettlebell Swing",
+                "sets": 1,
+                "reps": 15,
+                "max_weight_kg": 16.0,
+                "volume_kg": 240.0
+              },
+              {
+                "name": "Unknown",
+                "sets": 2,
+                "reps": 11,
+                "max_weight_kg": 16.0,
+                "volume_kg": 80.0
+              },
+              {
+                "name": "Barbell Back Squat",
+                "sets": 3,
+                "reps": 18,
+                "max_weight_kg": 50.0,
+                "volume_kg": 900.0
+              }
+            ]
+          }
+        ],
+        "modality": "strength",
+        "title": "Fuerza · Upper B (Hombro & Espalda)",
+        "subtitle": "Empuje inclinado, tirón horizontal y core · RIR 2–3",
+        "duration_min": 38,
+        "target_summary": "Militar 45 kg · Inclinado 28 kg/manc · RIR 2–3",
+        "exercises": [
+          {
+            "name": "Press Militar Barra",
+            "sets": "3×6",
+            "target": "45 kg",
+            "rest": "2 min",
+            "note": "Core firme, sin arquear lumbar"
+          },
+          {
+            "name": "Press Inclinado Mancuernas",
+            "sets": "3×8",
+            "target": "28 kg/manc",
+            "rest": "90 s",
+            "note": "Rango completo controlado"
+          },
+          {
+            "name": "Remo con Barra / Pendlay",
+            "sets": "3×8",
+            "target": "57.5 kg",
+            "rest": "90 s",
+            "note": "Espalda neutra"
+          },
+          {
+            "name": "Fondos en Paralelas o Flexiones",
+            "sets": "3×8–10",
+            "target": "Peso corporal",
+            "rest": "90 s",
+            "note": "Hombros estables"
+          },
+          {
+            "name": "Kettlebell Swing / Plancha",
+            "sets": "3×15 / 45s",
+            "target": "16–20 kg",
+            "rest": "60 s",
+            "note": "Potencia de cadera y core"
+          }
+        ],
+        "coach_tip": "Los jueves suelen ser tu segundo peor día de sueño: cena ligero el miércoles y evita entrenar después de las 17:00."
+      },
+      {
+        "date": "2027-01-01",
+        "day_index": 4,
+        "day_name": "Viernes",
+        "short_date": "1 Ene",
+        "is_today": true,
+        "is_past": false,
+        "completed_in_garmin": false,
+        "completed_activities": [],
+        "modality": "running",
+        "title": "Carrera 2 · Rodaje Z2 + Técnica (5.0 km)",
+        "subtitle": "Base Z2 (140–158 ppm) + 4 rectas suaves",
+        "duration_min": 31,
+        "target_summary": "5.0 km · Z2 (140–158 ppm)",
+        "run_blocks": [
+          {
+            "phase": "Calentamiento",
+            "detail": "5 min trote muy suave Z1"
+          },
+          {
+            "phase": "Bloque Principal",
+            "detail": "5.0 km continuos en Zona 2 (140–158 ppm, ritmo 6:00–6:25/km)"
+          },
+          {
+            "phase": "Técnica (opcional)",
+            "detail": "Si te sientes fresco, 4 progresivos de 15 s al final con 45 s caminando"
+          }
+        ],
+        "coach_tip": "Tus piernas llevan 4 días sin trabajo pesado de pierna. Mantén respiración nasal/cómoda si estás en fase de readaptación."
+      },
+      {
+        "date": "2027-01-02",
+        "day_index": 5,
+        "day_name": "Sábado",
+        "short_date": "2 Ene",
+        "is_today": false,
+        "is_past": false,
+        "completed_in_garmin": false,
+        "completed_activities": [],
+        "modality": "running",
+        "title": "Carrera 3 · Tirada Larga Z2 (6.5 km)",
+        "subtitle": "Fondo aeróbico progresivo · 140–158 ppm",
+        "duration_min": 41,
+        "target_summary": "6.5 km · Z2 estricta (140–158 ppm) · Sin sobrepasar TE 3.8",
+        "run_blocks": [
+          {
+            "phase": "Inicio (2 km)",
+            "detail": "Ritmo muy conservador (6:20–6:35/km) para entrar en calor"
+          },
+          {
+            "phase": "Cuerpo principal",
+            "detail": "Resto hasta completar 6.5 km sin pasar de 158 ppm (cadencia ≥ 168 spm)"
+          },
+          {
+            "phase": "Vuelta a la calma",
+            "detail": "5 min caminando + hidratación"
+          }
+        ],
+        "coach_tip": "Evita picos de carga como el del 27 dic (9,7 km TE 5.0). Esta distancia construye base sin hundir tu VFC."
+      },
+      {
+        "date": "2027-01-03",
+        "day_index": 6,
+        "day_name": "Domingo",
+        "short_date": "3 Ene",
+        "is_today": false,
+        "is_past": false,
+        "completed_in_garmin": false,
+        "completed_activities": [],
+        "modality": "rest",
+        "title": "Descanso Total & Reset de Sueño",
+        "subtitle": "Supercompensación · Paseo suave opcional",
+        "duration_min": 0,
+        "target_summary": "0 entreno · Acostarse ≤ 00:25 · ≥ 7.5 h sueño",
+        "coach_tip": "No retrases el despertar más de +60 min respecto a entre semana y busca 15 min de luz solar por la mañana para evitar el bajón del lunes."
+      }
+    ]
   },
   "monthly_progression": [
     {
@@ -6068,11 +6450,11 @@
     {
       "date": "2027-01-01",
       "rhr": 51,
-      "stress": 25,
+      "stress": 27,
       "bb_max": 68,
       "bb_min": 28,
-      "steps": 3739,
-      "active_kcal": 31,
+      "steps": 6594,
+      "active_kcal": 76,
       "sleep_score": 65,
       "sleep_hours": 5.5,
       "deep_hours": 0.78,
