@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "last_sync": "2027-01-01 14:24:50",
+    "last_sync": "2027-01-01 17:08:44",
     "scheduled_cron": "Todos los días a las 09:00 AM (Europe/Madrid)",
     "api_source": "Garmin Connect Official Personal API v1.0 (personal.connectapi.garmin.com)",
     "analysis_window_start": "2026-07-05",
@@ -130,8 +130,8 @@
   "morning_check_in": {
     "date": "2027-01-01",
     "semaphore": "AMBER",
-    "readiness_score": 69,
-    "headline": "Viernes · Carrera 2 (Calidad / Base Z2) — Carga Adaptada (Readiness 69/100 · VFC 7d 44 ms)",
+    "readiness_score": 68,
+    "headline": "Viernes · Carrera 2 (Calidad / Base Z2) — Carga Adaptada (Readiness 68/100 · VFC 7d 44 ms)",
     "coach_advice": "Sueño anoche: 5.5h (score 65/100), Body Battery 68/100, VFC anoche 45 ms (media 7d 44 ms en UNBALANCED) y FC en reposo 51 ppm (+5.0 ppm sobre tu media de 46.0). Sesión de carrera (tus piernas llevan >100 horas sin gimnasio de pierna desde el lunes). Calienta bien y mantén cadencia >=168 spm.",
     "metrics_today": {
       "hrv_last_night_ms": 45,
@@ -221,7 +221,7 @@
       },
       "stress_mean": 28.4,
       "body_battery_max_mean": 73.6,
-      "steps_mean": 10804
+      "steps_mean": 10805
     }
   },
   "monthly_progression": [
@@ -6068,11 +6068,11 @@
     {
       "date": "2027-01-01",
       "rhr": 51,
-      "stress": 24,
+      "stress": 25,
       "bb_max": 68,
       "bb_min": 28,
-      "steps": 3559,
-      "active_kcal": 30,
+      "steps": 3739,
+      "active_kcal": 31,
       "sleep_score": 65,
       "sleep_hours": 5.5,
       "deep_hours": 0.78,
@@ -6088,7 +6088,7 @@
       "hrv_status": "UNBALANCED",
       "hrv_base_low": 46,
       "hrv_base_high": 59,
-      "readiness": 69,
+      "readiness": 68,
       "load": 0.0,
       "acute_load": 109,
       "chronic_load": 108,
