@@ -334,6 +334,18 @@
           </div>
         </div>
 
+        <!-- 2027 Sleep Goals Tracker (30d vs Q1 Target) -->
+        <div class="surface-card" id="sleep-goals-card">
+          <div class="section-header">
+            <div>
+              <h3 style="font-size:0.98rem; font-weight:700;">Seguimiento de Objetivos de Sueño 2027 (Últimos 30 días)</h3>
+              <span class="section-subtitle" id="sleep-goals-subtitle">Objetivo Q1: ≥ 7h/noche · Acostarse ≤ 00:25 (L–V) · Despierto &lt; 32 min · Score ≥ 76</span>
+            </div>
+            <span class="badge-pill" id="sleep-goals-badge" style="font-family:var(--font-mono); font-size:0.75rem;">—</span>
+          </div>
+          <div class="metrics-strip" id="sleep-goals-grid" style="margin-top:10px;"></div>
+        </div>
+
         <!-- 6-Month Charts Grid -->
         <div class="panel-grid-2">
           <div class="surface-card">
@@ -363,9 +375,25 @@
           <div class="surface-card">
             <div class="section-header">
               <h3 style="font-size:0.95rem; font-weight:700;">Puntuación de Sueño (Verde) &amp; Body Battery Máxima (Ámbar)</h3>
-              <span style="font-size:0.75rem; font-family:var(--font-mono); color:var(--text-secondary);">Sueño medio: 73.3 · BB máx: 73.4</span>
+              <span id="chart-sleep-score-sub" style="font-size:0.75rem; font-family:var(--font-mono); color:var(--text-secondary);">Sueño medio: 73.3 · BB máx: 73.4</span>
             </div>
             <div class="chart-container" id="chart-sleep-6m"></div>
+          </div>
+
+          <div class="surface-card">
+            <div class="section-header">
+              <h3 style="font-size:0.95rem; font-weight:700;">Duración de Sueño Nocturno (Objetivo ≥ 7.0 h)</h3>
+              <span id="chart-sleep-hours-sub" style="font-size:0.75rem; font-family:var(--font-mono); color:var(--accent-run);">Banda objetivo: 7.0–8.5 h</span>
+            </div>
+            <div class="chart-container" id="chart-sleep-hours-6m"></div>
+          </div>
+
+          <div class="surface-card">
+            <div class="section-header">
+              <h3 style="font-size:0.95rem; font-weight:700;">Tiempo Despierto Nocturno (Objetivo &lt; 32 min)</h3>
+              <span id="chart-sleep-awake-sub" style="font-size:0.75rem; font-family:var(--font-mono); color:var(--accent-amber);">Banda óptima: 0–32 min</span>
+            </div>
+            <div class="chart-container" id="chart-sleep-awake-6m"></div>
           </div>
         </div>
 

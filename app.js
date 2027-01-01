@@ -1017,6 +1017,14 @@
 
     const stripEl = document.getElementById("morning-telemetry-grid");
     if (stripEl) {
+      const s7 = m.sleep_7d || {};
+      const sleepHrs = m.sleep_hours != null ? m.sleep_hours : 7.0;
+      const sleepMet = sleepHrs >= 7.0;
+      const awakeMin = m.awake_min != null ? Math.round(m.awake_min) : null;
+      const awakeCnt = m.awake_count != null ? m.awake_count : null;
+      const bedOk = m.bedtime_min != null && m.bedtime_min <= 1465; // <= 00:25
+      const awakeOk = awakeMin != null && awakeMin < 32;
+
       const tiles = [
         {
           label: "VFC (HRV) Anoche / 7d",
@@ -1025,21 +1033,38 @@
           subClass: m.hrv_status === "BALANCED" ? "pos" : "warn"
         },
         {
-          label: "Sueño Anoche",
-          value: `${m.sleep_hours || 7.95} h`,
-          sub: `Score ${m.sleep_score || 80}/100 · Profundo ${m.deep_sleep_hours || 1.7}h`,
-          subClass: (m.sleep_score || 0) >= 75 ? "pos" : "warn"
+          label: "Sueño Anoche (Obj ≥ 7h)",
+          value: `${sleepHrs} h ${sleepMet ? "✓" : ""}`,
+          sub: `Score ${m.sleep_score || 80}/100 · Prof. ${m.deep_sleep_hours ?? "—"}h · REM ${m.rem_sleep_hours ?? "—"}h`,
+          subClass: sleepMet && (m.sleep_score || 0) >= 75 ? "pos" : "warn"
+        },
+        {
+          label: "Acostarse & Despierto",
+          value: m.bedtime ? `${m.bedtime} → ${m.waketime || "—"}` : "—",
+          sub:
+            awakeMin != null
+              ? `Despierto ${awakeMin}m${awakeCnt != null ? ` (${awakeCnt}x)` : ""} · Obj ≤00:25 y <32m`
+              : "Obj: acostarse ≤00:25 y <32m despierto",
+          subClass: bedOk && awakeOk ? "pos" : "warn"
+        },
+        {
+          label: "Objetivo ≥ 7h (Últ. 7 días)",
+          value: s7.nights ? `${s7.ge7h_count}/${s7.nights} noches (${s7.ge7h_pct}%)` : "—",
+          sub: s7.mean_hours
+            ? `Media 7d: ${s7.mean_hours}h · Acost. ${s7.mean_bedtime || "—"} · Desp. ${s7.mean_awake_min ?? "—"}m`
+            : "Meta Q1 2027: ≥65% noches ≥7h",
+          subClass: (s7.ge7h_pct || 0) >= 65 ? "pos" : "warn"
         },
         {
           label: "FC en Reposo (RHR)",
           value: `${m.rhr_bpm || 49} ppm`,
-          sub: `${m.rhr_delta_vs_avg >= 0 ? "+" : ""}${m.rhr_delta_vs_avg || 3.4} ppm vs media 6m (45.6)`,
+          sub: `${m.rhr_delta_vs_avg >= 0 ? "+" : ""}${m.rhr_delta_vs_avg || 0} ppm vs media 6m`,
           subClass: (m.rhr_delta_vs_avg || 0) <= 2 ? "pos" : "warn"
         },
         {
           label: "Body Battery (Al despertar)",
           value: `${m.body_battery_wake || 45} / 100`,
-          sub: "En recarga tras 10K Ponle Freno",
+          sub: `Estrés ayer: ${m.stress_yesterday ?? "—"}`,
           subClass: (m.body_battery_wake || 0) >= 70 ? "pos" : "warn"
         },
         {
@@ -1557,9 +1582,9 @@
           sub: `${health.hrv_balanced_days_pct || 77}% de los días en estado BALANCED`
         },
         {
-          label: "Sueño & Pasos Diarios (6m)",
+          label: "Sueño & Objetivo ≥ 7h (6m)",
           value: `${health.sleep_mean_hours || 6.51} h/noche`,
-          sub: `Score medio ${health.sleep_mean_score || 73.3} · ${health.steps_mean || 10825} pasos/día`
+          sub: `Score ${health.sleep_mean_score || 73.3} · ≥7h: ${health.sleep_ge7h_pct ?? "—"}% · Desp. ${health.sleep_awake_mean_min ?? "—"}m`
         }
       ];
       kpiContainer.innerHTML = items
@@ -1569,6 +1594,62 @@
           <div class="metric-label"><span>${it.label}</span></div>
           <div class="metric-value">${it.value}</div>
           <div class="metric-sub">${it.sub}</div>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    // 2027 Sleep Goals Tracker (30d vs Q1 Targets)
+    const s30 = health.sleep_30d || {};
+    const goalsGrid = document.getElementById("sleep-goals-grid");
+    const goalsBadge = document.getElementById("sleep-goals-badge");
+    if (goalsGrid && s30.nights) {
+      const okHrs = (s30.mean_hours || 0) >= 7.15 && (s30.ge7h_pct || 0) >= 65;
+      const okBed = s30.mean_bedtime_weekday_min != null && s30.mean_bedtime_weekday_min <= 1465; // <= 00:25
+      const okAwk = s30.mean_awake_min != null && s30.mean_awake_min < 32;
+      const okScore = (s30.mean_score || 0) >= 76;
+      const metCount = [okHrs, okBed, okAwk, okScore].filter(Boolean).length;
+
+      if (goalsBadge) {
+        goalsBadge.textContent = `${metCount}/4 en objetivo (30d)`;
+        goalsBadge.style.color = metCount >= 3 ? "var(--accent-run)" : metCount >= 2 ? "var(--accent-amber)" : "var(--accent-danger)";
+      }
+
+      const goalTiles = [
+        {
+          label: "Duración & Noches ≥ 7h (30d)",
+          value: `${s30.mean_hours ?? "—"} h · ${s30.ge7h_pct ?? 0}%`,
+          sub: `${s30.ge7h_count ?? 0}/${s30.nights} noches ≥7h · Meta: ≥7.15h y ≥65%`,
+          subClass: okHrs ? "pos" : "warn"
+        },
+        {
+          label: "Hora de Acostarse L–V (30d)",
+          value: s30.mean_bedtime_weekday || "—",
+          sub: `Media global: ${s30.mean_bedtime || "—"} · Meta L–V: ≤ 00:25`,
+          subClass: okBed ? "pos" : "warn"
+        },
+        {
+          label: "Tiempo Despierto / Noche (30d)",
+          value: `${s30.mean_awake_min ?? "—"} min`,
+          sub: `${s30.mean_awake_count ?? "—"} despert./noche · Meta: < 32 min (< 2.0x)`,
+          subClass: okAwk ? "pos" : "warn"
+        },
+        {
+          label: "Sleep Score & Respiración (30d)",
+          value: `${s30.mean_score ?? "—"} / 100`,
+          sub: `Resp. ${s30.mean_respiration ?? "—"} rpm · Meta: ≥ 76 y ≤ 14.3 rpm`,
+          subClass: okScore ? "pos" : "warn"
+        }
+      ];
+
+      goalsGrid.innerHTML = goalTiles
+        .map(
+          (g) => `
+        <div class="metric-tile">
+          <div class="metric-label"><span>${g.label}</span></div>
+          <div class="metric-value">${g.value}</div>
+          <div class="metric-sub ${g.subClass}">${g.sub}</div>
         </div>
       `
         )
@@ -1617,6 +1698,10 @@
       maxY: 56
     });
 
+    const sleepScoreSub = document.getElementById("chart-sleep-score-sub");
+    if (sleepScoreSub) {
+      sleepScoreSub.textContent = `Sueño medio: ${health.sleep_mean_score ?? "—"} · BB máx: ${health.body_battery_max_mean ?? "—"}`;
+    }
     const sleepSeries = daily.map((d) => ({
       date: d.date,
       value: d.sleep_score,
@@ -1628,6 +1713,40 @@
       secondaryColor: "#f59e0b",
       minY: 25,
       maxY: 100
+    });
+
+    const sleepHoursSub = document.getElementById("chart-sleep-hours-sub");
+    if (sleepHoursSub) {
+      sleepHoursSub.textContent = `Media 6m: ${health.sleep_mean_hours ?? "—"}h · ≥7h: ${health.sleep_ge7h_pct ?? "—"}%`;
+    }
+    const sleepHoursSeries = daily.map((d) => ({
+      date: d.date,
+      value: d.sleep_hours
+    }));
+    renderLineChartSVG("chart-sleep-hours-6m", sleepHoursSeries, {
+      color: "#0ea5e9",
+      bandLow: 7.0,
+      bandHigh: 8.5,
+      bandColor: "rgba(16, 185, 129, 0.14)",
+      minY: 3.0,
+      maxY: 9.5
+    });
+
+    const sleepAwakeSub = document.getElementById("chart-sleep-awake-sub");
+    if (sleepAwakeSub) {
+      sleepAwakeSub.textContent = `Media 6m: ${health.sleep_awake_mean_min ?? "—"} min · Acostarse: ${health.sleep_bedtime_mean ?? "—"}`;
+    }
+    const sleepAwakeSeries = daily.map((d) => ({
+      date: d.date,
+      value: d.awake_min
+    }));
+    renderLineChartSVG("chart-sleep-awake-6m", sleepAwakeSeries, {
+      color: "#f59e0b",
+      bandLow: 0,
+      bandHigh: 32,
+      bandColor: "rgba(16, 185, 129, 0.14)",
+      minY: 0,
+      maxY: 110
     });
 
     const monthTbody = document.getElementById("monthly-progression-tbody");

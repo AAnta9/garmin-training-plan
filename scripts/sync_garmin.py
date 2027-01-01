@@ -18,7 +18,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -37,7 +37,7 @@ KEY_PATHS = [
 
 
 def get_api_key() -> str | None:
-    for env_name in ("GARMIN_API_KEY", "GARMIN_PERSONAL_API_KEY"):
+    for env_name in ("GARMIN_API_KEY", "GARMIN_PERSONAL_API_KEY", "GARMIN_RAW_API_KEY"):
         val = os.environ.get(env_name, "").strip()
         if val and not val.startswith("${"):
             return val
@@ -268,6 +268,23 @@ def build_dashboard_data() -> dict[str, Any]:
         sleep_hours = round((sl.get("sleepTimeSeconds") or 0) / 3600.0, 2) if sl.get("sleepTimeSeconds") else None
         deep_hours = round((sl.get("deepSleepSeconds") or 0) / 3600.0, 2) if sl.get("deepSleepSeconds") else None
         rem_hours = round((sl.get("remSleepSeconds") or 0) / 3600.0, 2) if sl.get("remSleepSeconds") else None
+        awake_min = round((sl.get("awakeSleepSeconds") or 0) / 60.0, 1) if sl.get("awakeSleepSeconds") is not None else None
+        awake_count = sl.get("awakeCount")
+        respiration = round(sl["averageRespirationValue"], 1) if sl.get("averageRespirationValue") else None
+
+        bedtime = None
+        bedtime_min = None
+        waketime = None
+        start_ms = sl.get("sleepStartTimestampLocal")
+        end_ms = sl.get("sleepEndTimestampLocal")
+        if start_ms:
+            dt_b = datetime.fromtimestamp(start_ms / 1000.0, tz=timezone.utc)
+            bedtime = f"{dt_b.hour:02d}:{dt_b.minute:02d}"
+            b_min = dt_b.hour * 60 + dt_b.minute
+            bedtime_min = b_min + 1440 if b_min < 720 else b_min
+        if end_ms:
+            dt_w = datetime.fromtimestamp(end_ms / 1000.0, tz=timezone.utc)
+            waketime = f"{dt_w.hour:02d}:{dt_w.minute:02d}"
 
         hrv_night = h.get("lastNightAvg")
         hrv_weekly = h.get("weeklyAvg")
@@ -309,6 +326,12 @@ def build_dashboard_data() -> dict[str, Any]:
                 "sleep_hours": sleep_hours,
                 "deep_hours": deep_hours,
                 "rem_hours": rem_hours,
+                "awake_min": awake_min,
+                "awake_count": awake_count,
+                "bedtime": bedtime,
+                "bedtime_min": bedtime_min,
+                "waketime": waketime,
+                "respiration": respiration,
                 "hrv_night": hrv_night,
                 "hrv_weekly": hrv_weekly,
                 "hrv_status": hrv_status,
@@ -428,9 +451,55 @@ def build_dashboard_data() -> dict[str, Any]:
     hrvs = [d["hrv_night"] for d in daily_series if d["hrv_night"]]
     sleeps_sc = [d["sleep_score"] for d in daily_series if d["sleep_score"]]
     sleeps_hr = [d["sleep_hours"] for d in daily_series if d["sleep_hours"]]
+    sleeps_awk = [d["awake_min"] for d in daily_series if d.get("awake_min") is not None]
+    sleeps_awk_cnt = [d["awake_count"] for d in daily_series if d.get("awake_count") is not None]
+    sleeps_bed = [d["bedtime_min"] for d in daily_series if d.get("bedtime_min") is not None]
+    sleeps_bed_wd = [
+        d["bedtime_min"]
+        for d in daily_series
+        if d.get("bedtime_min") is not None and date.fromisoformat(d["date"]).weekday() < 5
+    ]
     stresses = [d["stress"] for d in daily_series if d["stress"]]
     bb_maxs = [d["bb_max"] for d in daily_series if d["bb_max"]]
     steps_all = [d["steps"] for d in daily_series if d["steps"]]
+
+    def fmt_clock_min(avg_min: float | None) -> str | None:
+        if avg_min is None:
+            return None
+        m_int = int(round(avg_min)) % 1440
+        return f"{m_int // 60:02d}:{m_int % 60:02d}"
+
+    def summarize_sleep_window(rows: list[dict[str, Any]]) -> dict[str, Any]:
+        valid = [r for r in rows if r.get("sleep_hours") is not None]
+        hrs = [r["sleep_hours"] for r in valid]
+        scs = [r["sleep_score"] for r in valid if r.get("sleep_score") is not None]
+        awks = [r["awake_min"] for r in valid if r.get("awake_min") is not None]
+        awk_cnts = [r["awake_count"] for r in valid if r.get("awake_count") is not None]
+        beds = [r["bedtime_min"] for r in valid if r.get("bedtime_min") is not None]
+        beds_wd = [
+            r["bedtime_min"]
+            for r in valid
+            if r.get("bedtime_min") is not None and date.fromisoformat(r["date"]).weekday() < 5
+        ]
+        resps = [r["respiration"] for r in valid if r.get("respiration") is not None]
+        ge7_count = sum(1 for h in hrs if h >= 7.0)
+        return {
+            "nights": len(hrs),
+            "mean_hours": round(statistics.mean(hrs), 2) if hrs else None,
+            "ge7h_count": ge7_count,
+            "ge7h_pct": round(100 * ge7_count / len(hrs)) if hrs else None,
+            "mean_score": round(statistics.mean(scs), 1) if scs else None,
+            "mean_awake_min": round(statistics.mean(awks), 1) if awks else None,
+            "mean_awake_count": round(statistics.mean(awk_cnts), 1) if awk_cnts else None,
+            "mean_bedtime": fmt_clock_min(statistics.mean(beds)) if beds else None,
+            "mean_bedtime_min": round(statistics.mean(beds)) if beds else None,
+            "mean_bedtime_weekday": fmt_clock_min(statistics.mean(beds_wd)) if beds_wd else None,
+            "mean_bedtime_weekday_min": round(statistics.mean(beds_wd)) if beds_wd else None,
+            "mean_respiration": round(statistics.mean(resps), 1) if resps else None,
+        }
+
+    sleep_7d = summarize_sleep_window(daily_series[-7:])
+    sleep_30d = summarize_sleep_window(daily_series[-30:])
 
     runs_6m = [a for a in processed_activities if "run" in a["type"]]
     strength_6m = [a for a in processed_activities if a["type"] == "strength_training"]
@@ -552,6 +621,13 @@ def build_dashboard_data() -> dict[str, Any]:
                 "sleep_score": today_row.get("sleep_score"),
                 "deep_sleep_hours": today_row.get("deep_hours"),
                 "rem_sleep_hours": today_row.get("rem_hours"),
+                "awake_min": today_row.get("awake_min"),
+                "awake_count": today_row.get("awake_count"),
+                "bedtime": today_row.get("bedtime"),
+                "bedtime_min": today_row.get("bedtime_min"),
+                "waketime": today_row.get("waketime"),
+                "sleep_goal_met": (today_row.get("sleep_hours") or 0) >= 7.0,
+                "sleep_7d": sleep_7d,
                 "body_battery_wake": today_row.get("bb_max"),
                 "stress_yesterday": yesterday_row.get("stress"),
                 "acute_load": today_row.get("acute_load"),
@@ -588,6 +664,12 @@ def build_dashboard_data() -> dict[str, Any]:
                 "rhr_mean_bpm": round(statistics.mean(rhrs), 1) if rhrs else 45.6,
                 "sleep_mean_hours": round(statistics.mean(sleeps_hr), 2) if sleeps_hr else 6.51,
                 "sleep_mean_score": round(statistics.mean(sleeps_sc), 1) if sleeps_sc else 73.3,
+                "sleep_ge7h_pct": round(100 * sum(1 for h in sleeps_hr if h >= 7.0) / max(1, len(sleeps_hr))) if sleeps_hr else None,
+                "sleep_awake_mean_min": round(statistics.mean(sleeps_awk), 1) if sleeps_awk else None,
+                "sleep_awake_count_mean": round(statistics.mean(sleeps_awk_cnt), 1) if sleeps_awk_cnt else None,
+                "sleep_bedtime_mean": fmt_clock_min(statistics.mean(sleeps_bed)) if sleeps_bed else None,
+                "sleep_bedtime_weekday_mean": fmt_clock_min(statistics.mean(sleeps_bed_wd)) if sleeps_bed_wd else None,
+                "sleep_30d": sleep_30d,
                 "stress_mean": round(statistics.mean(stresses), 1) if stresses else 28.1,
                 "body_battery_max_mean": round(statistics.mean(bb_maxs), 1) if bb_maxs else 73.4,
                 "steps_mean": round(statistics.mean(steps_all)) if steps_all else 10825,
