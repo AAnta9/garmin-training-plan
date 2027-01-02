@@ -1,6 +1,6 @@
 window.GARMIN_DATA = {
   "metadata": {
-    "last_sync": "2027-01-02 12:26:41",
+    "last_sync": "2027-01-02 19:34:03",
     "scheduled_cron": "Todos los días a las 09:00 AM (Europe/Madrid)",
     "api_source": "Garmin Connect Official Personal API v1.0 (personal.connectapi.garmin.com)",
     "analysis_window_start": "2026-07-06",
@@ -327,7 +327,7 @@ window.GARMIN_DATA = {
       },
       "stress_mean": 28.4,
       "body_battery_max_mean": 73.7,
-      "steps_mean": 10752
+      "steps_mean": 10773
     }
   },
   "current_week_plan": {
@@ -7010,13 +7010,13 @@ window.GARMIN_DATA = {
     {
       "date": "2027-01-02",
       "rhr": 46,
-      "stress": 13,
+      "stress": 18,
       "bb_max": 100,
       "bb_min": 25,
-      "steps": 393,
-      "active_kcal": 2,
-      "resting_kcal": 1022,
-      "total_kcal": 1024,
+      "steps": 4159,
+      "active_kcal": 30,
+      "resting_kcal": 1650,
+      "total_kcal": 1680,
       "consumed_goal_kcal": 2200,
       "sleep_score": 85,
       "sleep_hours": 8.88,
