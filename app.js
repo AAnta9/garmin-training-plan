@@ -1320,26 +1320,13 @@
     }
   }
 
-  function initFilters(data) {
-    document.querySelectorAll("[data-day-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeFilter = btn.getAttribute("data-day-filter") || "all";
-        document.querySelectorAll("[data-day-filter]").forEach((b) => {
-          b.classList.toggle("active", b === btn);
-        });
-        renderWeekCards(data);
-      });
-    });
-  }
+  let activeGarminData = null;
 
-  function boot() {
-    initTheme();
-    initViewSwitch();
-    const data = window.GARMIN_DATA;
+  function renderAll(data) {
+    activeGarminData = data;
     if (data && data.current_week_plan) {
       renderHeaderAndHero(data);
       renderWeekCards(data);
-      initFilters(data);
     } else {
       const c = document.getElementById("current-week-cards");
       if (c) {
@@ -1347,6 +1334,44 @@
       }
     }
     renderNutritionTab(data);
+  }
+
+  function fetchFreshGarminData() {
+    if (typeof fetch !== "function" || window.location.protocol === "file:") return;
+    fetch(`./data/garmin_data.json?t=${Date.now()}`, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((fresh) => {
+        if (!fresh || !fresh.current_week_plan) return;
+        const prevSync = activeGarminData && activeGarminData.metadata && activeGarminData.metadata.last_sync;
+        const nextSync = fresh.metadata && fresh.metadata.last_sync;
+        if (!activeGarminData || nextSync !== prevSync) {
+          window.GARMIN_DATA = fresh;
+          renderAll(fresh);
+        }
+      })
+      .catch(() => {
+        // fallback silently to bundled window.GARMIN_DATA
+      });
+  }
+
+  function initFilters() {
+    document.querySelectorAll("[data-day-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.getAttribute("data-day-filter") || "all";
+        document.querySelectorAll("[data-day-filter]").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+        });
+        if (activeGarminData) renderWeekCards(activeGarminData);
+      });
+    });
+  }
+
+  function boot() {
+    initTheme();
+    initViewSwitch();
+    initFilters();
+    renderAll(window.GARMIN_DATA || null);
+    fetchFreshGarminData();
   }
 
   if (document.readyState === "loading") {

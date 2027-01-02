@@ -1,12 +1,21 @@
-name: "09:00 AM Daily Garmin Coach Sync"
+name: "Daily Garmin Coach Sync (Auto)"
 
 on:
   schedule:
-    # 08:52 AM Europe/Madrid (evita el pico de cola de las en punto en GitHub Actions para estar listo a las 09:00 AM)
-    - cron: "52 7 * * *"
-    # 09:05 AM Europe/Madrid (ejecución de respaldo por si GitHub Actions retrasa el primer slot)
-    - cron: "5 8 * * *"
+    # 4 franjas escalonadas fuera de hora en punto (evita retrasos de cola en GitHub Actions)
+    # ~07:17 CET / 08:17 CEST (Check-in temprano)
+    - cron: "17 6 * * *"
+    # ~08:43 CET / 09:43 CEST (Objetivo 09:00 AM)
+    - cron: "43 7 * * *"
+    # ~13:23 CET / 14:23 CEST (Tras carreras matutinas / sábado 09:00)
+    - cron: "23 12 * * *"
+    # ~20:37 CET / 21:37 CEST (Tras gimnasio mediodía y carreras 19:00)
+    - cron: "37 19 * * *"
   workflow_dispatch:
+
+concurrency:
+  group: garmin-daily-sync
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -40,6 +49,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes in Garmin data."
           else
-            git commit -m "chore(sync): actualizacion matutina 09:00 Garmin Connect ($(date +'%Y-%m-%d %H:%M'))"
+            git commit -m "chore(sync): actualizacion automatica Garmin Connect ($(date +'%Y-%m-%d %H:%M'))"
             git push
           fi

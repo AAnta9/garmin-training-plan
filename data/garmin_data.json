@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "last_sync": "2027-01-01 22:43:34",
+    "last_sync": "2027-01-02 12:25:39",
     "scheduled_cron": "Todos los días a las 09:00 AM (Europe/Madrid)",
     "api_source": "Garmin Connect Official Personal API v1.0 (personal.connectapi.garmin.com)",
-    "analysis_window_start": "2026-07-05",
-    "analysis_window_end": "2027-01-01",
+    "analysis_window_start": "2026-07-06",
+    "analysis_window_end": "2027-01-02",
     "total_days_analyzed": 181
   },
   "athlete_profile": {
@@ -18,7 +18,7 @@
     "bmi": 32.05,
     "vo2max_latest": 43.2,
     "vo2max_peak_6m": 46.2,
-    "rhr_6m_avg": 46.0,
+    "rhr_6m_avg": 46,
     "max_hr": 184,
     "lthr_running": 167,
     "hrv_baseline_low": 50,
@@ -146,19 +146,19 @@
     "bmr_katch_kcal": 1947,
     "garmin_resting_median_kcal": 2379,
     "garmin_resting_ratio": 1.22,
-    "garmin_active_mean_kcal": 298,
-    "garmin_total_mean_kcal": 2675,
-    "garmin_total_median_kcal": 2620,
+    "garmin_active_mean_kcal": 297,
+    "garmin_total_mean_kcal": 2674,
+    "garmin_total_median_kcal": 2618,
     "strength_avg_kcal": 200,
     "strength_avg_hr": 85.1,
     "strength_avg_min": 42.8,
     "running_kcal_per_km": 90.9,
     "running_z2_pct": 60.6,
     "running_z3_pct": 18.6,
-    "steps_mean_6m": 10845,
-    "steps_mean_7d": 11829,
-    "steps_ge10k_pct_6m": 54,
-    "steps_sunday_mean": 12689,
+    "steps_mean_6m": 10810,
+    "steps_mean_7d": 11691,
+    "steps_ge10k_pct_6m": 53,
+    "steps_sunday_mean": 12634,
     "vo2max_latest": 43.2,
     "vo2max_peak_6m": 46.2,
     "vo2max_date": "2026-12-27",
@@ -166,10 +166,10 @@
     "day_type_tdee": {
       "rest": {
         "days": 84,
-        "steps_avg": 9543,
-        "active_kcal_avg": 150,
-        "garmin_total_avg": 2528,
-        "real_tdee_est": 2528
+        "steps_avg": 9468,
+        "active_kcal_avg": 148,
+        "garmin_total_avg": 2526,
+        "real_tdee_est": 2526
       },
       "strength": {
         "days": 46,
@@ -189,9 +189,9 @@
     "sleep_impact": {
       "ge7h": {
         "nights": 67,
-        "hrv_avg": 52.7,
-        "rhr_avg": 45.1,
-        "bb_max_avg": 81.4
+        "hrv_avg": 52.6,
+        "rhr_avg": 45.2,
+        "bb_max_avg": 81.6
       },
       "lt7h": {
         "nights": 114,
@@ -227,57 +227,57 @@
       "phase_code": "RESET",
       "badge": "amber",
       "headline": "Fase 0 · Semana de Reseteo (Sueño & VFC) antes de Déficit Fuerte",
-      "detail": "Tus biomarcadores piden 7 días de calibración a mantenimiento (~2.650 kcal · 185 g P) antes de recortar: VFC 7d en 44 ms (UNBALANCED), FC reposo 51 ppm (+5.0 ppm) y solo 23% de noches ≥ 7h en 30d (media 6.33h, acostándote a las 01:30). Registra tu peso 7 días seguidos y acuéstate ≤ 00:15 para activar el Bloque 1 con VFC ≥ 50 ms.",
+      "detail": "Tus biomarcadores piden 7 días de calibración a mantenimiento (~2.650 kcal · 185 g P) antes de recortar: VFC 7d en 45 ms (UNBALANCED), FC reposo 46 ppm (+0.0 ppm) y solo 27% de noches ≥ 7h en 30d (media 6.51h, acostándote a las 01:27). Registra tu peso 7 días seguidos y acuéstate ≤ 00:15 para activar el Bloque 1 con VFC ≥ 50 ms.",
       "hrv_ok": false,
-      "rhr_ok": false,
+      "rhr_ok": true,
       "sleep_ok": false
     }
   },
   "morning_check_in": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "semaphore": "AMBER",
-    "readiness_score": 68,
-    "headline": "Viernes · Carrera 2 (Calidad / Base Z2) — Carga Adaptada (Readiness 68/100 · VFC 7d 44 ms)",
-    "coach_advice": "Sueño anoche: 5.5h (score 65/100), Body Battery 68/100, VFC anoche 45 ms (media 7d 44 ms en UNBALANCED) y FC en reposo 51 ppm (+5.0 ppm sobre tu media de 46.0). Sesión de carrera (tus piernas llevan >100 horas sin gimnasio de pierna desde el lunes). Calienta bien y mantén cadencia >=168 spm.",
+    "readiness_score": 89,
+    "headline": "Sábado · Carrera 3 (Tirada Larga Z2) — Buena recuperación nocturna (VFC anoche 51 ms · Readiness 89/100)",
+    "coach_advice": "Anoche dormiste 8.88h (score 85/100), tu Body Battery subió a 100/100, tu FC en reposo está en 46 ppm (+0.0 vs tu media de 46) y tu VFC nocturna alcanzó 51 ms (media 7d: 45 ms, estado UNBALANCED). Tirada Larga aeróbica en Zona 2 controlada (135–151 ppm). Mañana domingo tienes descanso total.",
     "metrics_today": {
-      "hrv_last_night_ms": 45,
-      "hrv_weekly_avg_ms": 44,
+      "hrv_last_night_ms": 51,
+      "hrv_weekly_avg_ms": 45,
       "hrv_status": "UNBALANCED",
       "hrv_baseline": "50 - 60 ms",
-      "rhr_bpm": 51,
-      "rhr_delta_vs_avg": 5.0,
-      "sleep_hours": 5.5,
-      "sleep_score": 65,
-      "deep_sleep_hours": 0.78,
-      "rem_sleep_hours": 0.77,
-      "awake_min": 80.0,
+      "rhr_bpm": 46,
+      "rhr_delta_vs_avg": 0,
+      "sleep_hours": 8.88,
+      "sleep_score": 85,
+      "deep_sleep_hours": 1.37,
+      "rem_sleep_hours": 2.07,
+      "awake_min": 31.0,
       "awake_count": 3,
-      "bedtime": "02:55",
-      "bedtime_min": 1615,
-      "waketime": "09:45",
-      "sleep_goal_met": false,
+      "bedtime": "00:22",
+      "bedtime_min": 1462,
+      "waketime": "09:46",
+      "sleep_goal_met": true,
       "sleep_7d": {
         "nights": 7,
-        "mean_hours": 7.16,
-        "ge7h_count": 4,
-        "ge7h_pct": 57,
-        "mean_score": 68.1,
-        "mean_awake_min": 58.9,
-        "mean_awake_count": 3.7,
-        "mean_bedtime": "01:13",
-        "mean_bedtime_min": 1513,
+        "mean_hours": 7.47,
+        "ge7h_count": 5,
+        "ge7h_pct": 71,
+        "mean_score": 70.4,
+        "mean_awake_min": 56.0,
+        "mean_awake_count": 3.6,
+        "mean_bedtime": "00:57",
+        "mean_bedtime_min": 1497,
         "mean_bedtime_weekday": "01:11",
         "mean_bedtime_weekday_min": 1511,
         "mean_respiration": 14.7
       },
-      "body_battery_wake": 68,
-      "stress_yesterday": 26,
-      "acute_load": 109,
+      "body_battery_wake": 100,
+      "stress_yesterday": 27,
+      "acute_load": 90,
       "chronic_load": 108,
-      "acwr": 1.01,
-      "ctl": 19.8,
-      "atl": 15.6,
-      "tsb": 2.2
+      "acwr": 0.83,
+      "ctl": 19.4,
+      "atl": 13.3,
+      "tsb": 4.3
     }
   },
   "six_month_summary": {
@@ -303,8 +303,8 @@
     "health_averages": {
       "hrv_mean_ms": 51.3,
       "hrv_balanced_days_pct": 71,
-      "rhr_mean_bpm": 46.0,
-      "sleep_mean_hours": 6.55,
+      "rhr_mean_bpm": 46,
+      "sleep_mean_hours": 6.56,
       "sleep_mean_score": 73.1,
       "sleep_ge7h_pct": 37,
       "sleep_awake_mean_min": 39.1,
@@ -313,21 +313,21 @@
       "sleep_bedtime_weekday_mean": "00:58",
       "sleep_30d": {
         "nights": 30,
-        "mean_hours": 6.33,
-        "ge7h_count": 7,
-        "ge7h_pct": 23,
-        "mean_score": 66.9,
-        "mean_awake_min": 47.8,
-        "mean_awake_count": 3.1,
-        "mean_bedtime": "01:30",
-        "mean_bedtime_min": 1530,
-        "mean_bedtime_weekday": "01:33",
-        "mean_bedtime_weekday_min": 1533,
-        "mean_respiration": 15.2
+        "mean_hours": 6.51,
+        "ge7h_count": 8,
+        "ge7h_pct": 27,
+        "mean_score": 68.2,
+        "mean_awake_min": 48.6,
+        "mean_awake_count": 3.2,
+        "mean_bedtime": "01:27",
+        "mean_bedtime_min": 1527,
+        "mean_bedtime_weekday": "01:31",
+        "mean_bedtime_weekday_min": 1531,
+        "mean_respiration": 15.1
       },
       "stress_mean": 28.4,
-      "body_battery_max_mean": 73.6,
-      "steps_mean": 10821
+      "body_battery_max_mean": 73.7,
+      "steps_mean": 10752
     }
   },
   "current_week_plan": {
@@ -357,8 +357,8 @@
       "strength": 5,
       "last_run_date": "2026-12-27",
       "last_run_km": 9.67,
-      "avg_hrv_7d": 44.6,
-      "avg_rhr_7d": 48.6,
+      "avg_hrv_7d": 45.4,
+      "avg_rhr_7d": 48,
       "peaks_kg": {
         "bench": 102.5,
         "ohp": 55.0,
@@ -567,8 +567,8 @@
         "day_index": 4,
         "day_name": "Viernes",
         "short_date": "1 Ene",
-        "is_today": true,
-        "is_past": false,
+        "is_today": false,
+        "is_past": true,
         "completed_in_garmin": false,
         "completed_activities": [],
         "modality": "rest",
@@ -583,7 +583,7 @@
         "day_index": 5,
         "day_name": "Sábado",
         "short_date": "2 Ene",
-        "is_today": false,
+        "is_today": true,
         "is_past": false,
         "completed_in_garmin": false,
         "completed_activities": [],
@@ -708,41 +708,6 @@
   ],
   "daily_series": [
     {
-      "date": "2026-07-05",
-      "rhr": 45,
-      "stress": 27,
-      "bb_max": 87,
-      "bb_min": 10,
-      "steps": 14064,
-      "active_kcal": 320,
-      "resting_kcal": 2348,
-      "total_kcal": 2668,
-      "consumed_goal_kcal": null,
-      "sleep_score": 85,
-      "sleep_hours": 8.07,
-      "deep_hours": 1.55,
-      "rem_hours": 1.65,
-      "awake_min": 29.0,
-      "awake_count": 2,
-      "bedtime": "00:54",
-      "bedtime_min": 1494,
-      "waketime": "09:27",
-      "respiration": 14.0,
-      "hrv_night": 56,
-      "hrv_weekly": 51,
-      "hrv_status": "BALANCED",
-      "hrv_base_low": 49,
-      "hrv_base_high": 64,
-      "readiness": 85,
-      "load": 0.0,
-      "acute_load": 201,
-      "chronic_load": 223,
-      "acwr": 0.9,
-      "ctl": 31.8,
-      "atl": 27.5,
-      "tsb": 0.5
-    },
-    {
       "date": "2026-07-06",
       "rhr": 45,
       "stress": 23,
@@ -773,7 +738,7 @@
       "acute_load": 196,
       "chronic_load": 213,
       "acwr": 0.92,
-      "ctl": 31.6,
+      "ctl": 31.5,
       "atl": 26.9,
       "tsb": 4.3
     },
@@ -983,7 +948,7 @@
       "acute_load": 126,
       "chronic_load": 171,
       "acwr": 0.73,
-      "ctl": 29.1,
+      "ctl": 29.0,
       "atl": 18.6,
       "tsb": 11.6
     },
@@ -1055,7 +1020,7 @@
       "acwr": 0.96,
       "ctl": 28.8,
       "atl": 20.3,
-      "tsb": 12.5
+      "tsb": 12.4
     },
     {
       "date": "2026-07-15",
@@ -1438,7 +1403,7 @@
       "acute_load": 306,
       "chronic_load": 199,
       "acwr": 1.54,
-      "ctl": 31.6,
+      "ctl": 31.5,
       "atl": 39.7,
       "tsb": -4.4
     },
@@ -1510,7 +1475,7 @@
       "acwr": 1.48,
       "ctl": 32.3,
       "atl": 42.8,
-      "tsb": -3.2
+      "tsb": -3.3
     },
     {
       "date": "2026-07-28",
@@ -1580,7 +1545,7 @@
       "acwr": 1.26,
       "ctl": 31.8,
       "atl": 37.0,
-      "tsb": -9.1
+      "tsb": -9.2
     },
     {
       "date": "2026-07-30",
@@ -1718,7 +1683,7 @@
       "acute_load": 173,
       "chronic_load": 200,
       "acwr": 0.87,
-      "ctl": 30.5,
+      "ctl": 30.4,
       "atl": 26.2,
       "tsb": 0.6
     },
@@ -1790,7 +1755,7 @@
       "acwr": 0.83,
       "ctl": 30.0,
       "atl": 25.1,
-      "tsb": 7.3
+      "tsb": 7.2
     },
     {
       "date": "2026-08-05",
@@ -1930,7 +1895,7 @@
       "acwr": 0.83,
       "ctl": 30.5,
       "atl": 27.3,
-      "tsb": 0.0
+      "tsb": -0.0
     },
     {
       "date": "2026-08-09",
@@ -2175,7 +2140,7 @@
       "acwr": 0.61,
       "ctl": 28.8,
       "atl": 19.4,
-      "tsb": 6.9
+      "tsb": 6.8
     },
     {
       "date": "2026-08-16",
@@ -2488,7 +2453,7 @@
       "acute_load": 227,
       "chronic_load": 196,
       "acwr": 1.16,
-      "ctl": 30.5,
+      "ctl": 30.4,
       "atl": 31.1,
       "tsb": -4.6
     },
@@ -4030,7 +3995,7 @@
       "acwr": 0.98,
       "ctl": 25.7,
       "atl": 21.4,
-      "tsb": 1.4
+      "tsb": 1.3
     },
     {
       "date": "2026-10-08",
@@ -4975,7 +4940,7 @@
       "acwr": 1.26,
       "ctl": 27.1,
       "atl": 31.9,
-      "tsb": -4.4
+      "tsb": -4.5
     },
     {
       "date": "2026-11-04",
@@ -7012,11 +6977,11 @@
       "rhr": 51,
       "stress": 27,
       "bb_max": 68,
-      "bb_min": 28,
-      "steps": 6594,
-      "active_kcal": 76,
-      "resting_kcal": 1968,
-      "total_kcal": 2044,
+      "bb_min": 25,
+      "steps": 7776,
+      "active_kcal": 88,
+      "resting_kcal": 2372,
+      "total_kcal": 2460,
       "consumed_goal_kcal": 2200,
       "sleep_score": 65,
       "sleep_hours": 5.5,
@@ -7041,6 +7006,41 @@
       "ctl": 19.8,
       "atl": 15.6,
       "tsb": 2.2
+    },
+    {
+      "date": "2027-01-02",
+      "rhr": 46,
+      "stress": 13,
+      "bb_max": 100,
+      "bb_min": 25,
+      "steps": 393,
+      "active_kcal": 2,
+      "resting_kcal": 1022,
+      "total_kcal": 1024,
+      "consumed_goal_kcal": 2200,
+      "sleep_score": 85,
+      "sleep_hours": 8.88,
+      "deep_hours": 1.37,
+      "rem_hours": 2.07,
+      "awake_min": 31.0,
+      "awake_count": 3,
+      "bedtime": "00:22",
+      "bedtime_min": 1462,
+      "waketime": "09:46",
+      "respiration": 14.0,
+      "hrv_night": 51,
+      "hrv_weekly": 45,
+      "hrv_status": "UNBALANCED",
+      "hrv_base_low": 46,
+      "hrv_base_high": 58,
+      "readiness": 89,
+      "load": 0.0,
+      "acute_load": 90,
+      "chronic_load": 108,
+      "acwr": 0.83,
+      "ctl": 19.4,
+      "atl": 13.3,
+      "tsb": 4.3
     }
   ],
   "recent_activities": [
